@@ -18671,35 +18671,6 @@
           ],
           "claimSupported": true
         },
-        "mark:cmpyls2co00047iso8ahl3mkl": {
-          "sourceIds": [
-            "marlin:1175"
-          ],
-          "support": [
-            {
-              "sourceId": "marlin:1175",
-              "locator": "Summary > Identifying features",
-              "quote": "Pereopods 2-4 of slight build, pereopod 5 with violet tinted strongly paddled dactylus.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "marlin:1175",
-              "locator": "Summary > Description",
-              "quote": "The species is immediately recognised by the violet-tinted paddle of the fifth leg in larger crabs.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "marlin:1175",
-              "locator": "Sensitivity review > Physical pressures > Substratum loss > Evidence",
-              "quote": "Although a swimming crab, Polybius depurator normally crawls on the seabed. The species only really swims in extremis",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            }
-          ],
-          "claimSupported": true
-        },
         "mark:cmpyls2co00057isof6sdbg93": {
           "sourceIds": [
             "marlin:1175"
