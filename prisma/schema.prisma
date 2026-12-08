@@ -248,6 +248,7 @@ model Snippet {
   createdAt         DateTime @default(now())
   answers           Answer[]
   comments          Comment[]
+  flags             ClipFlag[]
 
   // S4-06: indexes for archive filter / sort / search.
   @@index([createdAt])
@@ -600,4 +601,23 @@ model CommentReport {
 
   @@unique([commentId, userId]) // one report per person per comment
   @@index([commentId])
+}
+
+// A private "tell PEBL" flag on a clip, for spotters who cannot comment:
+// guests, under-13s and accounts not yet asked their age (src/lib/clip-flags.ts).
+// A fixed reason code and nothing else: no free text, and deliberately no
+// userId, so a flag holds nothing about the person who sent it. Never shown to
+// other spotters; it lands in /admin/comments under "Private flags".
+model ClipFlag {
+  id        String    @id @default(cuid())
+  snippetId String
+  reason    String // FLAG_REASONS in src/lib/clip-flags.ts
+  status    String    @default("new") // FLAG_STATUSES: new | resolved | dismissed
+  handledBy String? // admin email (same audit pattern as Comment.handledBy)
+  handledAt DateTime?
+  createdAt DateTime  @default(now())
+  snippet   Snippet   @relation(fields: [snippetId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([snippetId])
 }

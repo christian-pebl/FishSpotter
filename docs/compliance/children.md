@@ -30,6 +30,7 @@ The rules live in one module, `src/lib/age.ts`, and every surface calls it.
 | Own email | Never | Yes | Yes | Not until asked |
 | Public leaderboard, profile, comment name | Never | Off by default | On by default | Never |
 | Post comments | No | Yes | Yes | No |
+| Private flag to PEBL (fixed reason, no text, sender not stored) | Yes | Guests only | Guests only | Yes |
 | Digest and new-clip emails | No | Opt-in | Opt-in | No |
 | Streak reminder emails | No | No | Opt-in | No |
 | Account analytics | No | With consent | With consent | No |
@@ -43,6 +44,7 @@ Where each rule is enforced:
 - Account creation: `src/lib/auth.ts` (guest branch needs a band; under-13 guests need a generated nickname; signup refuses under-13s and never sees their email).
 - Parental consent: `src/lib/parental-consent.ts`, `/api/parent/*`, `/parent`, `/parent/consent/[token]`, `/parent/manage/[token]`, emails in `src/lib/email/templates/Parent*.tsx`.
 - Public naming: `canBePubliclyNamed` in `LeaderboardPanel`, `/api/leaderboard`, `/u/[id]`, `src/lib/comments.ts`.
+- Private flags: `offersPrivateFlag` in `src/lib/clip-flags.ts`, `POST /api/clip-flags`, `src/components/idflow/FlagToPebl.tsx`. Offered exactly where `canPost` refuses a spotter for who they are. The stored `ClipFlag` row holds the clip and a reason code only, so there is nothing of a child's to retain or purge.
 - Emails: the `digest`, `new-clips` and `streak-nudge` crons and the opt-in routes.
 - Analytics: `POST /api/events`. Chat: `POST /api/idguide/chat`.
 - Prize: `prizeGate` in `src/lib/prize-requirements.ts`, `POST /api/prize/claim`, the desk at `/admin/prizes`.
