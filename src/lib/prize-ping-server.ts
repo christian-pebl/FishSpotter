@@ -13,6 +13,10 @@ import { NO_PRIZE_PING, buildPrizePing, type PrizePing } from "@/lib/prize-ping"
  * total alone, and anyone under it returns there. Only a spotter over the
  * target pays for the claim lookup, answer dates and consent context.
  *
+ * Each spotter is told once, ever: `takePrizePing` stamps
+ * User.prizePingSeenAt as it hands the message over, and a stamped spotter
+ * gets nothing more.
+ *
  * A posted book counts as claimed (marking an unclaimed spotter posted writes
  * the claim row, src/lib/prize-desk.ts). PEBL staff cannot win the prize
  * (/prize-rules), so a staff account over the target is never congratulated.
@@ -40,6 +44,7 @@ export async function loadPrizePing(
         trustScore: true,
         isGuest: true,
         ageBracket: true,
+        prizePingSeenAt: true,
       },
     }),
     prisma.answer.findMany({
@@ -49,7 +54,7 @@ export async function loadPrizePing(
       take: 1000,
     }),
   ]);
-  if (!user || claim || isAdminUser(user)) return NO_PRIZE_PING;
+  if (!user || claim || user.prizePingSeenAt || isAdminUser(user)) return NO_PRIZE_PING;
 
   const consent = await loadConsentContext(prisma, userId, now);
   const status = prizeClaimStatus(
@@ -67,4 +72,23 @@ export async function loadPrizePing(
     now,
   );
   return buildPrizePing({ earned, claimed: false, ageBand: user.ageBracket, status });
+}
+
+/**
+ * Hand the message over once. The stamp is conditional on there being none, so
+ * two tabs opening together cannot both show it: the one that loses the race
+ * gets nothing.
+ */
+export async function takePrizePing(
+  prisma: PrismaClient,
+  userId: string,
+  now: Date,
+): Promise<PrizePing> {
+  const ping = await loadPrizePing(prisma, userId, now);
+  if (!ping.show) return ping;
+  const stamped = await prisma.user.updateMany({
+    where: { id: userId, prizePingSeenAt: null },
+    data: { prizePingSeenAt: now },
+  });
+  return stamped.count === 1 ? ping : NO_PRIZE_PING;
 }

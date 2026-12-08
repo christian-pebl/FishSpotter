@@ -90,11 +90,10 @@ describe("buildPrizePing", () => {
     });
   });
 
-  it("lists an activity rule only while it is unmet", () => {
+  it("leaves the activity rules out, even while unmet: staff post without waiting for them", () => {
     const bunched = ping({ answerDates: spread(2, 3) });
-    expect(bunched.steps.map((s) => s.id)).toEqual(["age", "account", "days", "span"]);
-    expect(bunched.steps.filter((s) => s.id === "days" || s.id === "span").every((s) => !s.met)).toBe(true);
-
-    expect(ping().steps.map((s) => s.id)).toEqual(["age", "account"]);
+    expect(bunched.show).toBe(true);
+    expect(bunched.steps.map((s) => s.id)).toEqual(["age", "account"]);
+    expect(bunched.steps.every((s) => s.met)).toBe(true);
   });
 });

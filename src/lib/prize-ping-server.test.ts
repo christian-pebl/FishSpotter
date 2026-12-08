@@ -8,12 +8,12 @@ vi.mock("@/lib/parental-consent", () => ({
   })),
 }));
 
-import { loadPrizePing } from "./prize-ping-server";
+import { loadPrizePing, takePrizePing } from "./prize-ping-server";
 import { NO_PRIZE_PING } from "./prize-ping";
 
 const NOW = new Date("2026-12-08T12:00:00Z");
 
-function mockPrisma(opts: { earned: number; claimed?: boolean; email?: string }) {
+function mockPrisma(opts: { earned: number; claimed?: boolean; email?: string; seenAt?: Date; stampCount?: number }) {
   return {
     answer: {
       aggregate: vi.fn(async () => ({ _sum: { points: opts.earned } })),
@@ -30,7 +30,9 @@ function mockPrisma(opts: { earned: number; claimed?: boolean; email?: string })
         trustScore: 100,
         isGuest: false,
         ageBracket: "18_plus",
+        prizePingSeenAt: opts.seenAt ?? null,
       })),
+      updateMany: vi.fn(async () => ({ count: opts.stampCount ?? 1 })),
     },
   };
 }
@@ -62,5 +64,29 @@ describe("loadPrizePing", () => {
     expect(ping.show).toBe(true);
     expect(ping.contact).toBe("you");
     expect(ping.steps.map((s) => s.id)).toEqual(["age", "account"]);
+  });
+
+  it("says nothing to a spotter who has already had the message", async () => {
+    const prisma = mockPrisma({ earned: 2425, seenAt: new Date("2026-12-08T09:00:00Z") });
+    expect(await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
+  });
+
+  it("stamps the message as delivered when it hands it over, and only then", async () => {
+    const prisma = mockPrisma({ earned: 2425 });
+    const ping = await takePrizePing(prisma as unknown as PrismaClient, "u1", NOW);
+    expect(ping.show).toBe(true);
+    expect(prisma.user.updateMany).toHaveBeenCalledWith({
+      where: { id: "u1", prizePingSeenAt: null },
+      data: { prizePingSeenAt: NOW },
+    });
+
+    const under = mockPrisma({ earned: 1879 });
+    await takePrizePing(under as unknown as PrismaClient, "u1", NOW);
+    expect(under.user.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("gives nothing to the second of two tabs asking at once", async () => {
+    const prisma = mockPrisma({ earned: 2425, stampCount: 0 });
+    expect(await takePrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
   });
 });

@@ -15,13 +15,17 @@ import { StatusMark } from "@/components/StatusMark";
 /**
  * "Congratulations, you've won a prize": shown on the feed to a spotter over
  * the Pebble target who has not claimed the guide (src/lib/prize-ping.ts says
- * why and what it lists). It opens once per tab, either on arrival or at the
- * moment an answer takes a signed-up spotter over the target. A guest who
+ * why and what it lists). Each spotter gets it once, ever: POST /api/me/prize
+ * stamps it as delivered. It opens on arrival, or at the moment an answer
+ * takes a signed-up spotter over the target; the tab key below only saves a
+ * request per page once it has been asked. A guest who
  * crosses mid-visit gets GuestSavePrompt's prize version instead, and the two
  * share one "seen this tab" key, so a guest is told once, not twice.
  *
  * The message only explains. Every step's action (age, email, a parent's OK)
- * lives on the prize card at /pebbles, which the button opens.
+ * lives on the prize card at /pebbles, which the button opens. A spotter with
+ * nothing left to do is just told we'll email them, with no link: the card
+ * still shows the self-serve Claim rules, which staff no longer wait for.
  *
  * It waits for the age question (AgeCheck), which comes before anything else
  * and sits above every other overlay: no second dialog under it, and once the
@@ -52,6 +56,9 @@ function markSeen(isGuest: boolean) {
 
 const TARGET_LABEL = `${PRIZE_TARGET_PEBBLES.toLocaleString("en-GB")} Pebbles`;
 
+const PRIMARY =
+  "pebl-button-primary inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-glow transition-shadow hover:shadow-glow-strong";
+
 export function PrizeWonNotice() {
   const { data: session, status } = useSession();
   const user = session?.user as { isGuest?: boolean; ageBand?: string } | undefined;
@@ -75,7 +82,7 @@ export function PrizeWonNotice() {
     if (!ageKnown || heldForAgeFollowUp.current || checking.current || seen(isGuest)) return;
     checking.current = true;
     try {
-      const res = await fetch("/api/me/prize", { cache: "no-store" });
+      const res = await fetch("/api/me/prize", { method: "POST", cache: "no-store" });
       if (!res.ok) return;
       const body = (await res.json()) as PrizePing;
       if (!body.show) return;
@@ -109,6 +116,10 @@ export function PrizeWonNotice() {
   if (!open || !ping) return null;
 
   const forParent = ping.contact === "parent";
+  const allDone = ping.steps.every((s) => s.met);
+  const weEmail = forParent
+    ? "we'll email your parent or carer to ask for a postal address, and post the book."
+    : "we'll email you to ask for a postal address, and post the book.";
 
   return (
     <div
@@ -123,8 +134,8 @@ export function PrizeWonNotice() {
           Congratulations, you&apos;ve won a prize
         </h2>
         <p className="mt-1.5 text-sm text-navy-900/70">
-          You&apos;ve earned the Seasearch guide to the marine life of Britain and Ireland. To claim
-          it, we need:
+          You&apos;ve earned the Seasearch guide to the marine life of Britain and Ireland.
+          {allDone ? " You've given us everything we need:" : " To claim it, we need:"}
         </p>
         <ul className="mt-3 space-y-2" aria-label="What the prize needs">
           {ping.steps.map((s) => (
@@ -140,24 +151,26 @@ export function PrizeWonNotice() {
           ))}
         </ul>
         <p className="mt-3 text-sm text-navy-900/70">
-          {forParent
-            ? "Then we'll email your parent or carer to ask for a postal address, and post the book."
-            : "Then we'll email you to ask for a postal address, and post the book."}
+          {allDone ? `Next, ${weEmail}` : `Then ${weEmail}`}
         </p>
-        <Link
-          href="/pebbles"
-          onClick={close}
-          className="pebl-button-primary mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-glow transition-shadow hover:shadow-glow-strong"
-        >
-          Claim my prize
-        </Link>
-        <button
-          type="button"
-          onClick={close}
-          className="mt-2 min-h-[44px] w-full text-xs text-navy-900/60 underline underline-offset-2 hover:text-navy-900"
-        >
-          Not now
-        </button>
+        {allDone ? (
+          <button type="button" onClick={close} className={`${PRIMARY} mt-4`}>
+            Got it
+          </button>
+        ) : (
+          <>
+            <Link href="/pebbles" onClick={close} className={`${PRIMARY} mt-4`}>
+              Claim my prize
+            </Link>
+            <button
+              type="button"
+              onClick={close}
+              className="mt-2 min-h-[44px] w-full text-xs text-navy-900/60 underline underline-offset-2 hover:text-navy-900"
+            >
+              Close
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

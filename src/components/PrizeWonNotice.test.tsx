@@ -53,6 +53,23 @@ describe("PrizeWonNotice", () => {
     expect(sessionStorage.getItem(PRIZE_PING_SEEN_KEY)).toBe("1");
   });
 
+  it("asks for the message with a POST, since handing it over marks it delivered", async () => {
+    const fetchFn = mockFetch(READY);
+    render(<PrizeWonNotice />);
+    await screen.findByRole("dialog");
+    expect(fetchFn.mock.calls[0]).toEqual(["/api/me/prize", { method: "POST", cache: "no-store" }]);
+  });
+
+  it("tells a spotter with nothing left to do that we will email them, with no claim link", async () => {
+    mockFetch({ ...READY, steps: READY.steps.map((s) => ({ ...s, met: true })) });
+    render(<PrizeWonNotice />);
+    expect(await screen.findByText(/You've given us everything we need/)).toBeTruthy();
+    expect(screen.getByText(/Next, we'll email you to ask for a postal address/)).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Claim my prize" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("tells an under-18 that we will write to their parent or carer", async () => {
     mockFetch({ ...READY, contact: "parent" });
     render(<PrizeWonNotice />);
@@ -67,10 +84,10 @@ describe("PrizeWonNotice", () => {
     expect(sessionStorage.getItem(PRIZE_PING_SEEN_KEY)).toBeNull();
   });
 
-  it("closes on Not now and does not ask again in the same tab", async () => {
+  it("closes, and does not ask again in the same tab", async () => {
     const fetchFn = mockFetch(READY);
     const { unmount } = render(<PrizeWonNotice />);
-    await userEvent.click(await screen.findByRole("button", { name: "Not now" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     unmount();
 
