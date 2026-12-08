@@ -447,15 +447,15 @@ export function buildMetricSeries(
     },
     {
       key: "accuracy",
-      label: "Consensus accuracy",
-      sub: "IDs matching the community",
+      label: "Agreement with leader",
+      sub: "IDs matching the community leader",
       unit: "percent",
       shape: "bars",
       values: ratioSeries(counts.matchedIds, counts.settledIds, 100),
       total: settled > 0 ? (matched / settled) * 100 : null,
       totalIsSumOfDays: false,
       eventDerived: false,
-      note: "Of the IDs submitted on a day, the share the consensus cron has since settled as matching the community leader. IDs on clips nobody has settled yet count in neither half, so a recent day can be blank and fill in later.",
+      note: "Of the IDs submitted on a day, the share the consensus cron has since settled as matching the community leader. This is agreement with the crowd, not accuracy: no PEBL reference is involved, and the leader is not a verified identification. IDs on clips nobody has settled yet count in neither half, so a recent day can be blank and fill in later.",
     },
   ];
 }

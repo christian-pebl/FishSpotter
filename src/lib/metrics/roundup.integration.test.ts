@@ -215,6 +215,63 @@ describe.skipIf(!url)("computeRoundup (integration)", () => {
     expect(r.community.clipsEligibleForConsensus).toBe(1);
   });
 
+  it("counts live clips with consensus once each, however many ConsensusEvent rows they carry", async () => {
+    const [flipped, steady, excluded] = await Promise.all([
+      seedSnippet(),
+      seedSnippet(),
+      seedSnippet({ excluded: true }),
+    ]);
+    const users = await Promise.all([seedUser(), seedUser(), seedUser()]);
+    for (const s of [flipped, steady, excluded]) {
+      await Promise.all(
+        users.map((u, i) =>
+          seedAnswer({
+            userId: u.id,
+            snippetId: s.id,
+            chosenOption: "Pollack",
+            createdAt: new Date(NOW.getTime() + i * 1000),
+          }),
+        ),
+      );
+    }
+    // The flipped clip's leader changed, so it has two rows.
+    await prisma.consensusEvent.createMany({
+      data: [
+        { snippetId: flipped.id, normalisedName: "saithe", achievedAt: NOW, creditedAnswerIds: [] },
+        { snippetId: flipped.id, normalisedName: "pollack", achievedAt: NOW, creditedAnswerIds: [] },
+        { snippetId: steady.id, normalisedName: "pollack", achievedAt: NOW, creditedAnswerIds: [] },
+        { snippetId: excluded.id, normalisedName: "pollack", achievedAt: NOW, creditedAnswerIds: [] },
+      ],
+    });
+
+    const r = await computeRoundup(prisma, { now: NOW });
+    expect(r.community.consensusReached).toBe(4);
+    expect(r.community.clipsEligibleForConsensus).toBe(3);
+    expect(r.community.liveClipsEligibleForConsensus).toBe(2);
+    expect(r.community.liveClipsWithConsensus).toBe(2);
+  });
+
+  it("reports leaderAgreementRate as the same figure consensusAccuracy always carried", async () => {
+    const snippet = await seedSnippet();
+    const users = await Promise.all([seedUser(), seedUser(), seedUser(), seedUser()]);
+    const verdicts = [true, true, true, false];
+    await Promise.all(
+      users.map((u, i) =>
+        seedAnswer({
+          userId: u.id,
+          snippetId: snippet.id,
+          chosenOption: verdicts[i] ? "Pollack" : "Saithe",
+          createdAt: new Date(NOW.getTime() + i * 1000),
+          isCorrect: verdicts[i],
+        }),
+      ),
+    );
+
+    const r = await computeRoundup(prisma, { now: NOW });
+    expect(r.learning.leaderAgreementRate).toBe(0.75);
+    expect(r.learning.consensusAccuracy).toBe(r.learning.leaderAgreementRate);
+  });
+
   it("flags a genuinely split clip as contested", async () => {
     const snippet = await seedSnippet();
     const users = await Promise.all([seedUser(), seedUser(), seedUser(), seedUser()]);
@@ -282,6 +339,8 @@ describe.skipIf(!url)("computeRoundup (integration)", () => {
     expect(r.engagement.viewToIdConversion).toBeNull();
     expect(r.retention.returnRate).toBeNull();
     expect(r.learning.consensusAccuracy).toBeNull();
+    expect(r.learning.leaderAgreementRate).toBeNull();
+    expect(r.community.liveClipsWithConsensus).toBe(0);
   });
 
   it("rates web-vitals rows stored without a rating from their value", async () => {

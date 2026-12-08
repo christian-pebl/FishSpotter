@@ -56,6 +56,8 @@ export const ROUNDUP_CAVEATS: readonly string[] = [
   "Event-derived rows (sessions, watch time, clip views) count only spotters who accepted analytics, and start at the 19 Jun 2026 instrumentation ship.",
   "Answer-derived rows (IDs, First Sightings, streaks) are complete back to launch.",
   "isCorrect means 'matched the community leader', not a PEBL reference, and stays null until the consensus cron settles a clip.",
+  "learning.consensusAccuracy is agreement with the community leader, not accuracy: no PEBL reference is involved. learning.leaderAgreementRate carries the same value under an honest name; quote that one.",
+  "community.consensusReached counts ConsensusEvent rows, one per clip and winning name, so a clip whose leader changed counts twice and the figure can exceed the eligible count. For a count of clips, quote community.liveClipsWithConsensus against community.liveClipsEligibleForConsensus.",
   "Answer.points was scaled x10 by the 18 Jun 2026 Pebbles migration, so any cross-period Pebble comparison is apples-to-oranges.",
   "Watch time caps each tab at 5 minutes on any one clip (applied to all rows), and from 7 Oct 2026 the browser stops counting 2 minutes after the viewer's last input, so a tab left looping is not counted as viewing.",
   "idSpottersLast30d is the Atlas OP 3.2 figure: spotters with an ID in the 30 UTC days up to and including today (the /admin/metrics card on its last day), PEBL staff excluded. A guest whose login lapsed comes back as a new account, so a returning guest can occasionally count twice.",
@@ -124,12 +126,33 @@ export interface Roundup {
     catalogueSize: number;
     medianSpeciesPerSpotter: number | null;
     settledIds: number;
+    /**
+     * Kept under its old name for existing readers (the summary API and the
+     * metrics skill). It is NOT accuracy: it is the same figure as
+     * leaderAgreementRate.
+     */
     consensusAccuracy: number | null;
+    /**
+     * Share of settled IDs that match their clip's community leader
+     * (isCorrect true over isCorrect not null). Agreement with the crowd, not
+     * correctness against any reference.
+     */
+    leaderAgreementRate: number | null;
     topAnswers: Array<[string, number]>;
   };
   community: {
+    /** Clips, live or excluded, answered by at least CONSENSUS_THRESHOLD_USERS distinct spotters. */
     clipsEligibleForConsensus: number;
+    /**
+     * ConsensusEvent ROWS (one per clip and winning name), kept for existing
+     * readers. A clip whose leader changed has two, so this can exceed
+     * clipsEligibleForConsensus. Use liveClipsWithConsensus for clips.
+     */
     consensusReached: number;
+    /** Live clips answered by at least CONSENSUS_THRESHOLD_USERS distinct spotters. */
+    liveClipsEligibleForConsensus: number;
+    /** Live clips that have reached consensus, each counted once. */
+    liveClipsWithConsensus: number;
     answersRetroCredited: number;
     medianTimeToConsensusMs: number | null;
     contestedClips: number;
@@ -148,6 +171,27 @@ function median(values: number[]): number | null {
   const s = [...values].sort((a, b) => a - b);
   const mid = Math.floor(s.length / 2);
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+/**
+ * Clip-level consensus counts, live clips only. `consensusEvents` holds one row
+ * per (clip, winning name), so the clip count is the distinct snippet ids
+ * among them, not the row count.
+ */
+export function liveConsensusClipCounts(
+  distinctSpottersBySnippet: ReadonlyMap<string, number>,
+  consensusSnippetIds: Iterable<string>,
+  liveIds: ReadonlySet<string>,
+): { liveClipsEligibleForConsensus: number; liveClipsWithConsensus: number } {
+  let liveClipsEligibleForConsensus = 0;
+  for (const [snippetId, spotters] of distinctSpottersBySnippet) {
+    if (liveIds.has(snippetId) && spotters >= CONSENSUS_THRESHOLD_USERS) liveClipsEligibleForConsensus++;
+  }
+  const withConsensus = new Set<string>();
+  for (const snippetId of consensusSnippetIds) {
+    if (liveIds.has(snippetId)) withConsensus.add(snippetId);
+  }
+  return { liveClipsEligibleForConsensus, liveClipsWithConsensus: withConsensus.size };
 }
 
 export interface ComputeRoundupOptions {
@@ -339,8 +383,17 @@ export async function computeRoundup(
   }
   const topAnswers = [...answerFrequency.entries()].sort(([, a], [, b]) => b - a).slice(0, 8);
 
-  const eligible = [...answersBySnippet.values()].filter(
-    (list) => new Set(list.map((a) => a.userId)).size >= CONSENSUS_THRESHOLD_USERS,
+  const distinctSpottersBySnippet = new Map<string, number>();
+  for (const [snippetId, list] of answersBySnippet) {
+    distinctSpottersBySnippet.set(snippetId, new Set(list.map((a) => a.userId)).size);
+  }
+  const eligible = [...distinctSpottersBySnippet.values()].filter(
+    (spotters) => spotters >= CONSENSUS_THRESHOLD_USERS,
+  );
+  const liveConsensus = liveConsensusClipCounts(
+    distinctSpottersBySnippet,
+    consensusEvents.map((ce) => ce.snippetId),
+    liveIds,
   );
   const timesToConsensus: number[] = [];
   for (const ce of consensusEvents) {
@@ -454,11 +507,14 @@ export async function computeRoundup(
       medianSpeciesPerSpotter: median(unlocksByUserGroups.map((g) => g._count._all)),
       settledIds,
       consensusAccuracy: settledIds ? matched / settledIds : null,
+      leaderAgreementRate: settledIds ? matched / settledIds : null,
       topAnswers,
     },
     community: {
       clipsEligibleForConsensus: eligible.length,
       consensusReached: consensusEvents.length,
+      liveClipsEligibleForConsensus: liveConsensus.liveClipsEligibleForConsensus,
+      liveClipsWithConsensus: liveConsensus.liveClipsWithConsensus,
       answersRetroCredited,
       medianTimeToConsensusMs: median(timesToConsensus),
       contestedClips: contested,
