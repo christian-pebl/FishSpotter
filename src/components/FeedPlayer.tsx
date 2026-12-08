@@ -106,6 +106,9 @@ export interface FeedSnippet {
   lon: number | null;
   depthM: number | null;
   recordingDatetime: string | null;
+  /** Added since this spotter's previous visit and not yet answered
+   *  (src/lib/new-clips.ts). The card shows a "New" marker. */
+  isNew?: boolean;
 }
 
 interface FeedPlayerProps {

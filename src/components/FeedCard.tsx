@@ -1654,6 +1654,22 @@ export function FeedCard({
             </div>
           </button>
         )}
+        {/* "New since your last visit" marker (src/lib/new-clips.ts). Top left,
+            one row below the feed's "N new clips" banner, which holds the top
+            centre at the same moment; the bottom of the frame belongs to the
+            "Swipe up" hint. Gone once the clip is answered. Not a control, so
+            it takes no taps. */}
+        {snippet.isNew && !myAnswer && (
+          <div className="pointer-events-none absolute left-3 top-16 z-20">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-eyebrow text-white shadow-menu">
+              <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                <circle cx="4" cy="4" r="3" fill="currentColor" />
+              </svg>
+              New since last visit
+            </span>
+          </div>
+        )}
+
         {/* Safety net: a clip that fails to load (404 / bad codec) shows a clear
             badge + Skip instead of a silent frozen card. Non-blocking: the poster
             still backs the identify flow, so a still-frame ID is possible; Skip
