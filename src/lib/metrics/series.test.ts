@@ -347,6 +347,8 @@ describe("buildMetricSeries", () => {
     expect(accuracy.values).toEqual([50, 100, null]);
     expect(accuracy.total).toBeCloseTo((2 / 3) * 100);
     expect(accuracy.unit).toBe("percent");
+    // It is agreement with the community leader, so the card must not call it accuracy.
+    expect(accuracy.label).not.toMatch(/accuracy/i);
   });
 
   it("marks exactly the event-derived metrics, which are the consent-gated ones", () => {
