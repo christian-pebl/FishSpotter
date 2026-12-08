@@ -1,0 +1,60 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { PrismaClient } from "@prisma/client";
+
+vi.mock("@/lib/parental-consent", () => ({
+  loadConsentContext: vi.fn(async () => ({
+    consents: { account: "none", prize: "none" },
+    accountConsentGrantedAt: null,
+  })),
+}));
+
+import { loadPrizePing } from "./prize-ping-server";
+import { NO_PRIZE_PING } from "./prize-ping";
+
+const NOW = new Date("2026-12-08T12:00:00Z");
+
+function mockPrisma(opts: { earned: number; claimed?: boolean }) {
+  return {
+    answer: {
+      aggregate: vi.fn(async () => ({ _sum: { points: opts.earned } })),
+      findMany: vi.fn(async () =>
+        Array.from({ length: 8 }, (_, i) => ({ createdAt: new Date(NOW.getTime() - i * 5 * 86_400_000) })),
+      ),
+    },
+    pebblePurchase: { findFirst: vi.fn(async () => (opts.claimed ? { id: "p1" } : null)) },
+    user: {
+      findUnique: vi.fn(async () => ({
+        emailVerified: new Date("2026-09-01"),
+        createdAt: new Date("2026-08-01"),
+        trustScore: 100,
+        isGuest: false,
+        ageBracket: "18_plus",
+      })),
+    },
+  };
+}
+
+describe("loadPrizePing", () => {
+  afterEach(() => vi.clearAllMocks());
+
+  it("stops after the Pebble total for a spotter under the target", async () => {
+    const prisma = mockPrisma({ earned: 1879 });
+    expect(await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
+    expect(prisma.answer.aggregate).toHaveBeenCalledTimes(1);
+    expect(prisma.user.findUnique).not.toHaveBeenCalled();
+    expect(prisma.answer.findMany).not.toHaveBeenCalled();
+  });
+
+  it("says nothing to a spotter whose guide is already claimed", async () => {
+    const prisma = mockPrisma({ earned: 7066, claimed: true });
+    expect(await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
+  });
+
+  it("builds the message for a spotter over the target", async () => {
+    const prisma = mockPrisma({ earned: 2425 });
+    const ping = await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW);
+    expect(ping.show).toBe(true);
+    expect(ping.contact).toBe("you");
+    expect(ping.steps.map((s) => s.id)).toEqual(["age", "account"]);
+  });
+});

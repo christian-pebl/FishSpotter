@@ -10,6 +10,7 @@ import { FeedFilterNotice } from "@/components/FeedFilterNotice";
 import { VerificationBanner } from "@/components/VerificationBanner";
 import { GuestGate } from "@/components/guest/GuestGate";
 import { GuestSavePrompt } from "@/components/guest/GuestSavePrompt";
+import { PrizeWonNotice } from "@/components/PrizeWonNotice";
 import { safeParseJson } from "@/lib/safe-json";
 import { excludeBlockedSnippetsWhere } from "@/lib/snippet-blocklist";
 import { emptySpeciesIndex, loadSpeciesIndex } from "@/lib/snippet-species";
@@ -220,6 +221,7 @@ export default async function SnippetDetailPage({
       <VerificationBanner unverified={unverified} />
       <GuestGate />
       <GuestSavePrompt />
+      <PrizeWonNotice />
     </main>
   );
 }

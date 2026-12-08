@@ -1,0 +1,64 @@
+import type { PrismaClient } from "@prisma/client";
+import { PRIZE_TARGET_PEBBLES, SEASEARCH_GUIDE_ID } from "@/lib/prize";
+import { prizeClaimStatus } from "@/lib/prize-requirements";
+import { loadConsentContext } from "@/lib/parental-consent";
+import { NO_PRIZE_PING, buildPrizePing, type PrizePing } from "@/lib/prize-ping";
+
+/**
+ * The prize message for one spotter, judged from the same inputs the /pebbles
+ * page and POST /api/prize/claim use.
+ *
+ * Almost every spotter is under the target, so the first query is the Pebble
+ * total alone, and anyone under it returns there. Only a spotter over the
+ * target pays for the claim lookup, answer dates and consent context.
+ */
+export async function loadPrizePing(
+  prisma: PrismaClient,
+  userId: string,
+  now: Date,
+): Promise<PrizePing> {
+  const pointsAgg = await prisma.answer.aggregate({ _sum: { points: true }, where: { userId } });
+  const earned = pointsAgg._sum.points ?? 0;
+  if (earned < PRIZE_TARGET_PEBBLES) return NO_PRIZE_PING;
+
+  const [claim, user, answerDates] = await Promise.all([
+    prisma.pebblePurchase.findFirst({
+      where: { userId, itemId: SEASEARCH_GUIDE_ID },
+      select: { id: true },
+    }),
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        emailVerified: true,
+        createdAt: true,
+        trustScore: true,
+        isGuest: true,
+        ageBracket: true,
+      },
+    }),
+    prisma.answer.findMany({
+      where: { userId },
+      select: { createdAt: true },
+      orderBy: { createdAt: "desc" },
+      take: 1000,
+    }),
+  ]);
+  if (!user || claim) return NO_PRIZE_PING;
+
+  const consent = await loadConsentContext(prisma, userId, now);
+  const status = prizeClaimStatus(
+    {
+      earned,
+      isGuest: user.isGuest,
+      emailVerified: user.emailVerified,
+      createdAt: user.createdAt,
+      trustScore: user.trustScore,
+      answerDates: answerDates.map((a) => a.createdAt),
+      ageBand: user.ageBracket,
+      consents: consent.consents,
+      accountConsentGrantedAt: consent.accountConsentGrantedAt,
+    },
+    now,
+  );
+  return buildPrizePing({ earned, claimed: false, ageBand: user.ageBracket, status });
+}

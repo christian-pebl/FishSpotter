@@ -9,6 +9,7 @@ import { OnboardingTour } from "@/components/onboarding/OnboardingTour";
 import { VerificationBanner } from "@/components/VerificationBanner";
 import { GuestGate } from "@/components/guest/GuestGate";
 import { GuestSavePrompt } from "@/components/guest/GuestSavePrompt";
+import { PrizeWonNotice } from "@/components/PrizeWonNotice";
 import { NewClipsAlertPrompt } from "@/components/feed/NewClipsAlertPrompt";
 import { orderFeed } from "@/lib/feed-ordering";
 import { readinessFromAnsweredCount } from "@/lib/difficulty";
@@ -349,6 +350,7 @@ export default async function FeedPage({
           self-gate on session state, so they no-op for signed-in users. */}
       <GuestGate />
       <GuestSavePrompt />
+      <PrizeWonNotice />
       {session?.user?.id && (
         <NewClipsAlertPrompt eligible={newClipsPromptEligible} userId={session.user.id} />
       )}
