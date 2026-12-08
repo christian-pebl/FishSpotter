@@ -17221,6 +17221,7 @@
         "fishbase-fooditems:Conger-conger",
         "fishbase-fooditems:Gadus-morhua",
         "habitas:S26900",
+        "marlin:1179",
         "marlin:1497",
         "seasearch:carcinus-maenas",
         "worms:107381"
@@ -17592,6 +17593,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "mark:cmxf5dj1g00017iootly0g6w0": {
+          "sourceIds": [
+            "marlin:1497",
+            "marlin:1179"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1497",
+              "locator": "Summary > Identifying features",
+              "quote": "Variable in colour from dark green to orange or red.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1497",
+              "locator": "Summary > Description",
+              "quote": "Its colour is highly variable from dark green to orange and red.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1179",
+              "locator": "Summary > Description",
+              "quote": "It is reddish-brown in colour",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -17611,6 +17642,8 @@
       "sourceIds": [
         "fishbase-fooditems:Conger-conger",
         "fishbase-fooditems:Gadus-morhua",
+        "habitas:S26720",
+        "marlin:1175",
         "marlin:1179"
       ],
       "claims": {
@@ -17923,6 +17956,37 @@
             }
           ],
           "claimSupported": true
+        },
+        "mark:cmxf5dirp00007ioorip74evg": {
+          "sourceIds": [
+            "marlin:1179",
+            "habitas:S26720",
+            "marlin:1175"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1179",
+              "locator": "Summary > Identifying features",
+              "quote": "Last leg segment (dactyls) of walking legs ending in spine-like tips.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:S26720",
+              "locator": "Key Identification Features",
+              "quote": "Fifth pair of legs flattened to paddles bearing distinctive pattern.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1175",
+              "locator": "Summary > Identifying features",
+              "quote": "Pereopods 2-4 of slight build, pereopod 5 with violet tinted strongly paddled dactylus.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -17945,7 +18009,9 @@
         "doi:10.1093-icesjms-fss200",
         "habitas:S26720",
         "ices:crr325",
+        "marlin:1175",
         "marlin:1181",
+        "marlin:1497",
         "marlin:1501",
         "seasearch:necora-puber",
         "sifca:velvet-crab-2021",
@@ -18424,6 +18490,45 @@
             }
           ],
           "claimSupported": true
+        },
+        "mark:cmxf5djj200037ioon1y8q0sb": {
+          "sourceIds": [
+            "marlin:1181",
+            "habitas:S26720",
+            "marlin:1497",
+            "marlin:1175"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1181",
+              "locator": "Summary > Identifying features",
+              "quote": "Frontal margin with up to 10 narrow unequal teeth, middle two often larger.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:S26720",
+              "locator": "Description",
+              "quote": "Up to ten narrow teeth on frontal margin between the eyes and five pointed teeth on each side of the carapace.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1497",
+              "locator": "Summary > Identifying features",
+              "quote": "Three rounded lobes between the eyes.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1175",
+              "locator": "Summary > Identifying features",
+              "quote": "Wide orbits and three similar-sized rounded lobes between eyes.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -18445,6 +18550,7 @@
         "fishbase-fooditems:Merlangius-merlangus",
         "ices:crr325",
         "marlin:1175",
+        "marlin:1181",
         "seasearch:carcinus-maenas",
         "worms:1750291"
       ],
@@ -18874,6 +18980,36 @@
               "quote": "Liocarcinus corrugatus2, L. depurator2,3,4,6,8, L. marmoreus4, L. navigator7",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf5dja400027ioogd6prii4": {
+          "sourceIds": [
+            "marlin:1175",
+            "marlin:1181"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1175",
+              "locator": "Summary > Identifying features",
+              "quote": "Wide orbits and three similar-sized rounded lobes between eyes.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1175",
+              "locator": "Summary > Identifying features",
+              "quote": "Front of carapace with a median lobe slightly more prominent than two similar flanking lobes.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1181",
+              "locator": "Summary > Identifying features",
+              "quote": "Frontal margin with up to 10 narrow unequal teeth, middle two often larger.",
+              "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
+              "readOn": "2026-12-08"
             }
           ],
           "claimSupported": true
