@@ -20,9 +20,11 @@ import { TRANSITION } from "@/lib/motion";
 export interface NewClipsBannerProps {
   /** Feed-visible clips added since this spotter's lastFeedSeenAt watermark. */
   count: number;
+  /** Told when the spotter closes the banner, for anything waiting on its space. */
+  onDismiss?: () => void;
 }
 
-export function NewClipsBanner({ count }: NewClipsBannerProps) {
+export function NewClipsBanner({ count, onDismiss }: NewClipsBannerProps) {
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(count > 0);
 
@@ -30,6 +32,7 @@ export function NewClipsBanner({ count }: NewClipsBannerProps) {
 
   const dismiss = () => {
     setVisible(false);
+    onDismiss?.();
     // Fire-and-forget: the banner is a nicety, and a failed stamp just means it
     // shows again next visit. Never block the spotter on it.
     void fetch("/api/account/feed-seen", { method: "POST" }).catch(() => {});

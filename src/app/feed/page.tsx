@@ -26,6 +26,8 @@ import { FeedFilterNotice } from "@/components/FeedFilterNotice";
 import { archiveUrl, feedUrlForFilter } from "@/lib/archive-url";
 import { canReceiveOptionalEmail } from "@/lib/age";
 import { pinTutorialClip } from "@/lib/onboarding-clip";
+import { EASY_START_GOAL, leadWithEasyStart, pickEasyStart } from "@/lib/easy-start";
+import { loadEasyClips } from "@/lib/easy-start-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -155,7 +157,19 @@ export default async function FeedPage({
   //, a reasonable default since a signed-out visitor is, by definition,
   // new to this browser's session.
   const readiness = readinessFromAnsweredCount(answeredIds.size);
-  const orderedSnippets = orderFeed(snippets, answeredIds, seed, { readiness });
+  // On top of that ramp, a spotter's first EASY_START_GOAL clips are the
+  // clearest settled ones: one species each, chosen from how strongly the crowd
+  // agreed (src/lib/easy-start.ts). Not on a filtered feed, which is a
+  // selection the spotter chose. A failed lookup just leaves the plain order.
+  const easyStart = !hasSnippetFilter(filter) && answeredIds.size < EASY_START_GOAL;
+  const easyPicks = easyStart
+    ? pickEasyStart(await loadEasyClips().catch(() => []), seed)
+    : [];
+  const orderedSnippets = leadWithEasyStart(
+    orderFeed(snippets, answeredIds, seed, { readiness }),
+    easyPicks,
+    answeredIds,
+  );
 
   let needsTour = false;
   let unverified = false;
@@ -279,6 +293,13 @@ export default async function FeedPage({
         // Signed out means the guest gate below will cover the feed, so the
         // clips wait for it (src/lib/guest-gate.ts).
         holdVideoForGuestGate={!session?.user?.id}
+        // Progress toward the first goal, for a signed-in spotter still short
+        // of it. A signed-out visitor's guesses are not saved yet, so not theirs.
+        firstGoal={
+          session?.user?.id && easyStart
+            ? { initialCount: answeredIds.size, goal: EASY_START_GOAL }
+            : undefined
+        }
       />
       {/* A filtered feed must say so, or a spotter who launched one from the
           archive has no way to tell a 5-clip selection from a 5-clip site. */}
