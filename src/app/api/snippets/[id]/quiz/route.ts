@@ -25,7 +25,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { selectCandidates } from "@/lib/biodiversity/candidates";
 import { bucketFor } from "@/lib/biodiversity/buckets";
-import { normaliseCommonName } from "@/lib/biodiversity/gbif-match";
+import { resolveReferenceScientific } from "@/lib/reference-scientific";
 import { CATALOGUE } from "@/lib/idguide/catalogue";
 import { prisma } from "@/lib/prisma";
 
@@ -86,13 +86,7 @@ export async function GET(
   // hasn't run or failed, the candidate selector handles that path
   // by falling back to the catalogue. S7-T1: also null when the snippet
   // has no reference identification yet (snippet.staffAnswer === null).
-  const nameMap = snippet.staffAnswer
-    ? await prisma.speciesNameMap.findUnique({
-        where: { commonName: normaliseCommonName(snippet.staffAnswer) },
-        select: { scientificName: true },
-      })
-    : null;
-  const staffScientific = nameMap?.scientificName ?? null;
+  const staffScientific = await resolveReferenceScientific(snippet.staffAnswer);
 
   // OBIS probability lookup for the bucket. Null is fine, selector
   // falls back to catalogue.
