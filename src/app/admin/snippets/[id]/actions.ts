@@ -8,8 +8,11 @@ import { CATALOGUE } from "@/lib/idguide/catalogue";
 import { rescoreAnswers } from "@/lib/snippet-reference";
 
 export type SetReferenceResult = {
-  rescored: number;
-  nowCorrect: number;
+  /** answers on the clip */
+  answers: number;
+  /** of those, how many name the new reference (species or shape level) */
+  matched: number;
+  /** UnlockedSpecies rows this save tried to add (duplicates are skipped) */
   unlocked: number;
 };
 
@@ -76,13 +79,21 @@ export async function saveSnippetTrack(
 
 /**
  * Set (a catalogue species) or clear (null = indeterminate / community) a
- * snippet's reference, then retro-judge every answer's VERDICT on it and
- * retro-unlock the species for now-correct spotters. Admin-only.
+ * snippet's reference, and retro-unlock the species for spotters whose answer
+ * names it. Admin-only.
  *
  * Pebbles invariant: this never writes `Answer.points`. Points are live
  * Pebbles (submit awards + consensus credits); the matcher's 0/1/2 scale is
  * the retired model, and writing it here destroyed real balances (P0,
- * 2026-07-06). Only `isCorrect` and unlocks change.
+ * 2026-07-06).
+ *
+ * Nor does it write `Answer.isCorrect` (since 8 Dec 2026). `isCorrect` means
+ * "matched the community leader": it is null until the consensus cron settles
+ * the clip, and the cron is its only writer (src/lib/consensus.ts). This action
+ * used to re-judge every answer against the reference. On a settled clip the
+ * cron overwrote that on its next tick, but on an unsettled clip the reference
+ * verdict stayed, and the roundup and confusion matrix then counted it as
+ * agreement with the crowd. Only the reference and unlocks change now.
  *
  * A non-null value must be a catalogue species (the editor picks from the
  * catalogue). Clearing makes it a community clip (answers go pending; the
@@ -118,12 +129,6 @@ export async function setSnippetReference(
 
   await prisma.$transaction([
     prisma.snippet.update({ where: { id: snippetId }, data: { staffAnswer } }),
-    ...rescored.map((r) =>
-      prisma.answer.update({
-        where: { id: r.id },
-        data: { isCorrect: r.isCorrect },
-      }),
-    ),
     ...(unlocks.length
       ? [
           prisma.unlockedSpecies.createMany({
@@ -138,8 +143,8 @@ export async function setSnippetReference(
   revalidatePath(`/admin/snippets/${snippetId}`);
 
   return {
-    rescored: rescored.length,
-    nowCorrect: rescored.filter((r) => r.isCorrect === true).length,
+    answers: rescored.length,
+    matched: rescored.filter((r) => r.isCorrect === true).length,
     unlocked: unlocks.length,
   };
 }
