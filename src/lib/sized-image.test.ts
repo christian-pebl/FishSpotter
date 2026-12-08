@@ -142,6 +142,16 @@ describe("sizedImage", () => {
     expect(wiki.crossOrigin).toBe("anonymous");
     expect(wiki.fallbackSrc).toContain("/960px-");
 
+    // The host Wikimedia's API has returned since Nov 2026 gets the same treatment.
+    const thumbHost = sizedImage(
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pleurobrachia_pileus_428757741.jpg/1280px-Pleurobrachia_pileus_428757741.jpg",
+      HOSTS,
+    );
+    expect(thumbHost.src).toBe(
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pleurobrachia_pileus_428757741.jpg/500px-Pleurobrachia_pileus_428757741.jpg",
+    );
+    expect(thumbHost.crossOrigin).toBe("anonymous");
+
     const inatUrl = "https://inaturalist-open-data.s3.amazonaws.com/photos/601555050/medium.jpg";
     const inat = sizedImage(inatUrl, HOSTS);
     expect(inat.src).toBe(inatUrl);

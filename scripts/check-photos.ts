@@ -43,7 +43,8 @@ const UA = "FishSpotter/1.0 (https://fish-spotter.vercel.app; hello@pebl-cic.co.
  * own serial, delayed lane, and a real visitor (ten images, residential IP,
  * browser headers) never comes close to the limit.
  */
-const WIKIMEDIA_HOST = "upload.wikimedia.org";
+const WIKIMEDIA_HOSTS = ["upload.wikimedia.org", "thumb.wikimedia.org"];
+const isWikimedia = (url: string) => WIKIMEDIA_HOSTS.some((h) => url.includes(h));
 const WIKIMEDIA_DELAY_MS = 1200;
 const OTHER_CONCURRENCY = 8;
 /**
@@ -167,8 +168,8 @@ async function main() {
   // --- liveness + payload ---
   if (!OPTS.skipLiveness) {
     const targets = rows.map((r) => ({ sci: r.scientificName, url: r.webpUrl ?? r.url }));
-    const commons = targets.filter((t) => t.url.includes(WIKIMEDIA_HOST));
-    const others = targets.filter((t) => !t.url.includes(WIKIMEDIA_HOST));
+    const commons = targets.filter((t) => isWikimedia(t.url));
+    const others = targets.filter((t) => !isWikimedia(t.url));
     console.log(`\nFetching ${targets.length} photo URLs (${commons.length} via Commons, serially)...`);
 
     const otherResults = await mapPool(others, OTHER_CONCURRENCY, (t) => probe(t.url));

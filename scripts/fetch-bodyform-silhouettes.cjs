@@ -203,6 +203,15 @@ const TARGETS = [
     attribution: "Guillaume Dera, via PhyloPic",
     source: "https://www.phylopic.org/images/f2fb5773-f8ff-45b0-9c6c-cc5aef3c93d5",
   },
+  {
+    // Not a jellyfish: the sea gooseberry is a comb jelly (Ctenophora). Added 8 Dec 2026.
+    file: "comb-jelly",
+    uuid: "2420a40a-d027-4ebd-a44e-8e17352e68c2",
+    taxon: "Pleurobrachia pileus (Ctenophora)",
+    license: "CC0 1.0",
+    attribution: "Public Domain (CC0 1.0), via PhyloPic",
+    source: "https://www.phylopic.org/images/2420a40a-d027-4ebd-a44e-8e17352e68c2",
+  },
 ];
 
 async function getBuild() {

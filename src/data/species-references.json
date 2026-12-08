@@ -4491,10 +4491,10 @@
       "year": 1983,
       "url": "https://cdn.fieldstudiescouncil.net/fsj/vol5.5_160.pdf",
       "identifier": "Field Studies 5 (1983) 867-882",
-      "verifyMode": "pdf",
       "expectText": [
         "Asterina gibbosa"
-      ]
+      ],
+      "verifyMode": "pdf"
     },
     "msip:callionymus-maculatus": {
       "kind": "web",
@@ -4632,6 +4632,104 @@
         "Gadus minutus"
       ],
       "verifyMode": "pdf"
+    },
+    "worms:106386": {
+      "kind": "worms",
+      "title": "Pleurobrachia pileus (O. F. Müller, 1776)",
+      "publisher": "World Register of Marine Species (WoRMS Editorial Board)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=106386",
+      "licence": "CC BY 4.0",
+      "identifier": "AphiaID:106386",
+      "expectText": [
+        "Pleurobrachia pileus"
+      ]
+    },
+    "marlin:2050": {
+      "kind": "marlin",
+      "title": "Sea Gooseberry (Pleurobrachia pileus) - MarLIN species information review",
+      "publisher": "Marine Life Information Network, Marine Biological Association of the UK",
+      "url": "https://www.marlin.ac.uk/species/detail/2050",
+      "expectText": [
+        "Pleurobrachia pileus"
+      ],
+      "expectCommonName": "Sea Gooseberry"
+    },
+    "worms:107345": {
+      "kind": "worms",
+      "title": "Macropodia rostrata (Linnaeus, 1761)",
+      "publisher": "World Register of Marine Species (WoRMS Editorial Board)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107345",
+      "licence": "CC BY 4.0",
+      "identifier": "AphiaID:107345",
+      "expectText": [
+        "Macropodia rostrata"
+      ]
+    },
+    "marlin:1971": {
+      "kind": "marlin",
+      "title": "Slender spider crab (Macropodia tenuirostris)",
+      "publisher": "Marine Life Information Network, Marine Biological Association of the UK",
+      "url": "https://www.marlin.ac.uk/species/detail/1971",
+      "expectText": [
+        "Macropodia tenuirostris"
+      ],
+      "expectCommonName": "Slender spider crab"
+    },
+    "marlin:2108": {
+      "kind": "marlin",
+      "title": "Spider crab (Macropodia deflexa)",
+      "publisher": "Marine Life Information Network, Marine Biological Association of the UK",
+      "url": "https://www.marlin.ac.uk/species/detail/2108",
+      "expectText": [
+        "Macropodia deflexa"
+      ],
+      "expectCommonName": "Spider crab"
+    },
+    "naturalis:macropodia-rostrata": {
+      "kind": "web",
+      "title": "Macrobenthos of the North Sea - Crustacea: Macropodia rostrata",
+      "publisher": "Naturalis Biodiversity Center, Marine Species Identification Portal",
+      "url": "https://ns-crustacea.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=120020",
+      "identifier": "120020",
+      "expectText": [
+        "Macropodia rostrata"
+      ]
+    },
+    "habitas:E50": {
+      "kind": "web",
+      "title": "Pleurobrachia pileus - Species account, Marine Biodiversity Data Portal - NI",
+      "authors": [
+        "Picton, B.E.",
+        "Keatley, L.",
+        "Morrow, C.C."
+      ],
+      "publisher": "Marine Biodiversity Data Portal - NI",
+      "year": 2026,
+      "url": "https://habitas.org/mbdp/species.php?item=E50",
+      "identifier": "E50",
+      "expectText": [
+        "Pleurobrachia pileus"
+      ]
+    },
+    "swt:comb-jelly": {
+      "kind": "web",
+      "title": "Comb jelly - Snorkel Scotland",
+      "publisher": "Scottish Wildlife Trust",
+      "url": "https://snorkel.scottishwildlifetrust.org.uk/?p=1009350",
+      "expectText": [
+        "Pleurobrachia pileus"
+      ],
+      "expectCommonName": "Comb jelly"
+    },
+    "vims:sea-gooseberry": {
+      "kind": "web",
+      "title": "Sea Gooseberry",
+      "publisher": "Virginia Institute of Marine Science",
+      "url": "https://www.vims.edu/bayinfo/jellyfish/guide/sea_gooseberry.php",
+      "expectText": [
+        "Pleurobrachia"
+      ],
+      "expectCommonName": "Sea Gooseberry"
     }
   },
   "species": {
@@ -33755,6 +33853,446 @@
               "quote": "Harbor seals are hunted for their blubber, meat, fur, and skin.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        }
+      }
+    },
+    "Pleurobrachia pileus": {
+      "identity": {
+        "aphiaId": 106386,
+        "acceptedName": "Pleurobrachia pileus",
+        "authority": "(O. F. Müller, 1776)",
+        "rank": "Species",
+        "phylum": "Ctenophora",
+        "class": "Tentaculata",
+        "order": "Cydippida",
+        "family": "Cydippidae",
+        "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=106386",
+        "resolvedOn": "2026-12-08"
+      },
+      "sourceIds": [
+        "habitas:E50",
+        "marlin:2050",
+        "swt:comb-jelly",
+        "vims:sea-gooseberry",
+        "worms:106386"
+      ],
+      "claims": {
+        "fieldNote": {
+          "sourceIds": [
+            "swt:comb-jelly",
+            "vims:sea-gooseberry",
+            "marlin:2050",
+            "habitas:E50"
+          ],
+          "support": [
+            {
+              "sourceId": "swt:comb-jelly",
+              "locator": "Comb jelly",
+              "quote": "Though jelly is in the name, this goup, called ctenophores (pronounced tea-no-fores), are distinct from jellyfish.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "vims:sea-gooseberry",
+              "locator": "Sting",
+              "quote": "Ctenophores like the sea gooseberry do not sting.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Identifying features",
+              "quote": "Transparent ovoid to spherical body 1-2.5 cm high.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:E50",
+              "locator": "Description",
+              "quote": "On the body there are eight, even, longitudinal combs that run almost from one end of the animal to the other.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "These combs consist of plates of transverse rows of hairs that beat in waves downwards, which produces the shimmering effect.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "The fishing tentacles are up to 15-20 times the length of the body (up to 50 cm long), bear lateral filaments, and can be completely retracted into the body.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:size": {
+          "sourceIds": [
+            "marlin:2050"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Identifying features",
+              "quote": "Transparent ovoid to spherical body 1-2.5 cm high.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "The fishing tentacles are up to 15-20 times the length of the body (up to 50 cm long), bear lateral filaments, and can be completely retracted into the body.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:habitat": {
+          "sourceIds": [
+            "marlin:2050",
+            "habitas:E50"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Habitat",
+              "quote": "Pelagic in coastal waters but may sometimes become trapped in intertidal pools.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:E50",
+              "locator": "Habitat",
+              "quote": "Found in the water column, mostly commonly May to September but can be present most of the year (aside from winter months).",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:behavior": {
+          "sourceIds": [
+            "marlin:2050"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "It swims with eight longitudinal combs, arranged in four paired rows, that give the comb jellies (ctenophores) their characteristic shimmering appearance.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "These plates are phosphorescent at night.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "diet:eats:0": {
+          "sourceIds": [
+            "marlin:2050",
+            "habitas:E50"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Additional information",
+              "quote": "Pleurobrachia pileus is a carnivore, preying on zooplankton, especially copepods.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:E50",
+              "locator": "Description",
+              "quote": "It has two long retractable feeding tentacles that can be up to 50 cm long and are usually 15 - 20 times the size of the body itself.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g2tm00007i0wgx2c14js": {
+          "sourceIds": [
+            "habitas:E50",
+            "marlin:2050",
+            "swt:comb-jelly",
+            "vims:sea-gooseberry"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:E50",
+              "locator": "Description",
+              "quote": "On the body there are eight, even, longitudinal combs that run almost from one end of the animal to the other.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "These combs consist of plates of transverse rows of hairs that beat in waves downwards, which produces the shimmering effect.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "swt:comb-jelly",
+              "locator": "Comb jelly",
+              "quote": "Though jelly is in the name, this goup, called ctenophores (pronounced tea-no-fores), are distinct from jellyfish.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "vims:sea-gooseberry",
+              "locator": "Sting",
+              "quote": "Ctenophores like the sea gooseberry do not sting.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g2tm00017i0wz3dptv99": {
+          "sourceIds": [
+            "marlin:2050"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Summary > Description",
+              "quote": "The fishing tentacles are up to 15-20 times the length of the body (up to 50 cm long), bear lateral filaments, and can be completely retracted into the body.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g2tm00027i0wdzdxy4ui": {
+          "sourceIds": [
+            "marlin:2050",
+            "habitas:E50"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Identifying features",
+              "quote": "Transparent ovoid to spherical body 1-2.5 cm high.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "habitas:E50",
+              "locator": "Description",
+              "quote": "The body is mostly transparent.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        }
+      }
+    },
+    "Macropodia": {
+      "identity": {
+        "aphiaId": 107345,
+        "acceptedName": "Macropodia rostrata",
+        "authority": "(Linnaeus, 1761)",
+        "rank": "Species",
+        "phylum": "Arthropoda",
+        "class": "Malacostraca",
+        "order": "Decapoda",
+        "family": "Inachidae",
+        "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107345",
+        "resolvedOn": "2026-12-08",
+        "resolvedVia": "Macropodia rostrata"
+      },
+      "sourceIds": [
+        "marlin:1971",
+        "marlin:2108",
+        "naturalis:macropodia-rostrata",
+        "worms:107345"
+      ],
+      "claims": {
+        "fieldNote": {
+          "sourceIds": [
+            "marlin:1971",
+            "naturalis:macropodia-rostrata",
+            "marlin:2108"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1971",
+              "locator": "Identifying features",
+              "quote": "Triangular shaped carapace.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace appreciably narrowed anteriorly, frontal region produced as a tapering bifid rostrum",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1971",
+              "locator": "Identifying features",
+              "quote": "Second to fifth pair of legs very long and slender.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace and pereiopods greyish to yellowish or reddish-brown, sometimes with white markings.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2108",
+              "locator": "Summary > Description",
+              "quote": "It may grow up to 3 cm in length",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1971",
+              "locator": "Summary > Additional information",
+              "quote": "The arrangement of spines on the upper surface are diagnostic of species of Macropodia (see Ingle 1980 & 1996 for further details).",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:depth": {
+          "sourceIds": [
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Depth range from lower shore to about 130 metres, chiefly on muddy sand.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:size": {
+          "sourceIds": [
+            "marlin:2108",
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2108",
+              "locator": "Summary > Description",
+              "quote": "It may grow up to 3 cm in length",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace length up to 16 (28) mm.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "trait:habitat": {
+          "sourceIds": [
+            "naturalis:macropodia-rostrata",
+            "marlin:2108"
+          ],
+          "support": [
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Depth range from lower shore to about 130 metres, chiefly on muddy sand.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:2108",
+              "locator": "Summary > Habitat",
+              "quote": "Macropodia deflexa are commonly found on mixed sandy substratum in the shallow sublittoral or offshore amongst seaweeds or hydroids.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g7yx00007i00yomz3bre": {
+          "sourceIds": [
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace appreciably narrowed anteriorly, frontal region produced as a tapering bifid rostrum",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g7yx00017i00mq48x6qp": {
+          "sourceIds": [
+            "marlin:1971",
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1971",
+              "locator": "Identifying features",
+              "quote": "Second to fifth pair of legs very long and slender.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Second to fifth pereiopods very slender",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmxf6g7yx00027i00pdpiqdr8": {
+          "sourceIds": [
+            "marlin:1971",
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1971",
+              "locator": "Identifying features",
+              "quote": "Triangular shaped carapace.",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace appreciably narrowed anteriorly",
+              "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
             }
           ],
           "claimSupported": true

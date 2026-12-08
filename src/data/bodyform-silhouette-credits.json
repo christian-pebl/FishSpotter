@@ -250,5 +250,12 @@
     "attribution": "Public Domain (CC0 1.0), via PhyloPic",
     "license": "CC0 1.0",
     "source": "https://www.phylopic.org/images/8d538340-49b0-4950-8dbc-ad4942363bb5"
+  },
+  "comb-jelly": {
+    "taxon": "Pleurobrachia pileus (Ctenophora)",
+    "imageUuid": "2420a40a-d027-4ebd-a44e-8e17352e68c2",
+    "attribution": "Public Domain (CC0 1.0), via PhyloPic",
+    "license": "CC0 1.0",
+    "source": "https://www.phylopic.org/images/2420a40a-d027-4ebd-a44e-8e17352e68c2"
   }
 }

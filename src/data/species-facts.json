@@ -518,6 +518,17 @@
       "text": "A seabed scavenger whose shell is usually covered with algae; adults winter below 50 m and return to coastal waters from April to June"
     }
   },
+  "Macropodia": {
+    "depth": {
+      "text": "From the lower shore down to about 130 m"
+    },
+    "size": {
+      "text": "Shell up to about 3 cm long; up to 16 mm, rarely 28 mm, in Macropodia rostrata"
+    },
+    "habitat": {
+      "text": "Chiefly on muddy sand, and on mixed sandy ground among seaweeds or hydroids"
+    }
+  },
   "Pagurus bernhardus": {
     "depth": {
       "text": "From mean tide level down to about 140 m, and occasionally as deep as 500 m"
@@ -810,6 +821,17 @@
     },
     "behaviour": {
       "text": "Gathers in swarms; has no seabed stage in its life cycle and can glow brightly at night if disturbed"
+    }
+  },
+  "Pleurobrachia pileus": {
+    "size": {
+      "text": "Body 1 to 2.5 cm high; its two fishing tentacles reach up to 50 cm, 15 to 20 times the body length"
+    },
+    "habitat": {
+      "text": "Open coastal water, sometimes trapped in rock pools; commonest from May to September"
+    },
+    "behaviour": {
+      "text": "Swims by beating its eight comb rows, which shimmer and are phosphorescent at night"
     }
   },
   "Eutrigla gurnardus": {

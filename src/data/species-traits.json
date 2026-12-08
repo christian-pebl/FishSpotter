@@ -1559,6 +1559,44 @@
     ],
     "fieldNote": "A long-legged crab whose shell narrows at the front to a short forked rostrum projecting between the eyes. Legs 2 to 5 are long, slender and spider-like, the first pair carries the pincers, and the shell is usually covered with algae or encrusting invertebrates. The great spider crab has a pear-shaped shell and is found around all British coasts, though it is less common in the south and west. The larger common spider crab has a circular to oval shell, broad at the back and narrow at the front, reaches 20 cm in body length, and lives in south and west Britain and Ireland."
   },
+  "Macropodia": {
+    "commonName": "Long-legged Spider Crab",
+    "shapeClass": "crab",
+    "bodyShape": [],
+    "size": "small",
+    "coloration": [
+      "uniform",
+      "mottled"
+    ],
+    "markings": [
+      "none"
+    ],
+    "finShape": [],
+    "features": [
+      "none"
+    ],
+    "behavior": [
+      "on-bottom",
+      "hiding"
+    ],
+    "habitat": [
+      "sandy-bottom",
+      "kelp"
+    ],
+    "movement": [
+      "crawl"
+    ],
+    "carapaceTexture": [
+      "warty"
+    ],
+    "crabFeatures": [
+      "long-legs"
+    ],
+    "crabForm": [
+      "spider"
+    ],
+    "fieldNote": "A small spider crab whose triangular shell narrows at the front to a pointed snout, the rostrum, and whose legs are very long and thread-thin. The shell is greyish to yellowish or reddish-brown, sometimes with white markings, and only up to about 3 cm long. The species are told apart by the pattern of spines on the upper shell."
+  },
   "Pagurus bernhardus": {
     "commonName": "Hermit Crab",
     "shapeClass": "crab",
@@ -2229,6 +2267,37 @@
       "saucer"
     ],
     "fieldNote": "A small jellyfish with a deep, mushroom-shaped bell, pale red to mauve-brown or purple, whose upper surface is covered in warts full of stinging cells. Eight thin, hair-like tentacles trail from the bell margin, sometimes as far as 3 m, and four thick, frilled oral arms hang from the mouth tube at its centre. It has no seabed stage at all and lives its whole life in open water. It is uncommon around the British Isles but turns up over deep water off the west and north coasts, sometimes in swarms, and can glow brightly at night if disturbed. The sting is potent and painful, though limited in time and extent."
+  },
+  "Pleurobrachia pileus": {
+    "commonName": "Sea Gooseberry",
+    "shapeClass": "jellyfish",
+    "bodyShape": [],
+    "size": "small",
+    "coloration": [
+      "iridescent"
+    ],
+    "markings": [
+      "none"
+    ],
+    "finShape": [],
+    "features": [
+      "none"
+    ],
+    "behavior": [
+      "hovering"
+    ],
+    "habitat": [
+      "open-water",
+      "midwater"
+    ],
+    "movement": [
+      "drifting",
+      "water-column"
+    ],
+    "bellForm": [
+      "comb-jelly"
+    ],
+    "fieldNote": "A comb jelly, not a true jellyfish, and it does not sting. A small, clear, almost round body 1 to 2.5 cm high, with eight rows of beating combs running nearly end to end that give it a shimmering look. Two long fishing tentacles trail behind and can be pulled right back into the body."
   },
   "Eutrigla gurnardus": {
     "commonName": "Grey gurnard",

@@ -67,6 +67,10 @@ const IMAGE_HOSTS = [
   "https://pub-b0fda9a751144df59165871565716de4.r2.dev",
   "https://inaturalist-open-data.s3.amazonaws.com",
   "https://upload.wikimedia.org",
+  // Wikimedia's API began returning thumbnails on this host in Nov 2026 (8 Dec
+  // 2026: 7 European lobster rows and 1 sea gooseberry row), and the CSP was
+  // blocking every one of them as a broken tile.
+  "https://thumb.wikimedia.org",
   "https://live.staticflickr.com",
   "https://www.artsobservasjoner.no",
   "https://tile.openstreetmap.org",

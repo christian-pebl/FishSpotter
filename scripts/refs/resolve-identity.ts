@@ -251,9 +251,13 @@ async function main() {
     const aphiaId = rec.valid_AphiaID ?? rec.AphiaID;
     await sleep(DELAY_MS);
     const synonyms = await wormsSynonyms(aphiaId);
-    // Every string a source page might legitimately use for this animal.
+    // Every string a source page might legitimately use for this animal. A
+    // group-level key pinned by `fetchName` ("Macropodia", "Majoidea") is NOT
+    // one of them: a page title naming "Macropodia tenuirostris" contains
+    // "Macropodia", so keeping the key bound the long-legged spider crab to a
+    // congener's page under a title built from our own names (8 Dec 2026).
     const nameCandidates = Array.from(
-      new Set([name, lookupName, acceptedName, rec.scientificname, ...synonyms].filter(Boolean)),
+      new Set([via ? null : name, lookupName, acceptedName, rec.scientificname, ...synonyms].filter(Boolean)),
     ) as string[];
 
     const sourceIds: string[] = [];
