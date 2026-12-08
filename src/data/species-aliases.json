@@ -180,6 +180,17 @@
       "Majidae"
     ]
   },
+  "Macropodia": {
+    "commonName": "Long-legged Spider Crab",
+    "aliases": [
+      "long-legged spider crab",
+      "long legged spider crab",
+      "slender spider crab",
+      "Macropodia rostrata",
+      "Macropodia tenuirostris",
+      "Macropodia deflexa"
+    ]
+  },
   "Pagurus bernhardus": {
     "commonName": "Hermit Crab",
     "aliases": ["common hermit crab", "Pagurus"]
@@ -263,6 +274,10 @@
   "Pelagia noctiluca": {
     "commonName": "Mauve Stinger",
     "aliases": ["mauve stinger jellyfish", "purple jellyfish", "Pelagia"]
+  },
+  "Pleurobrachia pileus": {
+    "commonName": "Sea Gooseberry",
+    "aliases": ["sea gooseberries", "gooseberry", "comb jelly", "Pleurobrachia"]
   },
   "Echinus esculentus": {
     "commonName": "Edible sea urchin",

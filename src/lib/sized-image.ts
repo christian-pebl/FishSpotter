@@ -102,8 +102,12 @@ export function optimizedSrcSet(url: string, widths: readonly number[] = TILE_WI
  */
 const WIKIMEDIA_TILE_PX = 500;
 
+// Both hosts: Wikimedia's API began returning thumb.wikimedia.org addresses in
+// Nov 2026, with the same path layout and the same sizes on demand.
 const WIKIMEDIA_THUMB =
-  /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/[a-z]+\/thumb\/.+\/)(\d+)(px-[^/]+)$/;
+  /^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/[a-z]+\/thumb\/.+\/)(\d+)(px-[^/]+)$/;
+
+const WIKIMEDIA_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
 
 /**
  * The smaller size of a third-party photo, when its host publishes one at a
@@ -138,9 +142,9 @@ export function sizedImage(url: string, hosts: readonly string[] = optimizerHost
     };
   }
   const src = smallerThirdParty(url);
-  // upload.wikimedia.org sets a `WMF-Uniq` cookie on image responses and sends
+  // Both Wikimedia hosts set a `WMF-Uniq` cookie on image responses and send
   // `Access-Control-Allow-Origin: *`. An anonymous load gets the same picture
   // and the browser discards the cookie.
-  const anonymous = hostOf(src) === "upload.wikimedia.org";
+  const anonymous = WIKIMEDIA_HOSTS.has(hostOf(src) ?? "");
   return { src, fallbackSrc: url, ...(anonymous ? { crossOrigin: "anonymous" as const } : {}) };
 }

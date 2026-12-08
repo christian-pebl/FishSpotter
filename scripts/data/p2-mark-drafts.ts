@@ -457,6 +457,42 @@ export const P2_MARK_DRAFTS: Record<string, Feature[]> = {
         "Two long antennae sweep back from the head, often reddish against the dark blue-black body (a live lobster is not red).",
     },
   ],
+  // ---- Long-legged spider crab, genus-level (added 8 Dec 2026) ----
+  // Worded from Naturalis' North Sea crustacea key (Macropodia rostrata) and
+  // MarLIN's two Macropodia pages; bound in species-references.json.
+  Macropodia: [
+    {
+      label: "Pointed snout",
+      description: "The shell narrows at the front to a pointed snout, the rostrum.",
+    },
+    {
+      label: "Thread-thin leg",
+      description:
+        "One of the long walking legs. The second to fifth pairs are all very long and slender, like a spider's.",
+    },
+    {
+      label: "Triangular shell",
+      description: "A small triangular shell, broad at the back and narrowing to the front.",
+    },
+  ],
+  // ---- Sea gooseberry, a comb jelly on the Jellyfish tile (added 8 Dec 2026) ----
+  // Worded from MarLIN 2050 and the NI Marine Biodiversity Data Portal account.
+  "Pleurobrachia pileus": [
+    {
+      label: "Eight comb rows",
+      description:
+        "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look. The combs make it a comb jelly, not a true jellyfish, and it does not sting.",
+    },
+    {
+      label: "Fishing tentacle",
+      description:
+        "One of the two fishing tentacles. They carry side filaments, can stretch to 15 to 20 times the length of the body, and can be pulled right back into it.",
+    },
+    {
+      label: "Clear body edge",
+      description: "The edge of the transparent, almost round body, which is only 1 to 2.5 cm high.",
+    },
+  ],
   "Phoca vitulina": [
     {
       label: "Short dished 'puppy' face",

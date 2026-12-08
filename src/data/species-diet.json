@@ -1363,6 +1363,14 @@
       }
     ]
   },
+  "Pleurobrachia pileus": {
+    "eats": [
+      {
+        "text": "Zooplankton, especially copepods, caught on its fishing tentacles"
+      }
+    ],
+    "eatenBy": []
+  },
   "Eutrigla gurnardus": {
     "eats": [
       {

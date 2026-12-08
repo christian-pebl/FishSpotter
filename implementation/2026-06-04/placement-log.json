@@ -14033,3 +14033,447 @@
     }
   ]
 }
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 5,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.4865,
+          "overlayY": 0.481,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Two fishing tentacles",
+          "description": "Two long fishing tentacles with side filaments trail behind, and can be pulled right back into the body.",
+          "overlayX": 0.531,
+          "overlayY": 0.617,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Clear round body",
+          "description": "A transparent, almost round body only 1 to 2.5 cm high.",
+          "overlayX": 0.489,
+          "overlayY": 0.465,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 is placed directly over one of the iridescent comb rows."
+          },
+          {
+            "number": 2,
+            "label": "Two fishing tentacles",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 65,
+            "note": "Marker 2 sits near the base of the trailing tentacle structure inside the body rather than on the extended tentacle outside."
+          },
+          {
+            "number": 3,
+            "label": "Clear round body",
+            "featurePresentAtRing": true,
+            "alignment": "off",
+            "clarity": 70,
+            "note": "Marker 3 is crowded in the center near comb rows instead of highlighting the outer transparent body shape."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "The photo clearly shows the sea gooseberry features, but markers 2 and 3 are clustered in the center. Reposition marker 3 to the transparent outer body wall and marker 2 onto the trailing tentacle below."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 5,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.5645,
+          "overlayY": 0.2565,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin legs",
+          "description": "The second to fifth pairs of legs are very long and slender, like a spider's.",
+          "overlayX": 0.473,
+          "overlayY": 0.5375,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.49,
+          "overlayY": 0.5305,
+          "overlayRadius": 0.0876
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 60,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 55,
+            "note": "Marker 1 is placed accurately on the rostrum, though camouflage algae obscures detail slightly."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin legs",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 70,
+            "note": "Marker 2 is placed on the side of the main carapace body rather than directly on a leg."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 65,
+            "note": "Marker 3 sits directly on the bulbous central shell."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 2 is placed on the main body shell instead of an actual slender leg segment. Move marker 2 onto one of the long, clear leg shafts extending out."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 4,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.4865,
+          "overlayY": 0.4735,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Fishing tentacle",
+          "description": "One of the two long fishing tentacles, trailing out well beyond the body. They carry side filaments and can be pulled right back into the body.",
+          "overlayX": 0.5735,
+          "overlayY": 0.737,
+          "overlayRadius": 0.1575
+        },
+        {
+          "label": "Clear body edge",
+          "description": "The edge of the transparent, almost round body, which is only 1 to 2.5 cm high.",
+          "overlayX": 0.2315,
+          "overlayY": 0.294,
+          "overlayRadius": 0.1
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 1 sits directly on one of the prominent shimmering comb rows running down the body."
+          },
+          {
+            "number": 2,
+            "label": "Fishing tentacle",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 75,
+            "note": "Marker 2 is placed near the trailing tentacle structure at the lower part of the body, though slightly overlapping a comb row."
+          },
+          {
+            "number": 3,
+            "label": "Clear body edge",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 85,
+            "note": "Marker 3 is very close to the outer edge of the transparent body, positioned slightly inside the margin."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "The photo clearly shows the diagnostic features of the Sea Gooseberry. Reposition marker 2 directly onto the trailing tentacle strand and nudge marker 3 slightly outward onto the clear body edge."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 1,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.566,
+          "overlayY": 0.2565,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin leg",
+          "description": "One of the long walking legs. The second to fifth pairs are all very long and slender, like a spider's.",
+          "overlayX": 0.663,
+          "overlayY": 0.8055,
+          "overlayRadius": 0.20160000000000003
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.49,
+          "overlayY": 0.5285,
+          "overlayRadius": 0.08775
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 65,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 60,
+            "note": "Marker 1 sits directly on the elongated rostrum structure extending from the front of the shell."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin leg",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 75,
+            "note": "Marker 2 is correctly placed on one of the slender, long walking legs."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 70,
+            "note": "Marker 3 sits in the middle of the small main body carapace."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately placed on their corresponding diagnostic features. The annotations are well-positioned for an identification game."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": true,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 4,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.49,
+          "overlayY": 0.4755,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Fishing tentacle",
+          "description": "One of the two long fishing tentacles, trailing out well beyond the body. They carry side filaments and can be pulled right back into the body.",
+          "overlayX": 0.5725,
+          "overlayY": 0.723,
+          "overlayRadius": 0.1665
+        },
+        {
+          "label": "Clear body edge",
+          "description": "The edge of the transparent, almost round body, which is only 1 to 2.5 cm high.",
+          "overlayX": 0.223,
+          "overlayY": 0.243,
+          "overlayRadius": 0.07284836065573772
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 is placed directly on one of the prominent shimmering comb rows."
+          },
+          {
+            "number": 2,
+            "label": "Fishing tentacle",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 2 points directly to a trailing tentacle near the bottom of the body."
+          },
+          {
+            "number": 3,
+            "label": "Clear body edge",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 3 accurately pinpoints the outer edge of the transparent ctenophore body."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately aligned with their respective diagnostic features. The photo clearly shows the comb rows, body margin, and tentacle structure."
+      },
+      "applied": true
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": true,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 1,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.5735,
+          "overlayY": 0.2255,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin leg",
+          "description": "One of the long walking legs. The second to fifth pairs are all very long and slender, like a spider's.",
+          "overlayX": 0.36,
+          "overlayY": 0.356,
+          "overlayRadius": 0.15030000000000002
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.4905,
+          "overlayY": 0.5045,
+          "overlayRadius": 0.10935
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 70,
+            "note": "Marker 1 sits directly on the elongated rostrum snout area."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin leg",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 2 is precisely placed on one of the slender walking legs."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 3 is centered directly on the main pear-shaped shell body."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately aligned over their corresponding diagnostic features. The image effectively demonstrates key features of the Long-legged Spider Crab."
+      },
+      "applied": true
+    }
+  ]
+}

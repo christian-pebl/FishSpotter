@@ -1115,6 +1115,12 @@
     "checkedOn": "2026-08-30",
     "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
   },
+  "habitas:E50": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Pleurobrachia pileus",
+    "checkedOn": "2026-12-08"
+  },
   "habitas:S24650": {
     "status": "ok",
     "httpStatus": 200,
@@ -1455,6 +1461,12 @@
     "matchedOn": "Trisopterus luscus",
     "checkedOn": "2026-08-30"
   },
+  "marlin:1971": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Macropodia tenuirostris",
+    "checkedOn": "2026-12-08"
+  },
   "marlin:1995": {
     "status": "ok",
     "httpStatus": 200,
@@ -1478,6 +1490,12 @@
     "httpStatus": 200,
     "matchedOn": "Taurulus bubalis",
     "checkedOn": "2026-08-30"
+  },
+  "marlin:2050": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Pleurobrachia pileus",
+    "checkedOn": "2026-12-08"
   },
   "marlin:2078": {
     "status": "ok",
@@ -1526,6 +1544,12 @@
     "httpStatus": 200,
     "matchedOn": "Pelagia noctiluca",
     "checkedOn": "2026-08-30"
+  },
+  "marlin:2108": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Macropodia deflexa",
+    "checkedOn": "2026-12-08"
   },
   "marlin:2126": {
     "status": "ok",
@@ -1653,6 +1677,12 @@
     "matchedOn": "Callionymus maculatus",
     "checkedOn": "2026-08-30"
   },
+  "naturalis:macropodia-rostrata": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Macropodia rostrata",
+    "checkedOn": "2026-12-08"
+  },
   "ne:rp2952": {
     "status": "ok",
     "httpStatus": 200,
@@ -1773,6 +1803,12 @@
     "checkedOn": "2026-08-30",
     "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
   },
+  "swt:comb-jelly": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Pleurobrachia pileus",
+    "checkedOn": "2026-12-08"
+  },
   "swt:cormorant": {
     "status": "ok",
     "httpStatus": 200,
@@ -1797,6 +1833,12 @@
     "matchedOn": "PDF retrieved",
     "checkedOn": "2026-08-30",
     "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
+  },
+  "vims:sea-gooseberry": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Pleurobrachia",
+    "checkedOn": "2026-12-08"
   },
   "wildlife-trusts:blue-jellyfish": {
     "status": "ok",
@@ -1858,6 +1900,12 @@
     "matchedOn": "Scyliorhinus canicula",
     "checkedOn": "2026-08-30"
   },
+  "worms:106386": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Pleurobrachia pileus",
+    "checkedOn": "2026-12-08"
+  },
   "worms:106700": {
     "status": "ok",
     "httpStatus": 200,
@@ -1875,6 +1923,12 @@
     "httpStatus": 200,
     "matchedOn": "Hyas araneus",
     "checkedOn": "2026-08-30"
+  },
+  "worms:107345": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Macropodia rostrata",
+    "checkedOn": "2026-12-08"
   },
   "worms:107381": {
     "status": "ok",
