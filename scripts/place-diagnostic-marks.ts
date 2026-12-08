@@ -16,6 +16,17 @@
  *   author    - CREATE marks from a feature list. The list comes from
  *               scripts/data/p2-mark-drafts.ts if present for the species, else
  *               from the species' existing marks' (label, description) text.
+ *   append    - ADD marks from scripts/data/crab-comparison-drafts.ts beside a
+ *               species' existing marks, which are left exactly as they are.
+ *               Only the new features are localised and graded; a draft whose
+ *               label the species already carries is skipped, so a re-run adds
+ *               nothing twice. Refuses a species whose existing marks sit on a
+ *               photo other than the current hero (run relocate first), since
+ *               the app draws one photo's marks and would split the set.
+ *               With --from-log, --apply writes the placement the latest
+ *               append DRY RUN logged for the species (same labels and text)
+ *               instead of asking Gemini again, so what is written is exactly
+ *               what was reviewed.
  *
  * Writes via Prisma (like seed-fish-marks.ts), tagged createdBy=PLACE_AUTHOR.
  * Respects the curated-photo gate: attaches only to the lowest-ordering curated
@@ -25,11 +36,13 @@
  *   npx tsx --env-file=.env.local scripts/place-diagnostic-marks.ts -- --mode relocate --all
  *   ...-- --mode relocate --species "Pollachius pollachius" --apply
  *   ...-- --mode author --all --apply
+ *   ...-- --mode append --all            # dry run: where the comparison marks would go
+ *   ...-- --mode append --all --apply --from-log   # write the reviewed dry-run placement
  *   ...-- --mode relocate --all --slice 0:20 --apply   # species [0,20) alpha-sorted, sharding for parallel runs
  * Resumable: relocate skips a species already grading overallAligned=true unless --force.
  */
 import { PrismaClient } from "@prisma/client";
-import { appendFileSync } from "fs";
+import { appendFileSync, existsSync, readFileSync } from "fs";
 import speciesTraitsData from "../src/data/species-traits.json";
 import {
   GEMINI_MODEL,
@@ -42,11 +55,16 @@ import {
 } from "./lib/mark-overlay";
 import { P2_MARK_DRAFTS } from "./data/p2-mark-drafts";
 import { REDRAFTS } from "./data/mark-redraft";
+import { CRAB_COMPARISON_DRAFTS } from "./data/crab-comparison-drafts";
 import sharp from "sharp";
 
 // Author-mode draft source: P2 (heroless species) plus the redraft sets (trim /
 // re-anchor). On a key collision REDRAFTS wins (it is the curated replacement).
 const DRAFTS: Record<string, Feature[]> = { ...P2_MARK_DRAFTS, ...REDRAFTS };
+// Append-mode source: marks added BESIDE a species' existing set.
+const APPEND_DRAFTS: Record<string, Feature[]> = { ...CRAB_COMPARISON_DRAFTS };
+
+type Mode = "relocate" | "author" | "append";
 
 const prisma = new PrismaClient();
 const PLACE_AUTHOR = "gemini-place@pebl-cic.co.uk";
@@ -59,29 +77,31 @@ const commonNameFor = (sci: string) => CATALOGUE[sci]?.commonName ?? sci;
 
 function parseArgs() {
   const argv = process.argv.slice(2);
-  let mode: "relocate" | "author" = "relocate";
+  let mode: Mode = "relocate";
   let species: string | undefined;
   let all = false;
   let apply = false;
   let force = false;
   let redraft = false;
+  let fromLog = false;
   let limit: number | undefined;
   let slice: [number, number] | undefined;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "--mode" && argv[i + 1]) mode = argv[++i] as "relocate" | "author";
+    if (a === "--mode" && argv[i + 1]) mode = argv[++i] as Mode;
     else if (a === "--species" && argv[i + 1]) species = argv[++i];
     else if (a === "--all") all = true;
     else if (a === "--apply") apply = true;
     else if (a === "--force") force = true;
     else if (a === "--redraft") redraft = true;
+    else if (a === "--from-log") fromLog = true;
     else if (a === "--limit" && argv[i + 1]) limit = Number(argv[++i]);
     else if (a === "--slice" && argv[i + 1]) {
       const [s, e] = argv[++i].split(":").map(Number);
       slice = [s || 0, Number.isFinite(e) ? e : Number.MAX_SAFE_INTEGER];
     }
   }
-  return { mode, species, all, apply, force, redraft, limit, slice };
+  return { mode, species, all, apply, force, redraft, fromLog, limit, slice };
 }
 
 const clamp = (n: number, lo: number, hi: number) =>
@@ -267,6 +287,35 @@ function toMarkRow(f: Feature, loc: LocalizeMark | undefined, W: number, H: numb
   };
 }
 
+/**
+ * The placement the latest append-mode DRY RUN logged for a species, if it
+ * placed exactly these features (label and text) on this photo. Null when
+ * there is none, or when the drafts or the hero changed since that run.
+ */
+function reviewedPlacement(
+  sci: string,
+  heroId: string,
+  features: Feature[],
+): Pick<PlacementResult, "after" | "finalGrade" | "rounds"> | null {
+  if (!existsSync(LOG_PATH)) return null;
+  const runs = readFileSync(LOG_PATH, "utf8")
+    .trim()
+    .split(/\n(?=\{)/)
+    .map((t) => JSON.parse(t) as { mode: string; apply: boolean; results: PlacementResult[] });
+  for (let i = runs.length - 1; i >= 0; i--) {
+    const run = runs[i];
+    if (run.mode !== "append" || run.apply) continue;
+    const r = run.results.find((x) => x.scientificName === sci && !x.skipped);
+    if (!r) continue;
+    const same =
+      r.heroImageId === heroId &&
+      r.after.length === features.length &&
+      r.after.every((m, k) => m.label === features[k].label && m.description === features[k].description);
+    return same ? { after: r.after, finalGrade: r.finalGrade, rounds: r.rounds } : null;
+  }
+  return null;
+}
+
 type PlacementResult = {
   scientificName: string;
   commonName: string;
@@ -294,8 +343,8 @@ async function curatedHero(sci: string) {
 
 async function placeForSpecies(
   sci: string,
-  mode: "relocate" | "author",
-  opts: { apply: boolean; force: boolean; redraft: boolean },
+  mode: Mode,
+  opts: { apply: boolean; force: boolean; redraft: boolean; fromLog: boolean },
 ): Promise<PlacementResult> {
   const common = commonNameFor(sci);
   const existing = await prisma.diagnosticMark.findMany({
@@ -337,10 +386,21 @@ async function placeForSpecies(
   }
   if (dupLabels.length) base.dupLabels = dupLabels;
 
-  // Feature list: author uses the drafts (P2 + redraft), else existing mark text.
+  // Feature list: author uses the drafts (P2 + redraft), append the comparison
+  // drafts not yet on the species, relocate the existing mark text.
   let features: Feature[];
   const isRedraft = opts.redraft && !!REDRAFTS[sci];
-  if (mode === "author") {
+  if (mode === "append") {
+    const draft = APPEND_DRAFTS[sci];
+    if (!draft) return { ...base, skipped: "no append draft for this species" };
+    const offHero = existing.filter((m) => m.speciesImageId !== hero.id);
+    if (offHero.length > 0) {
+      return { ...base, skipped: `${offHero.length} existing mark(s) on another photo (run relocate first)` };
+    }
+    const have = new Set(existing.map((m) => m.label.trim().toLowerCase()));
+    features = draft.filter((f) => !have.has(f.label.trim().toLowerCase()));
+    if (features.length === 0) return { ...base, skipped: "already appended" };
+  } else if (mode === "author") {
     const draft = DRAFTS[sci];
     if (!draft) return { ...base, skipped: "no draft for this species" };
     // Normally author only creates for a species with NO marks. With --redraft on
@@ -368,6 +428,31 @@ async function placeForSpecies(
     if (pre.overallAligned && (pre.perMark ?? []).every((p) => p.alignment !== "off")) {
       return { ...base, after: current, finalGrade: pre, skipped: "already aligned" };
     }
+  }
+
+  // Append --from-log: write the reviewed dry-run placement, no Gemini calls.
+  if (mode === "append" && opts.fromLog) {
+    const reviewed = reviewedPlacement(sci, hero.id, features);
+    if (!reviewed) return { ...base, skipped: "no matching append dry run in the log (run one first)" };
+    // Carry the reviewed run's grade, so the log says what was judged.
+    Object.assign(base, reviewed);
+    if (!opts.apply) return base;
+    const nextOrder = existing.reduce((max, m) => Math.max(max, m.order), -1) + 1;
+    await prisma.diagnosticMark.createMany({
+      data: reviewed.after.map((m, idx) => ({
+        scientificName: sci,
+        speciesImageId: hero.id,
+        order: nextOrder + idx,
+        label: m.label,
+        description: m.description,
+        overlayX: m.overlayX,
+        overlayY: m.overlayY,
+        overlayRadius: m.overlayRadius,
+        createdBy: PLACE_AUTHOR,
+      })),
+    });
+    base.applied = true;
+    return base;
   }
 
   // Round 0: localise everything fresh.
@@ -429,7 +514,23 @@ async function placeForSpecies(
   if (!opts.apply) return base;
 
   // Write.
-  if (mode === "author") {
+  if (mode === "append") {
+    // After the existing marks, in draft order. Existing rows are not touched.
+    const nextOrder = existing.reduce((max, m) => Math.max(max, m.order), -1) + 1;
+    await prisma.diagnosticMark.createMany({
+      data: marks.map((m, idx) => ({
+        scientificName: sci,
+        speciesImageId: hero.id,
+        order: nextOrder + idx,
+        label: m.label,
+        description: m.description,
+        overlayX: m.overlayX,
+        overlayY: m.overlayY,
+        overlayRadius: m.overlayRadius,
+        createdBy: PLACE_AUTHOR,
+      })),
+    });
+  } else if (mode === "author") {
     // --redraft: clear the old (draft) marks for this species before recreating
     // the canonical/re-anchored set, so we don't stack duplicates.
     if (isRedraft && existing.length > 0) {
@@ -474,7 +575,9 @@ async function main() {
 
   let speciesList: string[];
   if (args.all) {
-    if (args.mode === "author") {
+    if (args.mode === "append") {
+      speciesList = Object.keys(APPEND_DRAFTS).sort();
+    } else if (args.mode === "author") {
       speciesList = (args.redraft ? Object.keys(REDRAFTS) : Object.keys(P2_MARK_DRAFTS)).sort();
     } else {
       const g = await prisma.diagnosticMark.groupBy({ by: ["scientificName"] });
@@ -486,7 +589,7 @@ async function main() {
     speciesList = [args.species];
   } else {
     console.error(
-      "Usage: --mode relocate|author (--all [--slice a:b] | --species 'X') [--apply] [--force] [--limit N]",
+      "Usage: --mode relocate|author|append (--all [--slice a:b] | --species 'X') [--apply] [--force] [--limit N]",
     );
     process.exit(1);
   }
@@ -503,6 +606,7 @@ async function main() {
         apply: args.apply,
         force: args.force,
         redraft: args.redraft,
+        fromLog: args.fromLog,
       });
       results.push(res);
       if (res.skipped) console.error(`SKIP (${res.skipped})`);
