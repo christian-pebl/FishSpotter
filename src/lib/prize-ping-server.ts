@@ -2,6 +2,7 @@ import type { PrismaClient } from "@prisma/client";
 import { PRIZE_TARGET_PEBBLES, SEASEARCH_GUIDE_ID } from "@/lib/prize";
 import { prizeClaimStatus } from "@/lib/prize-requirements";
 import { loadConsentContext } from "@/lib/parental-consent";
+import { isAdminUser } from "@/lib/admin";
 import { NO_PRIZE_PING, buildPrizePing, type PrizePing } from "@/lib/prize-ping";
 
 /**
@@ -11,6 +12,10 @@ import { NO_PRIZE_PING, buildPrizePing, type PrizePing } from "@/lib/prize-ping"
  * Almost every spotter is under the target, so the first query is the Pebble
  * total alone, and anyone under it returns there. Only a spotter over the
  * target pays for the claim lookup, answer dates and consent context.
+ *
+ * A posted book counts as claimed (marking an unclaimed spotter posted writes
+ * the claim row, src/lib/prize-desk.ts). PEBL staff cannot win the prize
+ * (/prize-rules), so a staff account over the target is never congratulated.
  */
 export async function loadPrizePing(
   prisma: PrismaClient,
@@ -29,6 +34,7 @@ export async function loadPrizePing(
     prisma.user.findUnique({
       where: { id: userId },
       select: {
+        email: true,
         emailVerified: true,
         createdAt: true,
         trustScore: true,
@@ -43,7 +49,7 @@ export async function loadPrizePing(
       take: 1000,
     }),
   ]);
-  if (!user || claim) return NO_PRIZE_PING;
+  if (!user || claim || isAdminUser(user)) return NO_PRIZE_PING;
 
   const consent = await loadConsentContext(prisma, userId, now);
   const status = prizeClaimStatus(

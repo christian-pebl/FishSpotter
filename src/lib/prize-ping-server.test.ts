@@ -13,7 +13,7 @@ import { NO_PRIZE_PING } from "./prize-ping";
 
 const NOW = new Date("2026-12-08T12:00:00Z");
 
-function mockPrisma(opts: { earned: number; claimed?: boolean }) {
+function mockPrisma(opts: { earned: number; claimed?: boolean; email?: string }) {
   return {
     answer: {
       aggregate: vi.fn(async () => ({ _sum: { points: opts.earned } })),
@@ -24,6 +24,7 @@ function mockPrisma(opts: { earned: number; claimed?: boolean }) {
     pebblePurchase: { findFirst: vi.fn(async () => (opts.claimed ? { id: "p1" } : null)) },
     user: {
       findUnique: vi.fn(async () => ({
+        email: opts.email ?? "spotter@example.test",
         emailVerified: new Date("2026-09-01"),
         createdAt: new Date("2026-08-01"),
         trustScore: 100,
@@ -47,6 +48,11 @@ describe("loadPrizePing", () => {
 
   it("says nothing to a spotter whose guide is already claimed", async () => {
     const prisma = mockPrisma({ earned: 7066, claimed: true });
+    expect(await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
+  });
+
+  it("never congratulates a PEBL staff account, who cannot win the prize", async () => {
+    const prisma = mockPrisma({ earned: 3537, email: "someone@pebl-cic.co.uk" });
     expect(await loadPrizePing(prisma as unknown as PrismaClient, "u1", NOW)).toEqual(NO_PRIZE_PING);
   });
 
