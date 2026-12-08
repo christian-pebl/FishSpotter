@@ -3,8 +3,11 @@
 /**
  * "2 of 5 spotted": a newcomer's progress toward a first goal (8 Dec 2026).
  *
- * Shown from the first card until the spotter's fifth ID, in the top-left of
- * the clip, and then for a few seconds as done. The feed page renders it only
+ * Shown from the first card until the spotter's fifth ID, at the left of the
+ * row under the header (src/lib/feed-notice-row.ts: the header's logo draws
+ * over anything in its own band), and then for a few seconds as done. It holds
+ * the left of that row, so a "New since last visit" marker steps down below
+ * it; the picture controls on the right stay put. The feed page renders it only
  * for a signed-in spotter below the goal on an unfiltered feed, and the same
  * page leads that spotter's feed with the clearest settled clips
  * (src/lib/easy-start.ts), so the goal is one they can reach.
@@ -21,9 +24,13 @@
 
 import { useEffect, useState } from "react";
 import { onPebbles } from "@/lib/pebble-bus";
+import { FEED_NOTICE_TOP, useHoldNoticeRow } from "@/lib/feed-notice-row";
 
 /** How long the finished chip stays up before it goes. */
 export const FIRST_GOAL_DONE_MS = 6000;
+
+/** The chip's height (about 29 px) and the gap below it. */
+const CHIP_ROW = "2.25rem";
 
 export interface FirstGoalProgressProps {
   /** IDs the spotter had made when the server rendered the page. */
@@ -56,7 +63,9 @@ export function FirstGoalProgress({ initialCount, goal, hidden = false }: FirstG
   }, [done]);
 
   // Reached before this page loaded: nothing to show.
-  if (base >= goal || finished || hidden) return null;
+  const visible = !(base >= goal || finished || hidden);
+  useHoldNoticeRow(visible, CHIP_ROW, "left");
+  if (!visible) return null;
 
   const shown = Math.min(count, goal);
   return (
@@ -64,7 +73,7 @@ export function FirstGoalProgress({ initialCount, goal, hidden = false }: FirstG
       className="pointer-events-none absolute z-20"
       style={{
         // Inside the clip, also when a docked panel pushes the clip right.
-        top: "calc(env(safe-area-inset-top, 0px) + 0.75rem)",
+        top: FEED_NOTICE_TOP,
         left: "calc(var(--gate-left, 0px) + 0.75rem)",
       }}
     >

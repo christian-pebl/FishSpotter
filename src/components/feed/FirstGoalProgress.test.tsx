@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FIRST_GOAL_DONE_MS, FirstGoalProgress } from "./FirstGoalProgress";
 import { emitPebbles } from "@/lib/pebble-bus";
+import { NOTICE_LEFT_VAR, NOTICE_RIGHT_VAR } from "@/lib/feed-notice-row";
 
 function award(earned: number) {
   act(() => {
@@ -57,6 +58,28 @@ describe("FirstGoalProgress", () => {
   it("renders nothing for a spotter already past the goal", () => {
     render(<FirstGoalProgress initialCount={5} goal={5} />);
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("sits under the header and holds the left of that row while it shows", () => {
+    const { rerender } = render(<FirstGoalProgress initialCount={0} goal={5} />);
+    const box = screen.getByRole("status").parentElement as HTMLElement;
+    // jsdom reorders calc(env()), so match the offset that puts it under the header.
+    expect(box.style.top).toContain("3.75rem");
+    expect(document.documentElement.style.getPropertyValue(NOTICE_LEFT_VAR)).toBe("2.25rem");
+    // The picture controls on the right are not in its way.
+    expect(document.documentElement.style.getPropertyValue(NOTICE_RIGHT_VAR)).toBe("");
+    rerender(<FirstGoalProgress initialCount={0} goal={5} hidden />);
+    expect(document.documentElement.style.getPropertyValue(NOTICE_LEFT_VAR)).toBe("");
+  });
+
+  it("lets go of the row once the finished chip goes", () => {
+    render(<FirstGoalProgress initialCount={4} goal={5} />);
+    award(5);
+    expect(document.documentElement.style.getPropertyValue(NOTICE_LEFT_VAR)).toBe("2.25rem");
+    act(() => {
+      vi.advanceTimersByTime(FIRST_GOAL_DONE_MS + 10);
+    });
+    expect(document.documentElement.style.getPropertyValue(NOTICE_LEFT_VAR)).toBe("");
   });
 
   it("waits while something else holds the top of the feed", () => {
