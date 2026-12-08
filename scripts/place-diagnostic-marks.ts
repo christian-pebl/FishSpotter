@@ -28,6 +28,12 @@
  *               instead of asking Gemini again, so what is written is exactly
  *               what was reviewed.
  *
+ * --labels "A,B" (relocate only) moves just the named marks and leaves every
+ * other mark on the species exactly where it is, so one loose ring can be
+ * fixed without disturbing rings somebody has already reviewed. Only the named
+ * marks are localised and graded. Like append, --apply --from-log then writes
+ * the placement the latest matching relocate DRY RUN logged.
+ *
  * Writes via Prisma (like seed-fish-marks.ts), tagged createdBy=PLACE_AUTHOR.
  * Respects the curated-photo gate: attaches only to the lowest-ordering curated
  * SpeciesImage. Everything is a DRAFT pending expert sign-off.
@@ -86,6 +92,7 @@ function parseArgs() {
   let fromLog = false;
   let limit: number | undefined;
   let slice: [number, number] | undefined;
+  let labels: string[] | undefined;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--mode" && argv[i + 1]) mode = argv[++i] as Mode;
@@ -96,12 +103,14 @@ function parseArgs() {
     else if (a === "--redraft") redraft = true;
     else if (a === "--from-log") fromLog = true;
     else if (a === "--limit" && argv[i + 1]) limit = Number(argv[++i]);
+    else if (a === "--labels" && argv[i + 1])
+      labels = argv[++i].split(",").map((l) => l.trim()).filter(Boolean);
     else if (a === "--slice" && argv[i + 1]) {
       const [s, e] = argv[++i].split(":").map(Number);
       slice = [s || 0, Number.isFinite(e) ? e : Number.MAX_SAFE_INTEGER];
     }
   }
-  return { mode, species, all, apply, force, redraft, fromLog, limit, slice };
+  return { mode, species, all, apply, force, redraft, fromLog, limit, slice, labels };
 }
 
 const clamp = (n: number, lo: number, hi: number) =>
@@ -293,6 +302,7 @@ function toMarkRow(f: Feature, loc: LocalizeMark | undefined, W: number, H: numb
  * there is none, or when the drafts or the hero changed since that run.
  */
 function reviewedPlacement(
+  mode: Mode,
   sci: string,
   heroId: string,
   features: Feature[],
@@ -304,7 +314,7 @@ function reviewedPlacement(
     .map((t) => JSON.parse(t) as { mode: string; apply: boolean; results: PlacementResult[] });
   for (let i = runs.length - 1; i >= 0; i--) {
     const run = runs[i];
-    if (run.mode !== "append" || run.apply) continue;
+    if (run.mode !== mode || run.apply) continue;
     const r = run.results.find((x) => x.scientificName === sci && !x.skipped);
     if (!r) continue;
     const same =
@@ -344,7 +354,7 @@ async function curatedHero(sci: string) {
 async function placeForSpecies(
   sci: string,
   mode: Mode,
-  opts: { apply: boolean; force: boolean; redraft: boolean; fromLog: boolean },
+  opts: { apply: boolean; force: boolean; redraft: boolean; fromLog: boolean; labels?: string[] },
 ): Promise<PlacementResult> {
   const common = commonNameFor(sci);
   const existing = await prisma.diagnosticMark.findMany({
@@ -386,6 +396,23 @@ async function placeForSpecies(
   }
   if (dupLabels.length) base.dupLabels = dupLabels;
 
+  // The marks a relocate moves: all of them, or only those --labels names.
+  let targets = existing;
+  if (mode === "relocate" && opts.labels?.length) {
+    const want = new Set(opts.labels.map((l) => l.trim().toLowerCase()));
+    targets = existing.filter((m) => want.has(m.label.trim().toLowerCase()));
+    const missing = opts.labels.filter(
+      (l) => !existing.some((m) => m.label.trim().toLowerCase() === l.trim().toLowerCase()),
+    );
+    if (missing.length > 0) return { ...base, skipped: `no mark labelled ${missing.join(", ")}` };
+    // The marks left alone stay on their photo, and the app draws one photo's
+    // marks, so moving only some of them onto the hero would split the set.
+    const offHero = existing.filter((m) => m.speciesImageId !== hero.id);
+    if (offHero.length > 0) {
+      return { ...base, skipped: `${offHero.length} mark(s) on another photo (relocate the whole species first)` };
+    }
+  }
+
   // Feature list: author uses the drafts (P2 + redraft), append the comparison
   // drafts not yet on the species, relocate the existing mark text.
   let features: Feature[];
@@ -411,13 +438,13 @@ async function placeForSpecies(
     features = draft;
   } else {
     if (existing.length === 0) return { ...base, skipped: "no marks to relocate (use author)" };
-    features = existing.map((m) => ({ label: m.label, description: m.description }));
+    features = targets.map((m) => ({ label: m.label, description: m.description }));
   }
   base.features = features.length;
 
   // Resumable: skip a relocate that's already aligned on the current hero.
   if (mode === "relocate" && !opts.force) {
-    const current: MarkRow[] = existing.map((m) => ({
+    const current: MarkRow[] = targets.map((m) => ({
       label: m.label,
       description: m.description,
       overlayX: m.overlayX,
@@ -430,9 +457,32 @@ async function placeForSpecies(
     }
   }
 
+  // Relocate --labels --from-log: write the reviewed dry-run placement, no
+  // Gemini calls. Updates only the named marks.
+  if (mode === "relocate" && opts.fromLog && opts.labels?.length) {
+    const reviewed = reviewedPlacement(mode, sci, hero.id, features);
+    if (!reviewed) return { ...base, skipped: "no matching relocate dry run in the log (run one first)" };
+    Object.assign(base, reviewed);
+    if (!opts.apply) return base;
+    await prisma.$transaction(
+      targets.map((m, idx) =>
+        prisma.diagnosticMark.update({
+          where: { id: m.id },
+          data: {
+            overlayX: reviewed.after[idx].overlayX,
+            overlayY: reviewed.after[idx].overlayY,
+            overlayRadius: reviewed.after[idx].overlayRadius,
+          },
+        }),
+      ),
+    );
+    base.applied = true;
+    return base;
+  }
+
   // Append --from-log: write the reviewed dry-run placement, no Gemini calls.
   if (mode === "append" && opts.fromLog) {
-    const reviewed = reviewedPlacement(sci, hero.id, features);
+    const reviewed = reviewedPlacement(mode, sci, hero.id, features);
     if (!reviewed) return { ...base, skipped: "no matching append dry run in the log (run one first)" };
     // Carry the reviewed run's grade, so the log says what was judged.
     Object.assign(base, reviewed);
@@ -553,7 +603,7 @@ async function placeForSpecies(
     // relocate: update coords in place, and re-point to the current curated hero
     // (handles a P1 photo swap where marks still FK the old photo).
     await prisma.$transaction(
-      existing.map((m, idx) =>
+      targets.map((m, idx) =>
         prisma.diagnosticMark.update({
           where: { id: m.id },
           data: {
@@ -589,7 +639,7 @@ async function main() {
     speciesList = [args.species];
   } else {
     console.error(
-      "Usage: --mode relocate|author|append (--all [--slice a:b] | --species 'X') [--apply] [--force] [--limit N]",
+      "Usage: --mode relocate|author|append (--all [--slice a:b] | --species 'X') [--apply] [--force] [--limit N] [--labels 'A,B'] [--from-log]",
     );
     process.exit(1);
   }
@@ -607,6 +657,7 @@ async function main() {
         force: args.force,
         redraft: args.redraft,
         fromLog: args.fromLog,
+        labels: args.labels,
       });
       results.push(res);
       if (res.skipped) console.error(`SKIP (${res.skipped})`);
