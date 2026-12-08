@@ -27,6 +27,7 @@ import {
   FISH_ZONE_COARSE_NOUN,
   type ShapeClass,
 } from "@/lib/idguide/traits";
+import { SHAPE_CLASS_COMMIT_NOUN } from "@/lib/idguide/shape-class-labels";
 import { CONSENSUS_THRESHOLD_USERS } from "@/lib/pebbles";
 
 // Sea-currency redesign: the consensus threshold now lives in the Pebbles
@@ -194,6 +195,8 @@ export function scientificFromLocalName(
  *      forms the catalogue already knows, so "pollock"/"dogfish" resolve too.
  *   3. The coarse shape words themselves ("crab" → crab), enabling shape-level
  *      references and shape-level guesses (the nullify-audit reframe).
+ *   4. The "It's just a ___" commit nouns the gate saves for each class
+ *      ("Sea Urchin" → urchin), then the fish group and zone nouns (→ fish).
  *
  * All keys are normalised with normalizeForMatch so they compare against the
  * same keys matchWithAliases derives from the reference and the guess.
@@ -230,6 +233,15 @@ export function buildShapeClassByForm(
 
   for (const shapeClass of SHAPE_CLASS) {
     const key = normalizeForMatch(shapeClass);
+    if (!map.has(key)) map.set(key, shapeClass);
+  }
+
+  // The words the "It's just a ___" commit actually saves. For most classes
+  // that is the bare class word again ("Crab"), but four are not: "Snail /
+  // slug", "Sea Urchin", "cephalopod" and "bird or seal". Read from the same
+  // constant FeedCard submits, so a renamed tile keeps scoring as its class.
+  for (const shapeClass of SHAPE_CLASS) {
+    const key = normalizeForMatch(SHAPE_CLASS_COMMIT_NOUN[shapeClass]);
     if (!map.has(key)) map.set(key, shapeClass);
   }
 
