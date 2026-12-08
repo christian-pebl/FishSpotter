@@ -9,10 +9,11 @@ import { OnboardingTour } from "@/components/onboarding/OnboardingTour";
 import { VerificationBanner } from "@/components/VerificationBanner";
 import { GuestGate } from "@/components/guest/GuestGate";
 import { GuestSavePrompt } from "@/components/guest/GuestSavePrompt";
+import { NewClipsAlertPrompt } from "@/components/feed/NewClipsAlertPrompt";
 import { orderFeed } from "@/lib/feed-ordering";
 import { readinessFromAnsweredCount } from "@/lib/difficulty";
 import { safeParseJson } from "@/lib/safe-json";
-import { countNewClipsSince, newClipBaseline } from "@/lib/new-clips";
+import { leadWithNewClips, newSinceLastVisit } from "@/lib/new-clips";
 import type { FeedCompleteProps } from "@/components/feed/FeedComplete";
 import { emptySpeciesIndex, loadSpeciesIndex } from "@/lib/snippet-species";
 import {
@@ -117,6 +118,8 @@ export default async function FeedPage({
         depthM: true,
         recordingDatetime: true,
         difficultyScore: true,
+        // For "new since your last visit"; never sent to the browser.
+        createdAt: true,
       },
     }),
     getServerSession(authOptions),
@@ -128,16 +131,19 @@ export default async function FeedPage({
   // (minted by src/proxy.ts on first request).
   let seed: string;
   let answeredIds = new Set<string>();
+  let answerTimes: Date[] = [];
   let pebbleTotal = 0;
   if (session?.user?.id) {
     seed = session.user.id;
     const answers = await prisma.answer.findMany({
       where: { userId: session.user.id },
       // points rides along for the end-of-feed card's Pebble total, which
-      // would otherwise need a second aggregate over the same rows.
-      select: { snippetId: true, points: true },
+      // would otherwise need a second aggregate over the same rows. createdAt
+      // dates the spotter's previous visit (src/lib/new-clips.ts).
+      select: { snippetId: true, points: true, createdAt: true },
     });
     answeredIds = new Set(answers.map((a) => a.snippetId));
+    answerTimes = answers.map((a) => a.createdAt);
     pebbleTotal = answers.reduce((sum, a) => sum + a.points, 0);
   } else {
     // Read the proxy-set cookie. Defensive fallback: if the cookie
@@ -170,7 +176,11 @@ export default async function FeedPage({
   // same as it does for a signed-out spotter.
   let unansweredCount: number | undefined;
   let completion: FeedCompleteProps | undefined;
+  let newClipsPromptEligible = false;
   let newClipCount = 0;
+  // Unanswered clips added since the spotter's previous visit: each carries a
+  // "New" marker, and they lead the feed.
+  let newClipIds = new Set<string>();
   const filtered = hasSnippetFilter(filter);
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
@@ -204,7 +214,29 @@ export default async function FeedPage({
         // not yet asked their age (src/lib/age.ts).
         offerEmail: !user.isGuest && canReceiveOptionalEmail(user.ageBracket),
       };
-      newClipCount = await countNewClipsSince(prisma, newClipBaseline(user));
+    }
+    if (user) {
+      // "Last visit" comes from the spotter's own answer times, so it needs no
+      // stored field, and it is measured against the clips actually served.
+      const fresh = newSinceLastVisit({
+        clips: snippets,
+        answeredIds,
+        answerTimes,
+        user,
+        now: new Date(),
+      });
+      newClipIds = fresh.newClipIds;
+      // The banner speaks for the whole feed, so a filtered feed shows only
+      // the card markers.
+      newClipCount = filtered ? 0 : fresh.bannerCount;
+      // Offered at a win (src/lib/new-clips-prompt.ts), and only to someone the
+      // new-clip cron could actually mail: a real account with a verified
+      // address, aged 13 or over, not already on the list.
+      newClipsPromptEligible =
+        !user.isGuest &&
+        !!user.emailVerified &&
+        canReceiveOptionalEmail(user.ageBracket) &&
+        !user.newClipsOptIn;
     }
     // An account with no age is asked that first (AgeCheck); the tour waits
     // for its next visit rather than stacking a second dialog on top.
@@ -224,9 +256,10 @@ export default async function FeedPage({
   // front (src/lib/onboarding-clip.ts). Done before the opening cards' tracks
   // are inlined, so the clip keeps its crop anchor. If the clip is missing the
   // order is untouched and the tour falls back to shape-agnostic coaching.
-  const tourOrdered = needsTour ? pinTutorialClip(orderedSnippets as FeedSnippetRow[]) : null;
+  const newFirst = leadWithNewClips(orderedSnippets, newClipIds);
+  const tourOrdered = needsTour ? pinTutorialClip(newFirst as FeedSnippetRow[]) : null;
   const tutorialClipPinned = tourOrdered?.pinned ?? false;
-  const servedSnippets = tourOrdered?.rows ?? orderedSnippets;
+  const servedSnippets = tourOrdered?.rows ?? newFirst;
 
   const inlineIds = servedSnippets.slice(0, INLINE_TRACK_COUNT).map((s) => s.id);
   const inlineTrackRows = inlineIds.length
@@ -255,6 +288,7 @@ export default async function FeedPage({
       lon: snippet.lon,
       depthM: snippet.depthM,
       recordingDatetime: snippet.recordingDatetime,
+      isNew: newClipIds.has(snippet.id),
     };
   });
 
@@ -294,6 +328,9 @@ export default async function FeedPage({
           self-gate on session state, so they no-op for signed-in users. */}
       <GuestGate />
       <GuestSavePrompt />
+      {session?.user?.id && (
+        <NewClipsAlertPrompt eligible={newClipsPromptEligible} userId={session.user.id} />
+      )}
     </main>
   );
 }
