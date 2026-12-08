@@ -192,7 +192,12 @@ function CategoryCard({
   );
 }
 
-export function SpotterRecord({ record }: { record: SpotterRecordData }) {
+export function SpotterRecord({
+  record,
+}: {
+  /** Without the certification checklist, which stays on the server. */
+  record: Omit<SpotterRecordData, "certification">;
+}) {
   const [open, setOpen] = useState<CategoryId | null>(null);
 
   const nothingYet =

@@ -47,6 +47,11 @@ import {
   scientificFromLocalName,
 } from "@/lib/answer-matching";
 import { normalizeForMatch } from "@/lib/normalize-answer";
+import {
+  certifiedStatus,
+  independentCalls,
+  type CertifiedStatus,
+} from "@/lib/certified-spotter";
 
 /** One species entry in a category's expandable list. */
 export interface RecordSpecies {
@@ -90,22 +95,27 @@ export interface SpotterRecord {
   categories: CategoryRecord[];
   /** Clips of yours the community has resolved either way (the honesty line). */
   resolvedCalls: number;
+  /** Progress toward the certified fish spotter badge (src/lib/certified-spotter.ts). */
+  certification: CertifiedStatus;
 }
 
 export async function readSpotterRecord(
   prisma: PrismaClient,
   userId: string,
 ): Promise<SpotterRecord> {
-  const rawAnswers = await prisma.answer.findMany({
-    select: {
-      id: true,
-      userId: true,
-      snippetId: true,
-      chosenOption: true,
-      createdAt: true,
-    },
-    orderBy: { createdAt: "asc" },
-  });
+  const [rawAnswers, speciesLearned] = await Promise.all([
+    prisma.answer.findMany({
+      select: {
+        id: true,
+        userId: true,
+        snippetId: true,
+        chosenOption: true,
+        createdAt: true,
+      },
+      orderBy: { createdAt: "asc" },
+    }),
+    prisma.unlockedSpecies.count({ where: { userId } }),
+  ]);
 
   type Raw = (typeof rawAnswers)[number];
   const byArrival = (a: Raw, b: Raw) => {
@@ -300,5 +310,10 @@ export async function readSpotterRecord(
     };
   });
 
-  return { counts, categories, resolvedCalls };
+  const certification = certifiedStatus({
+    speciesLearned,
+    calls: independentCalls(bySnippet, userId),
+  });
+
+  return { counts, categories, resolvedCalls, certification };
 }
