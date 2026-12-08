@@ -14958,3 +14958,226 @@
     }
   ]
 }
+{
+  "ranAt": "2026-12-08-relocate-velvet",
+  "mode": "relocate",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Necora puber",
+      "commonName": "Velvet Swimming Crab",
+      "mode": "relocate",
+      "heroImageId": "cmpyllxf500007iw4uqo5vgmd",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/439118717/medium.jpeg",
+      "features": 1,
+      "rounds": 5,
+      "before": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.6,
+          "overlayY": 0.375,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Velvety carapace",
+          "description": "The carapace is covered in fine short hairs giving it a matte, velvet-brown look.",
+          "overlayX": 0.34,
+          "overlayY": 0.42,
+          "overlayRadius": 0.222
+        },
+        {
+          "label": "Paddle-shaped rear legs",
+          "description": "The last pair of legs are flattened into swimming paddles, marking it a swimming crab.",
+          "overlayX": 0.7,
+          "overlayY": 0.58,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Toothed brow",
+          "description": "Between the eyes the shell edge carries up to ten narrow teeth, the middle two often larger. Shore and harbour crabs have three rounded lobes there instead.",
+          "overlayX": 0.508,
+          "overlayY": 0.3955,
+          "overlayRadius": 0.07919999999999999
+        }
+      ],
+      "after": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.497,
+          "overlayY": 0.379,
+          "overlayRadius": 0.1
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Red eyes",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 85,
+            "note": "Marker 1 is placed centrally on the carapace front between the antennae rather than directly on one of the bright red eyes."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 1 is misplaced between the eyes on the frontal margin. Reposition the marker directly onto one of the striking red eyes."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08-relocate-edible",
+  "mode": "relocate",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "relocate",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 5,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Broad oval shell",
+          "description": "A heavy, wide, oval shell, reddish-brown in life, with massive black-tipped pincers. Very large individuals reach a carapace width of 25 cm, though most are typically up to 15 cm.",
+          "overlayX": 0.49,
+          "overlayY": 0.4335,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Black-tipped claws",
+          "description": "Both heavy pincers end in black tips.",
+          "overlayX": 0.6805,
+          "overlayY": 0.8675,
+          "overlayRadius": 0.08932564163498098
+        },
+        {
+          "label": "Spine-tipped legs",
+          "description": "The walking legs end in spine-like tips. Velvet and harbour crabs have their last pair of legs flattened into swimming paddles.",
+          "overlayX": 0.9245,
+          "overlayY": 0.553,
+          "overlayRadius": 0.05760000000000001
+        }
+      ],
+      "after": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.495,
+          "overlayY": 0.5105,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pie-crust shell edge",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 80,
+            "note": "Marker 1 is placed centrally on top of the carapace rather than on the scalloped pie-crust margin of the shell."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 1 is placed on the middle of the dorsal carapace instead of the pie-crust edge. Move marker 1 down and slightly to the side to point directly to the scalloped shell margin."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08-hand-edible",
+  "mode": "relocate-hand",
+  "apply": true,
+  "note": "Placed by hand on the crimped front margin after the Gemini localiser twice put it mid-shell; graded on the full set before and after writing.",
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "relocate-hand",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        }
+      ],
+      "after": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.355,
+          "overlayY": 0.62,
+          "overlayRadius": 0.08
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pie-crust shell edge",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 1 is correctly placed directly over the crimped pie-crust edge of the anterior carapace."
+          },
+          {
+            "number": 2,
+            "label": "Broad oval shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 2 sits centrally on the wide, reddish-brown main body shell."
+          },
+          {
+            "number": 3,
+            "label": "Black-tipped claws",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 3 is placed directly over the black tip of the right claw."
+          },
+          {
+            "number": 4,
+            "label": "Spine-tipped legs",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 75,
+            "note": "Marker 4 points precisely to the dactylus tip of a walking leg."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All four markers are accurately aligned on their diagnostic features and the high-contrast photo clearly illustrates the species."
+      },
+      "applied": true
+    }
+  ]
+}

@@ -511,6 +511,13 @@
     "checkedOn": "2026-08-30",
     "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
   },
+  "fao:t0411e09": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "PDF retrieved",
+    "checkedOn": "2026-12-08",
+    "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
+  },
   "fishbase-dietcompo:Platichthys-flesus": {
     "status": "ok",
     "httpStatus": 200,
@@ -1269,6 +1276,12 @@
     "matchedOn": "Pagurus bernhardus",
     "checkedOn": "2026-08-30"
   },
+  "marlin:1171": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Homarus gammarus",
+    "checkedOn": "2026-12-08"
+  },
   "marlin:1175": {
     "status": "ok",
     "httpStatus": 200,
@@ -1717,6 +1730,12 @@
     "checkedOn": "2026-08-30",
     "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
   },
+  "nwifca:lobster": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Homarus gammarus",
+    "checkedOn": "2026-12-08"
+  },
   "ornis:tjorve2010": {
     "status": "ok",
     "httpStatus": 200,
@@ -1788,6 +1807,13 @@
     "matchedOn": "Somateria mollissima",
     "checkedOn": "2026-08-30",
     "note": "Subject confirmed in the downloaded document, which names \"Somateria mollissima\". The live check could not settle it: page has no title to identify it by"
+  },
+  "sifca:lobster-2021": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "PDF retrieved",
+    "checkedOn": "2026-12-08",
+    "note": "PDF retrievable; species match rests on the recorded page locator, not an HTTP text match"
   },
   "sifca:spider-crab-2021": {
     "status": "ok",
@@ -1861,6 +1887,13 @@
     "checkedOn": "2026-08-30",
     "note": "Subject confirmed in the downloaded document, which names \"Somateria mollissima\". The live check could not settle it: publisher refused an automated request (http 403); check this one by hand"
   },
+  "wildlife-trusts:lobster": {
+    "status": "ok",
+    "httpStatus": 403,
+    "matchedOn": "Homarus gammarus",
+    "checkedOn": "2026-12-08",
+    "note": "Subject confirmed in the downloaded document, which names \"Homarus gammarus\". The live check could not settle it: publisher refused an automated request (http 403); check this one by hand"
+  },
   "wildlife-trusts:mauve-stinger": {
     "status": "ok",
     "httpStatus": 403,
@@ -1917,6 +1950,12 @@
     "httpStatus": 200,
     "matchedOn": "Pagurus bernhardus",
     "checkedOn": "2026-08-30"
+  },
+  "worms:107253": {
+    "status": "ok",
+    "httpStatus": 200,
+    "matchedOn": "Homarus gammarus",
+    "checkedOn": "2026-12-08"
   },
   "worms:107322": {
     "status": "ok",
