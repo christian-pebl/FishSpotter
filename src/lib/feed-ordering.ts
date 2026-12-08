@@ -29,6 +29,10 @@
  * per-clip answer volume to trust (there isn't yet, most snippets have a
  * handful of answers at most).
  *
+ * The measured version now exists for a newcomer's first clips only: the feed
+ * page leads a spotter with fewer than five IDs with the clearest settled clips
+ * (src/lib/easy-start.ts, 8 Dec 2026), on top of this order.
+ *
  * Pure module (no Prisma, no Next, no DOM), so it's trivial to test.
  */
 
