@@ -40,6 +40,7 @@ import { manualTrackToBoxes } from "@/lib/manualTrack";
 import { coverageAlpha, inCoverage, trackCoverage } from "@/lib/trackCoverage";
 import { thumbnailSrc } from "@/lib/thumbnail-src";
 import { chooseVideoSrc } from "@/lib/video-rendition-select";
+import { belowNotices, NOTICE_RIGHT_VAR } from "@/lib/feed-notice-row";
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -1656,12 +1657,16 @@ export function FeedCard({
           </button>
         )}
         {/* "New since your last visit" marker (src/lib/new-clips.ts). Top left,
-            one row below the feed's "N new clips" banner, which holds the top
-            centre at the same moment; the bottom of the frame belongs to the
-            "Swipe up" hint. Gone once the clip is answered. Not a control, so
-            it takes no taps. */}
+            under the header and under whichever notice holds the left of the
+            row below it (the "N new clips" banner or the "2 of 5 spotted"
+            chip, src/lib/feed-notice-row.ts); the bottom of the frame belongs
+            to the "Swipe up" hint. Gone once the clip is answered. Not a
+            control, so it takes no taps. */}
         {snippet.isNew && !myAnswer && (
-          <div className="pointer-events-none absolute left-3 top-16 z-20">
+          <div
+            className="pointer-events-none absolute left-3 z-20"
+            style={{ top: belowNotices("left") }}
+          >
             <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-eyebrow text-white shadow-menu">
               <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
                 <circle cx="4" cy="4" r="3" fill="currentColor" />
@@ -1812,9 +1817,14 @@ export function FeedCard({
             matching where the wheel and pinch become magnifiers, so the idle
             full-bleed feed stays clean. The picture settings are in the
             condition because they persist across clips: a feed stuck at 0.25x
-            or at +5 brightness must always carry the control that undoes it. */}
+            or at +5 brightness must always carry the control that undoes it.
+            Steps down below the "N new clips" banner while it spans the row
+            under the header (src/lib/feed-notice-row.ts). */}
         {isActive && (splitMode || zoom > 1 || isPictureAdjusted(settings)) && (
-          <div className="absolute right-3 top-16 z-20 flex flex-col items-end gap-2">
+          <div
+            className="absolute right-3 z-20 flex flex-col items-end gap-2"
+            style={{ top: `calc(4rem + var(${NOTICE_RIGHT_VAR}, 0px))` }}
+          >
             {/* Magnify, speed, brightness, contrast. One capsule, one row per
                 tool, each showing its glyph over its live value. Tapping a tool
                 opens its -/+ stepper BESIDE it, not beneath it, and closes any
