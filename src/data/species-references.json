@@ -4730,6 +4730,81 @@
         "Pleurobrachia"
       ],
       "expectCommonName": "Sea Gooseberry"
+    },
+    "worms:107253": {
+      "kind": "worms",
+      "title": "Homarus gammarus (Linnaeus, 1758)",
+      "publisher": "World Register of Marine Species (WoRMS Editorial Board)",
+      "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107253",
+      "licence": "CC BY 4.0",
+      "identifier": "AphiaID:107253",
+      "expectText": [
+        "Homarus gammarus"
+      ]
+    },
+    "marlin:1171": {
+      "kind": "marlin",
+      "title": "Common lobster (Homarus gammarus)",
+      "publisher": "Marine Life Information Network, Marine Biological Association of the UK",
+      "url": "https://www.marlin.ac.uk/species/detail/1171",
+      "expectText": [
+        "Homarus gammarus"
+      ],
+      "expectCommonName": "European Lobster"
+    },
+    "wildlife-trusts:lobster": {
+      "kind": "web",
+      "title": "Lobster (Homarus gammarus) - The Wildlife Trusts wildlife explorer",
+      "publisher": "The Wildlife Trusts",
+      "url": "https://www.wildlifetrusts.org/wildlife-explorer/marine/crustaceans/lobster",
+      "expectText": [
+        "Homarus gammarus"
+      ],
+      "expectCommonName": "Lobster"
+    },
+    "nwifca:lobster": {
+      "kind": "web",
+      "title": "Lobster (Homarus gammarus) - North Western IFCA species profile",
+      "publisher": "North Western Inshore Fisheries and Conservation Authority",
+      "url": "https://www.nw-ifca.gov.uk/managing-sustainable-fisheries/species/shellfish/lobster/",
+      "expectText": [
+        "Homarus gammarus"
+      ],
+      "expectCommonName": "Lobster"
+    },
+    "sifca:lobster-2021": {
+      "kind": "guide-pdf",
+      "title": "European lobster (Homarus gammarus) - Southern IFCA key species profile, version 1.3",
+      "authors": [
+        "Small, J.",
+        "Smith, C."
+      ],
+      "publisher": "Southern Inshore Fisheries and Conservation Authority",
+      "year": 2021,
+      "url": "https://secure.toolkitfiles.co.uk/clients/25364/sitedata/Redesign/Key_Species/Lobster-Species-Profile.pdf",
+      "identifier": "Version 1.3, 24/5/2021. Linked from the authority's own key-species page https://www.southern-ifca.gov.uk/district-key-species (fetched, HTTP 200)",
+      "expectText": [
+        "European Lobster",
+        "Homarus gammarus"
+      ],
+      "expectCommonName": "European Lobster",
+      "verifyMode": "pdf"
+    },
+    "fao:t0411e09": {
+      "kind": "fao",
+      "title": "FAO Species Catalogue Vol. 13. Marine lobsters of the world: key to the genera of Nephropinae and the Homarus gammarus account (catalogue pp. 50-60)",
+      "authors": [
+        "Holthuis, L.B."
+      ],
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "year": 1991,
+      "url": "https://www.fao.org/4/t0411e/t0411e09.pdf",
+      "licence": "FAO open access",
+      "identifier": "FAO Fisheries Synopsis No. 125, Vol. 13, pp. 50-60",
+      "expectText": [
+        "Homarus gammarus"
+      ],
+      "verifyMode": "pdf"
     }
   },
   "species": {
@@ -34399,6 +34474,226 @@
               "locator": "Description",
               "quote": "Carapace appreciably narrowed anteriorly",
               "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        }
+      }
+    },
+    "Homarus gammarus": {
+      "identity": {
+        "aphiaId": 107253,
+        "acceptedName": "Homarus gammarus",
+        "authority": "(Linnaeus, 1758)",
+        "rank": "Species",
+        "phylum": "Arthropoda",
+        "class": "Malacostraca",
+        "order": "Decapoda",
+        "family": "Nephropidae",
+        "url": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=107253",
+        "resolvedOn": "2026-12-08"
+      },
+      "sourceIds": [
+        "fao:t0411e09",
+        "marlin:1171",
+        "nwifca:lobster",
+        "sifca:lobster-2021",
+        "wildlife-trusts:lobster",
+        "worms:107253"
+      ],
+      "claims": {
+        "fieldNote": {
+          "sourceIds": [
+            "fao:t0411e09",
+            "marlin:1171",
+            "nwifca:lobster",
+            "sifca:lobster-2021",
+            "wildlife-trusts:lobster"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:t0411e09",
+              "locator": "p. 50, Key to Genera of Nephropinae, couplet 2a (Homarus)",
+              "quote": "Abdominal somites smooth, without grooves",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Common lobsters are very familiar animals, with big front pincers and a long body that ends with a wide tail fan.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1171",
+              "locator": "Summary > Description",
+              "quote": "The first pair of walking legs carry massive (but slightly unequal) pincers which can be formidable and dangerous.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Their pincers are different sizes, with one used for crushing and one for tearing.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "How to identify",
+              "quote": "common lobsters are a deep blue colour, with 2 long red antennae. They have long body and 2 large pincers, one markedly chunkier than the other - this is the crusher and the thinner pincer is the tearer.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "nwifca:lobster",
+              "locator": "Description",
+              "quote": "Their exoskeleton is blue/navy on the dorsal side but slightly lighter underneath with an orange tinge.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "Did you know?",
+              "quote": "Lobsters are actually blue! They only turn red when cooked.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Common lobsters live in crevices and excavated hidey-holes amongst rocks beneath the low tide mark and out to depths of 60m. They hide during the day and come out to feed at night.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "sifca:lobster-2021",
+              "locator": "p. 1, Summary > Description",
+              "quote": "the European lobster favours rocky habitats where boulders and rock crevices provide shelter during the day (Pawson, 1995). At night lobsters forage for crabs, gastropods and polychaetes",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "fao:t0411e09",
+              "locator": "p. 60, Homarus gammarus, Habitat and Biology",
+              "quote": "The animals are nocturnal and territorial, living in holes or crevices.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmww63e0m00007izktsg4nwd3": {
+          "sourceIds": [
+            "fao:t0411e09",
+            "marlin:1171",
+            "nwifca:lobster",
+            "wildlife-trusts:lobster"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1171",
+              "locator": "Summary > Description",
+              "quote": "The first pair of walking legs carry massive (but slightly unequal) pincers which can be formidable and dangerous.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Common lobsters are very familiar animals, with big front pincers and a long body that ends with a wide tail fan.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Their pincers are different sizes, with one used for crushing and one for tearing.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "How to identify",
+              "quote": "common lobsters are a deep blue colour, with 2 long red antennae. They have long body and 2 large pincers, one markedly chunkier than the other - this is the crusher and the thinner pincer is the tearer.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "nwifca:lobster",
+              "locator": "Description",
+              "quote": "Lobsters possess two large claws, one blunt and designed for crushing and the other sharper and smaller normally used for slicing.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "fao:t0411e09",
+              "locator": "p. 50, Key to Genera of Nephropinae, couplet 1a (which leads to Homarus at 2a)",
+              "quote": "Left and right first chelipeds unequal, one a crushing claw, the other a cutting claw.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmww63e0m00017izk6sx60wyq": {
+          "sourceIds": [
+            "fao:t0411e09",
+            "wildlife-trusts:lobster"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:t0411e09",
+              "locator": "p. 50, Key to Genera of Nephropinae, couplet 2a (Homarus)",
+              "quote": "Abdominal somites smooth, without grooves",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "About",
+              "quote": "Common lobsters are very familiar animals, with big front pincers and a long body that ends with a wide tail fan.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "mark:cmww63e0m00027izknhptyv3r": {
+          "sourceIds": [
+            "marlin:1171",
+            "nwifca:lobster",
+            "wildlife-trusts:lobster"
+          ],
+          "support": [
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "How to identify",
+              "quote": "common lobsters are a deep blue colour, with 2 long red antennae. They have long body and 2 large pincers, one markedly chunkier than the other - this is the crusher and the thinner pincer is the tearer.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "wildlife-trusts:lobster",
+              "locator": "Did you know?",
+              "quote": "Lobsters are actually blue! They only turn red when cooked.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full in Chrome (the publisher refuses automated requests)",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "marlin:1171",
+              "locator": "Summary > Description",
+              "quote": "It is blue-coloured above with coalescing spots and yellowish below.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
+              "readOn": "2026-12-08"
+            },
+            {
+              "sourceId": "nwifca:lobster",
+              "locator": "Description",
+              "quote": "Their exoskeleton is blue/navy on the dorsal side but slightly lighter underneath with an orange tinge.",
+              "readBy": "claude session 2026-12-08 (crab and lobster mark fixes), read in full",
               "readOn": "2026-12-08"
             }
           ],
