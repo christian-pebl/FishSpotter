@@ -2982,3 +2982,12 @@ Tests: the hook (five cases, three of which fail on the old effect), the stats r
 - Checked read-only against production on 24 Nov 2026 (466 rows, 13 Jun to 24 Nov): the roundup read good 0 of 177 (LCP), 0 of 172 (CLS) and 0 of 117 (INP); with the old rows rated it reads 115 of 177, 121 of 172 and 80 of 117. The 75th percentiles (interpolated) are LCP 2,988 ms, INP 256 ms and CLS 0.191, each in the "needs improvement" band.
 
 Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six cases, all of which fail on the old route), and a real-Postgres roundup case with null and rated rows mixed.
+
+## 8 Dec 2026: the prize is posted anywhere, not just the UK
+
+**Decision (Christian, 8 Dec).** Lift the UK-only rule set on 16 Sep. The Seasearch guide can now go to any address. Many spotters arrive through SciStarter, which is US-based, and before this none of them could claim. The parent's consent for anyone under 18 is unchanged, and it was never tied to the UK.
+
+- **The claim route no longer reads its body.** `POST /api/prize/claim` used to refuse anything without `{ ukAddress: true }`. A page loaded before the deploy still sends that, and it is ignored.
+- **A parent agreeing to a prize no longer confirms a UK address.** `POST /api/parent/consent` still accepts `ukAddress` from an old page and records it in `ParentalConsent.ukAddressConfirmed`; new consents store false. No schema change.
+- **Every place that said UK only now says anywhere.** The claim line on the prize card, the parent consent page and its yes line, the parent notice and confirmation emails, the staff claim email, the rules summary for signed-out visitors, the admin prize desk (which now reminds staff a parcel leaving the UK needs a customs form), the prize rules and the terms (both dated 8 December 2026), and the children's and DPIA records.
+- **Tests.** New route tests for the claim (empty body, no body, the old body, and a spotter still refused by the gate) and for the parent's yes (no UK address, the old body still recorded, and the parent confirmation still required). Four of them fail on the old routes. The prize card test now checks the new line.

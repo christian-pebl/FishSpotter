@@ -420,7 +420,7 @@ export function PrizeCard({
       const res = await fetch("/api/prize/claim", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ukAddress: true }),
+        body: JSON.stringify({}),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
@@ -534,10 +534,9 @@ export function PrizeCard({
                   >
                     {busy ? "Claiming…" : "Claim your guide"}
                   </motion.button>
-                  {/* Stated where the claim is made (CAP Code 8.17): claiming after
-                      reading it is the confirmation the route asks for. */}
+                  {/* Stated where the claim is made (CAP Code 8.17). */}
                   <p className="text-xs text-navy-900/72">
-                    Posted free to UK addresses
+                    Posted free, anywhere in the world
                     {viaParent ? ", arranged with your parent or carer" : ""}.{" "}
                     <Link href="/prize-rules" className="underline">
                       Prize rules

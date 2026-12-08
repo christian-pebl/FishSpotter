@@ -25,7 +25,7 @@ export function PrizeClaimStaffEmail({
       </Text>
       <Text style={P}>
         <strong>{spotter}</strong> has claimed the Seasearch guide. The prize rules promise them an
-        email within 7 days asking for a UK address, and posting within 30 days of getting it.
+        email within 7 days asking for a postal address, and posting within 30 days of getting it.
       </Text>
       {viaParent ? (
         <Text style={P}>

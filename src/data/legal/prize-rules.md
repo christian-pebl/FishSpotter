@@ -1,6 +1,6 @@
 # Prize rules
 
-**Last updated: 16 September 2026**
+**Last updated: 8 December 2026**
 
 These rules cover the FishSpotter prize: a free printed copy of the Seasearch guide to the marine life of Britain and Ireland. They sit alongside our [Terms of Service](/terms) and [Privacy Policy](/privacy).
 
@@ -8,7 +8,7 @@ These rules cover the FishSpotter prize: a free printed copy of the Seasearch gu
 
 - Earn **2,000 Pebbles** by spotting, and you can claim the book. Nothing is deducted.
 - It is **free**. There is nothing to buy, and postage is free.
-- We post to **UK addresses only**.
+- We post **anywhere in the world**.
 - If you are **under 18**, a parent or carer must say yes first, and we arrange delivery with them, not you.
 - It is won by effort and skill, never by chance.
 
@@ -20,7 +20,7 @@ The promoter is **Plant Ecology Beyond Land (PEBL) CIC**, a Community Interest C
 
 Anyone who plays FishSpotter can work towards the prize, whatever their age or wherever they live. To receive the book:
 
-- you need a **postal address in the United Kingdom**;
+- you need a **postal address** we can send the book to, in the UK or anywhere else;
 - if you are **under 18**, your parent or carer must agree by answering our email;
 - directors and staff of PEBL CIC cannot claim.
 
@@ -37,9 +37,9 @@ You can see your progress on each of these on the [Stats page](/pebbles), from y
 
 ## How to claim
 
-1. When every step shows a tick, press **Claim your guide** on the Stats page. By claiming you confirm the book can be sent to a UK address.
+1. When every step shows a tick, press **Claim your guide** on the Stats page.
 2. Within **7 days** we email you, or your parent or carer if you are under 18, to ask where to send it.
-3. We aim to post the book within **30 days** of receiving the address.
+3. We aim to post the book within **30 days** of receiving the address. Outside the UK it can take a few weeks longer to arrive.
 
 If we hear nothing back within 60 days of our email, we may close the claim. Write to us and we will reopen it.
 

@@ -19,7 +19,7 @@ export function ParentNotice({ purpose }: { purpose: ParentalConsentPurpose }) {
       <>
         <Text style={H}>What the prize involves</Text>
         <Text style={P}>
-          We email you at this address to ask where to send the book. We post to UK addresses only,
+          We email you at this address to ask where to send the book. We post anywhere in the world,
           and postage is free. We use your postal address only to send the book, never for anything
           else, and we never ask your child for it.
         </Text>

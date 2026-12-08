@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Last updated: 16 September 2026**
+**Last updated: 8 December 2026**
 
 ## About FishSpotter
 
@@ -61,7 +61,7 @@ If you believe a comment breaches these terms or the law, please use the Report 
 
 ## Prizes
 
-Spotters who earn enough Pebbles can claim a prize, posted free to UK addresses. The full rules, including what is needed for under-18s, are in the [Prize Rules](/prize-rules).
+Spotters who earn enough Pebbles can claim a prize, posted free anywhere in the world. The full rules, including what is needed for under-18s, are in the [Prize Rules](/prize-rules).
 
 ---
 

@@ -18,7 +18,7 @@ So children use FishSpotter, very likely including US children under 13. The res
 - **Under-13s may play**, with a parent's consent needed to keep an account or receive a prize (rather than blocking them, which drives children to lie about their age).
 - **Age is asked before a guest picks a username**, and once of every existing account.
 - **Accounts with no age stay hidden** from public lists, and get no optional email and no prize, until they answer.
-- **Prizes are posted to UK addresses only.**
+- **Prizes are posted to UK addresses only.** The director lifted this on 8 December 2026. Prizes now go anywhere, and the parent's consent for anyone under 18 is unchanged.
 
 ## 2. The rules as built
 
@@ -140,7 +140,7 @@ Since 7 April 2026, s66 also requires reporting any child sexual exploitation an
   - how to take part;
   - that it is free;
   - the prize;
-  - the UK-only and under-18 restrictions, including the adult permission (8.17.7, 5.6.1);
+  - the under-18 restriction, including the adult permission (8.17.7, 5.6.1);
   - the promoter's name and address (8.17.9);
   - how and when winners are contacted (8.28.4);
   - that winners are not published (8.28.5);
@@ -149,7 +149,7 @@ Since 7 April 2026, s66 also requires reporting any child sexual exploitation an
   There is no fixed closing date; the rules promise 28 days' notice before an end. **Open:** CAP 5.6.2 expects a closing date for promotions aimed at children. The prize is not aimed at children, but a date may be the safer choice.
 - **Gambling Act 2005.** It is not a lottery: it is free, including postage (Sch. 2 para 7), and decided by effort and skill, not chance (s14, s6).
 - **Staff notification.** Every claim emails the verified PEBL admins (`src/lib/email/prize-notify.ts`), so the 7-day reply the rules promise is keepable.
-- **Procedure for an under-18 winner:** write only to the parent or carer shown on `/admin/prizes`, never the spotter. Ask for a UK postal address, post the book, mark it posted, and delete the address from the mailbox within 90 days.
+- **Procedure for an under-18 winner:** write only to the parent or carer shown on `/admin/prizes`, never the spotter. Ask for a postal address, post the book, mark it posted, and delete the address from the mailbox within 90 days.
 
 ## 9. AI chat
 
