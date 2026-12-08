@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { SHAPE_CLASS, FISH_GROUP_COARSE_NOUN, FISH_ZONE_COARSE_NOUN } from "@/lib/idguide/traits";
+import { SHAPE_CLASS_COMMIT_NOUN } from "@/lib/idguide/shape-class-labels";
+import { normalizeForMatch } from "@/lib/normalize-answer";
 import {
   buildShapeClassByForm,
   CATALOGUE_ALIASES,
@@ -213,6 +216,63 @@ describe("buildShapeClassByForm", () => {
   it("maps the coarse shape words to themselves", () => {
     expect(map.get("crab")).toBe("crab");
     expect(map.get("fish")).toBe("fish");
+  });
+
+  it("maps every saved \"It's just a ___\" commit noun to its shape class", () => {
+    for (const shapeClass of SHAPE_CLASS) {
+      expect(map.get(normalizeForMatch(SHAPE_CLASS_COMMIT_NOUN[shapeClass]))).toBe(shapeClass);
+    }
+  });
+
+  it("maps the four non-fish tile nouns that used to land unmatched", () => {
+    // The strings live answers actually carry (8 Dec 2026 review, section 4).
+    expect(map.get(normalizeForMatch("Snail / slug"))).toBe("gastropod");
+    expect(map.get(normalizeForMatch("Sea Urchin"))).toBe("urchin");
+    expect(map.get(normalizeForMatch("cephalopod"))).toBe("squid");
+    expect(map.get(normalizeForMatch("bird or seal"))).toBe("other");
+  });
+
+  it("still maps the fish group and zone nouns to fish", () => {
+    for (const noun of [
+      ...Object.values(FISH_GROUP_COARSE_NOUN),
+      ...Object.values(FISH_ZONE_COARSE_NOUN),
+    ]) {
+      expect(map.get(normalizeForMatch(noun))).toBe("fish");
+    }
+  });
+
+  it("never lets a commit noun overwrite a species or alias form", () => {
+    // Real species names win: every catalogue common name keeps the class the
+    // catalogue gives it, even if a coarse noun normalises to the same key.
+    const plain = buildShapeClassByForm([]);
+    expect(plain.get("shore crab")).toBe("crab");
+    expect(plain.get("pollachius pollachius")).toBe("fish");
+  });
+});
+
+describe("shape-class credit for the non-fish type tiles", () => {
+  const aliases = [...CATALOGUE_ALIASES, ...ALIASES];
+  const shapeMap = buildShapeClassByForm(aliases);
+
+  it("gives a \"Sea Urchin\" commit shape-class credit on an urchin reference", () => {
+    expect(matchWithAliases("Echinus esculentus", "Sea Urchin", aliases, shapeMap)).toEqual({
+      isCorrect: false,
+      points: POINTS_SHAPE_CLASS,
+    });
+  });
+
+  it("gives a \"bird or seal\" commit shape-class credit on a seal reference", () => {
+    expect(matchWithAliases("Halichoerus grypus", "bird or seal", aliases, shapeMap)).toEqual({
+      isCorrect: false,
+      points: POINTS_SHAPE_CLASS,
+    });
+  });
+
+  it("gives no credit when the commit noun names the wrong class", () => {
+    expect(matchWithAliases("Echinus esculentus", "cephalopod", aliases, shapeMap)).toEqual({
+      isCorrect: false,
+      points: POINTS_INCORRECT,
+    });
   });
 });
 
