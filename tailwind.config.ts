@@ -39,6 +39,14 @@ export default {
           800: "#0F1D22", // modal
           900: "#17252A", // foreground / dark surface
         },
+        // The Certified Fish Spotter seal (src/components/profile/CertificateSeal.tsx).
+        // Gold lettering and stitching on the navy seal, and the slightly
+        // lighter seabed band inside it. Gold on navy-900 is a light-on-dark
+        // pair that does not lean on hue, so it holds up for colourblind readers.
+        certificate: {
+          gold: "#E8C872",
+          seabed: "#23363C",
+        },
         surface: {
           DEFAULT: "#FFFFFF",
           muted: "#eef9f8", // distinct from teal.50 by design; consolidation deferred to Sprint 5

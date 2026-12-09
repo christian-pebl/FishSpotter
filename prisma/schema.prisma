@@ -85,6 +85,7 @@ model User {
   createdAt           DateTime             @default(now())
   answers             Answer[]
   unlockedSpecies     UnlockedSpecies[]
+  certificate         Certificate?
   pebblePurchases     PebblePurchase[]
   events              Event[]
   accounts            Account[]
@@ -467,6 +468,20 @@ model UnlockedSpecies {
 
   @@unique([userId, scientificName])
   @@index([userId])
+}
+
+// A numbered Certified Fish Spotter certificate (src/lib/certificates.ts).
+// Awarded once, by the daily consensus-rescore cron, the first time the
+// spotter meets the bar in src/lib/certified-spotter.ts, and then kept: the
+// number and its species never change, even if their agreement later dips.
+// The species is stored rather than derived so that reordering or growing the
+// species list can never redraw a certificate someone already holds.
+model Certificate {
+  number         Int      @id
+  userId         String   @unique
+  scientificName String // catalogue binomial drawn on the seal
+  awardedAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // Read-through caches for the species profile's OBIS-derived sections, so a
