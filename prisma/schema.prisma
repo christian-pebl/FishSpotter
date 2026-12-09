@@ -481,6 +481,10 @@ model Certificate {
   userId         String   @unique
   scientificName String // catalogue binomial drawn on the seal
   awardedAt      DateTime @default(now())
+  // When the spotter was shown the in-app "you're certified" message
+  // (src/lib/certificate-ping-server.ts). Stamped as it is handed over, so
+  // each holder is told once, ever, not once per tab.
+  seenAt         DateTime?
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
