@@ -1,0 +1,925 @@
+{
+  "Pleuronectes platessa": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 40,
+      "source": "fishbase:Pleuronectes-platessa",
+      "stated": "common length : 40.0 cm TL",
+      "lengthType": "total"
+    },
+    "max": {
+      "cm": 90,
+      "source": "marlin:2172",
+      "stated": "exceptional specimens can reach 90 cm"
+    },
+    "note": "MarLIN's 'usual size limit is about 50-60 cm' is a usual maximum, not a usual size, so the usual size is FishBase's common length. The maximum is MarLIN's 90 cm; FishBase's 100 cm is standard length."
+  },
+  "Limanda limanda": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 25,
+      "source": "marlin:2174",
+      "stated": "Most dab reach only 25 cm long"
+    },
+    "max": {
+      "cm": 42,
+      "source": "marlin:2174",
+      "stated": "individuals up to 42 cm"
+    }
+  },
+  "Pollachius pollachius": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 75,
+      "lengthType": "total",
+      "source": "fishbase:Pollachius-pollachius",
+      "stated": "common length : 75.0 cm TL"
+    },
+    "max": {
+      "cm": 130,
+      "source": "marlin:9",
+      "stated": "Large fish up to 130 cm in length"
+    }
+  },
+  "Pollachius virens": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 60,
+      "lengthType": "total",
+      "source": "fishbase:Pollachius-virens",
+      "stated": "common length : 60.0 cm TL"
+    },
+    "max": {
+      "cm": 120,
+      "source": "marlin:84",
+      "stated": "up to 1.2 m in length"
+    }
+  },
+  "Trisopterus luscus": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 20,
+      "toCm": 30,
+      "source": "marlin:1876",
+      "stated": "Adults are between 20-30 cm long"
+    },
+    "max": {
+      "cm": 45,
+      "source": "marlin:1876",
+      "stated": "sometimes reaching a maximum of 45 cm"
+    }
+  },
+  "Merlangius merlangus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 23.5,
+      "lengthType": "total",
+      "source": "fishbase:Merlangius-merlangus",
+      "stated": "common length : 23.5 cm TL"
+    },
+    "max": {
+      "cm": 91.5,
+      "lengthType": "total",
+      "source": "fishbase:Merlangius-merlangus",
+      "stated": "Max length : 91.5 cm TL"
+    }
+  },
+  "Labrus bergylta": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 30,
+      "source": "marlin:1739",
+      "stated": "usually about 30 cm"
+    },
+    "max": {
+      "cm": 50,
+      "source": "marlin:1739",
+      "stated": "Maximum length 50 cm"
+    }
+  },
+  "Labrus mixtus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 30,
+      "lengthType": "standard",
+      "source": "fishbase:Labrus-mixtus",
+      "stated": "common length : 30.0 cm SL"
+    },
+    "max": {
+      "cm": 35,
+      "source": "marlin:1670",
+      "stated": "Male up to 35 cm in length"
+    }
+  },
+  "Symphodus melops": {
+    "measure": "length",
+    "typical": {
+      "form": "up-to",
+      "cm": 15,
+      "source": "marlin:1658",
+      "stated": "usually less than 15 cm"
+    },
+    "max": {
+      "cm": 25,
+      "source": "marlin:1658",
+      "stated": "Maximum length 25 cm"
+    }
+  },
+  "Ctenolabrus rupestris": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 10,
+      "toCm": 12,
+      "source": "marlin:1527",
+      "stated": "Adults are usually 10-12 cm in length"
+    },
+    "max": {
+      "cm": 18,
+      "source": "marlin:1527",
+      "stated": "may reach 18 cm"
+    }
+  },
+  "Conger conger": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 200,
+      "source": "marlin:2126",
+      "stated": "more commonly seen at around 2 m long"
+    },
+    "max": {
+      "cm": 275,
+      "source": "marlin:2126",
+      "stated": "can grow to 2.75 m"
+    }
+  },
+  "Pholis gunnellus": {
+    "measure": "length",
+    "max": {
+      "cm": 25,
+      "source": "marlin:2080",
+      "stated": "body up to 25 cm long"
+    }
+  },
+  "Gobiusculus flavescens": {
+    "measure": "length",
+    "max": {
+      "cm": 6,
+      "source": "marlin:1871",
+      "stated": "up to 6 cm in length"
+    }
+  },
+  "Pomatoschistus microps": {
+    "measure": "length",
+    "max": {
+      "cm": 6.4,
+      "source": "marlin:1202",
+      "stated": "measuring up to 64 mm on British coasts"
+    },
+    "note": "MarLIN's maximum for British coasts; FishBase's 9 cm is a global record."
+  },
+  "Gobius paganellus": {
+    "measure": "length",
+    "max": {
+      "cm": 12,
+      "source": "marlin:2129",
+      "stated": "growing up to 12 cm"
+    }
+  },
+  "Pomatoschistus minutus": {
+    "measure": "length",
+    "max": {
+      "cm": 10,
+      "source": "marlin:1204",
+      "stated": "reaching a maximum of 10 cm in length"
+    }
+  },
+  "Callionymus lyra": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 15,
+      "lengthType": "total",
+      "source": "fishbase:Callionymus-lyra",
+      "stated": "common length : 15.0 cm TL"
+    },
+    "max": {
+      "cm": 30,
+      "source": "marlin:2078",
+      "stated": "largest (up to 30 cm)"
+    },
+    "note": "MarLIN's 'usually up to 20 cm' is for females only, so the usual size is FishBase's common length."
+  },
+  "Callionymus maculatus": {
+    "measure": "length",
+    "max": {
+      "cm": 17,
+      "lengthType": "total",
+      "source": "fishbase:Callionymus-maculatus",
+      "stated": "Max length : 17.0 cm TL"
+    }
+  },
+  "Platichthys flesus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 50,
+      "lengthType": "total",
+      "source": "fishbase:Platichthys-flesus",
+      "stated": "common length : 50.0 cm TL"
+    },
+    "max": {
+      "cm": 60,
+      "lengthType": "total",
+      "source": "fishbase:Platichthys-flesus",
+      "stated": "Max length : 60.0 cm TL"
+    },
+    "note": "MarLIN's 50 cm maximum equals FishBase's common length, so the maximum is FishBase's."
+  },
+  "Scyliorhinus canicula": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 60,
+      "lengthType": "total",
+      "source": "fishbase:Scyliorhinus-canicula",
+      "stated": "common length : 60.0 cm TL"
+    },
+    "max": {
+      "cm": 75,
+      "source": "marlin:1493",
+      "stated": "up to 75 cm long"
+    },
+    "note": "Maximum from MarLIN: FishBase's 100 cm is the record shark-references says may be a misidentification of the greater spotted catshark."
+  },
+  "Mullus surmuletus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 25,
+      "lengthType": "standard",
+      "source": "fishbase:Mullus-surmuletus",
+      "stated": "common length : 25.0 cm SL"
+    },
+    "max": {
+      "cm": 40,
+      "source": "marlin:81",
+      "stated": "up to 40 cm in length"
+    }
+  },
+  "Trisopterus minutus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 20,
+      "lengthType": "total",
+      "source": "fishbase:Trisopterus-minutus",
+      "stated": "common length : 20.0 cm TL"
+    },
+    "max": {
+      "cm": 26,
+      "source": "marlin:2171",
+      "stated": "grow to a maximum length of 26 cm"
+    }
+  },
+  "Gadus morhua": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 100,
+      "lengthType": "total",
+      "source": "fishbase:Gadus-morhua",
+      "stated": "common length : 100.0 cm TL"
+    },
+    "max": {
+      "cm": 200,
+      "lengthType": "total",
+      "source": "fishbase:Gadus-morhua",
+      "stated": "Max length : 200 cm TL"
+    }
+  },
+  "Chelon labrosus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 32,
+      "lengthType": "standard",
+      "source": "fishbase:Chelon-labrosus",
+      "stated": "common length : 32.0 cm SL"
+    },
+    "max": {
+      "cm": 70,
+      "source": "marlin:155",
+      "stated": "up to 70 cm in length"
+    }
+  },
+  "Dicentrarchus labrax": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 50,
+      "lengthType": "total",
+      "source": "fishbase:Dicentrarchus-labrax",
+      "stated": "common length : 50.0 cm TL"
+    },
+    "max": {
+      "cm": 100,
+      "source": "marlin:2127",
+      "stated": "grows up to 100 cm in length"
+    }
+  },
+  "Trachurus trachurus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 22,
+      "lengthType": "fork",
+      "source": "fishbase:Trachurus-trachurus",
+      "stated": "common length : 22.0 cm FL"
+    },
+    "max": {
+      "cm": 60,
+      "source": "marlin:97",
+      "stated": "may reach up to 60 cm in length"
+    }
+  },
+  "Scomber scombrus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 30,
+      "lengthType": "fork",
+      "source": "fishbase:Scomber-scombrus",
+      "stated": "common length : 30.0 cm FL"
+    },
+    "max": {
+      "cm": 60,
+      "lengthType": "fork",
+      "source": "fishbase:Scomber-scombrus",
+      "stated": "Max length : 60.0 cm FL"
+    },
+    "note": "MarLIN says it 'may reach over 60 cm', a lower bound, so the maximum is FishBase's."
+  },
+  "Sprattus sprattus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 12,
+      "lengthType": "standard",
+      "source": "fishbase:Sprattus-sprattus",
+      "stated": "common length : 12.0 cm SL"
+    },
+    "max": {
+      "cm": 16,
+      "source": "marlin:82",
+      "stated": "grows up to 16 cm"
+    }
+  },
+  "Atherina presbyter": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 12,
+      "toCm": 16,
+      "source": "fao:ecatlantic-atherinidae",
+      "stated": "usually 12 to 16 cm"
+    },
+    "max": {
+      "cm": 20,
+      "source": "fao:ecatlantic-atherinidae",
+      "stated": "Up to 20 cm"
+    }
+  },
+  "Taurulus bubalis": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 12,
+      "lengthType": "total",
+      "source": "fishbase:Taurulus-bubalis",
+      "stated": "common length : 12.0 cm TL"
+    },
+    "max": {
+      "cm": 20,
+      "source": "marlin:2038",
+      "stated": "up to 20 cm in length"
+    }
+  },
+  "Lipophrys pholis": {
+    "measure": "length",
+    "max": {
+      "cm": 16,
+      "source": "marlin:1818",
+      "stated": "measures up to 16 cm in length"
+    }
+  },
+  "Spinachia spinachia": {
+    "measure": "length",
+    "max": {
+      "cm": 25,
+      "source": "marlin:2081",
+      "stated": "can be up to 25 cm in length"
+    }
+  },
+  "Carcinus maenas": {
+    "measure": "carapace-width",
+    "typical": {
+      "form": "range",
+      "fromCm": 4,
+      "toCm": 8,
+      "source": "habitas:S26900",
+      "stated": "measuring 4 - 8 cm across the carapace"
+    },
+    "note": "MarLIN's 8 cm maximum is the top of the Habitas range, so no larger maximum is shown."
+  },
+  "Cancer pagurus": {
+    "measure": "carapace-width",
+    "typical": {
+      "form": "up-to",
+      "cm": 15,
+      "source": "marlin:1179",
+      "stated": "typically up to 15 cm"
+    },
+    "max": {
+      "cm": 25,
+      "source": "marlin:1179",
+      "stated": "carapace width of up to 25 cm"
+    }
+  },
+  "Necora puber": {
+    "measure": "carapace-width",
+    "max": {
+      "cm": 8,
+      "source": "habitas:S26720",
+      "stated": "carapace up to 8 cm across"
+    }
+  },
+  "Liocarcinus depurator": {
+    "measure": "carapace-width",
+    "typical": {
+      "form": "about",
+      "cm": 5.1,
+      "source": "marlin:1175",
+      "stated": "about 51 mm wide"
+    },
+    "note": "MarLIN's larger figure (56 mm) is for Mediterranean crabs, so it is not shown."
+  },
+  "Majoidea": {
+    "measure": "carapace-length",
+    "max": {
+      "cm": 10,
+      "source": "marlin:1753",
+      "stated": "up to 10 cm long"
+    },
+    "representative": {
+      "scientificName": "Hyas araneus",
+      "commonName": "great spider crab"
+    },
+    "note": "Group entry: these are the figures for its representative species, the great spider crab (species-images.json fetchName). Spider crabs are measured along the carapace, as the Southern IFCA profile measures Maja."
+  },
+  "Macropodia": {
+    "measure": "carapace-length",
+    "typical": {
+      "form": "up-to",
+      "cm": 1.6,
+      "source": "naturalis:macropodia-rostrata",
+      "stated": "Carapace length up to 16 (28) mm"
+    },
+    "max": {
+      "cm": 2.8,
+      "source": "naturalis:macropodia-rostrata",
+      "stated": "Carapace length up to 16 (28) mm"
+    },
+    "representative": {
+      "scientificName": "Macropodia rostrata",
+      "commonName": "long-legged spider crab"
+    },
+    "note": "Group entry: figures for its representative species, Macropodia rostrata. '16 (28) mm' is the key convention: usually up to 16 mm, at most 28 mm."
+  },
+  "Pagurus bernhardus": {
+    "measure": "carapace-length",
+    "max": {
+      "cm": 3.5,
+      "source": "marlin:1169",
+      "stated": "carapace length that reaches 35mm"
+    }
+  },
+  "Sepia officinalis": {
+    "measure": "mantle-length",
+    "typical": {
+      "form": "range",
+      "fromCm": 25,
+      "toCm": 30,
+      "source": "ices:crr325",
+      "stated": "smaller cuttlefish (25-30 cm ML) are more common"
+    },
+    "max": {
+      "cm": 45,
+      "source": "ices:crr325",
+      "stated": "The maximum reliably reported size recorded is probably 45 cm ML"
+    }
+  },
+  "Loligo forbesii": {
+    "measure": "mantle-length",
+    "typical": {
+      "form": "range",
+      "fromCm": 20,
+      "toCm": 30,
+      "source": "fao:i1920e",
+      "stated": "Common at smaller sizes (200 to 300 mm mantle length)"
+    },
+    "max": {
+      "cm": 93.7,
+      "source": "fao:i1920e",
+      "stated": "Maximum mantle length 937 mm in males"
+    },
+    "note": "FAO states both figures as mantle lengths; the Cefas guide's 735 mm off Scotland does not name its measure in the passage."
+  },
+  "Loligo vulgaris": {
+    "measure": "mantle-length",
+    "max": {
+      "cm": 64,
+      "source": "fao:i1920e",
+      "stated": "Maximum mantle length 640 mm in males"
+    },
+    "note": "MarLIN's 54 cm does not say what it measures; FAO's figure is a mantle length, which is how squid are measured."
+  },
+  "Sepiola atlantica": {
+    "measure": "mantle-length",
+    "typical": {
+      "form": "about",
+      "cm": 1.5,
+      "source": "ices:crr325",
+      "stated": "the mean body size of mature animals was similar in both sexes (ca. 15 mm)"
+    },
+    "max": {
+      "cm": 2.4,
+      "source": "ices:crr325",
+      "stated": "recorded maximum mantle length as 24 mm"
+    }
+  },
+  "Eledone cirrhosa": {
+    "measure": "mantle-length",
+    "max": {
+      "cm": 25,
+      "source": "cefas:ceph-uk-2017",
+      "stated": "up to 250 mm ML"
+    },
+    "note": "Mantle length, to match the common octopus, whose only usual figure is a mantle length."
+  },
+  "Octopus vulgaris": {
+    "measure": "mantle-length",
+    "typical": {
+      "form": "about",
+      "cm": 25,
+      "source": "fao:i3489e",
+      "stated": "Common at smaller size (250 mm ML)"
+    },
+    "max": {
+      "cm": 40,
+      "source": "fao:i3489e",
+      "stated": "Mantle length to 400 mm"
+    }
+  },
+  "Asterina gibbosa": {
+    "measure": "arm-span",
+    "max": {
+      "cm": 5,
+      "source": "habitas:ZB1130",
+      "stated": "Up to 5cm. across"
+    }
+  },
+  "Marthasterias glacialis": {
+    "measure": "arm-span",
+    "typical": {
+      "form": "range",
+      "fromCm": 25,
+      "toCm": 30,
+      "source": "marlin:1688",
+      "stated": "commonly 25-30 cm"
+    },
+    "max": {
+      "cm": 70,
+      "source": "marlin:1688",
+      "stated": "up to 70 cm across"
+    }
+  },
+  "Asterias rubens": {
+    "measure": "arm-span",
+    "typical": {
+      "form": "range",
+      "fromCm": 10,
+      "toCm": 30,
+      "source": "marlin:1194",
+      "stated": "commonly 10-30 cm"
+    },
+    "max": {
+      "cm": 52,
+      "source": "marlin:1194",
+      "stated": "may grow up to 52 cm in diameter"
+    }
+  },
+  "Ophiothrix fragilis": {
+    "measure": "disc-diameter",
+    "max": {
+      "cm": 2,
+      "source": "marlin:1198",
+      "stated": "disk may reach up to 2 cm in diameter"
+    }
+  },
+  "Patella vulgata": {
+    "measure": "shell-length",
+    "max": {
+      "cm": 6,
+      "source": "marlin:1371",
+      "stated": "is up to 6 cm long"
+    }
+  },
+  "Nucella lapillus": {
+    "measure": "shell-height",
+    "typical": {
+      "form": "up-to",
+      "cm": 3,
+      "source": "marlin:1501",
+      "stated": "usually up to 3 cm in height"
+    },
+    "max": {
+      "cm": 6,
+      "source": "marlin:1501",
+      "stated": "may reach up to 6 cm in height"
+    }
+  },
+  "Calliostoma zizyphinum": {
+    "measure": "shell-height",
+    "max": {
+      "cm": 3,
+      "source": "marlin:1647",
+      "stated": "Shell is up to 3 cm high"
+    }
+  },
+  "Steromphala umbilicalis": {
+    "measure": "shell-height",
+    "max": {
+      "cm": 1.6,
+      "source": "marinvert:steromphala-umbilicalis",
+      "stated": "height to 16mm"
+    }
+  },
+  "Aurelia aurita": {
+    "measure": "bell-diameter",
+    "typical": {
+      "form": "about",
+      "cm": 25,
+      "source": "marlin:2089",
+      "stated": "usually grows to approximately 25 cm in diameter"
+    },
+    "max": {
+      "cm": 40,
+      "source": "marlin:2089",
+      "stated": "can reach 40 cm"
+    }
+  },
+  "Chrysaora hysoscella": {
+    "measure": "bell-diameter",
+    "typical": {
+      "form": "about",
+      "cm": 15.31,
+      "source": "adw:Chrysaora-hysoscella",
+      "stated": "median diameter of 15.31 cm"
+    },
+    "max": {
+      "cm": 30,
+      "source": "marlin:2020",
+      "stated": "can grow up to 30 cm in diameter"
+    },
+    "note": "A median of measured bells, so a usual size; MarLIN gives the maximum."
+  },
+  "Cyanea capillata": {
+    "measure": "bell-diameter",
+    "typical": {
+      "form": "range",
+      "fromCm": 30,
+      "toCm": 50,
+      "source": "marlin:2090",
+      "stated": "generally grows to 30-50 cm in diameter"
+    },
+    "max": {
+      "cm": 200,
+      "source": "marlin:2090",
+      "stated": "grow up to 200 cm"
+    }
+  },
+  "Rhizostoma octopus": {
+    "measure": "bell-diameter",
+    "max": {
+      "cm": 90,
+      "source": "marlin:2330",
+      "stated": "can reach 90 cm in diameter"
+    }
+  },
+  "Cyanea lamarckii": {
+    "measure": "bell-diameter",
+    "max": {
+      "cm": 30,
+      "source": "marlin:2025",
+      "stated": "The bell can grow up to 30 cm in diameter"
+    }
+  },
+  "Pelagia noctiluca": {
+    "measure": "bell-diameter",
+    "typical": {
+      "form": "about",
+      "cm": 4.5,
+      "source": "doi:10.1111-jfb.13926",
+      "stated": "mean ± SD diameter of 4.5 (± 1.2) cm"
+    },
+    "max": {
+      "cm": 10,
+      "source": "marlin:2106",
+      "stated": "may grow to 10 cm in diameter"
+    }
+  },
+  "Pleurobrachia pileus": {
+    "measure": "body-height",
+    "typical": {
+      "form": "range",
+      "fromCm": 1,
+      "toCm": 2.5,
+      "source": "marlin:2050",
+      "stated": "body 1-2.5 cm high"
+    }
+  },
+  "Eutrigla gurnardus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 30,
+      "lengthType": "total",
+      "source": "fishbase:Eutrigla-gurnardus",
+      "stated": "common length : 30.0 cm TL"
+    },
+    "max": {
+      "cm": 50,
+      "source": "marlin:162",
+      "stated": "rarely up to 50 cm"
+    }
+  },
+  "Chelidonichthys cuculus": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 27.6,
+      "lengthType": "fork",
+      "source": "fishbase:Chelidonichthys-cuculus",
+      "stated": "common length : 27.6 cm FL"
+    },
+    "max": {
+      "cm": 50,
+      "source": "marlin:83",
+      "stated": "may reach up to 50 cm in length"
+    }
+  },
+  "Chelidonichthys lucerna": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 50,
+      "toCm": 60,
+      "source": "habitas:ZG4160",
+      "stated": "most individuals are between 50-60cm"
+    },
+    "max": {
+      "cm": 75,
+      "source": "habitas:ZG4160",
+      "stated": "reaching a maximum length of 75cm"
+    }
+  },
+  "Chelidonichthys lastoviza": {
+    "measure": "length",
+    "typical": {
+      "form": "about",
+      "cm": 15,
+      "lengthType": "total",
+      "source": "fishbase:Chelidonichthys-lastoviza",
+      "stated": "common length : 15.0 cm TL"
+    },
+    "max": {
+      "cm": 40,
+      "source": "marlin:163",
+      "stated": "reaching up to 40 cm in length"
+    },
+    "note": "MarLIN's 'usually only half that size' gives no number, so the usual size is FishBase's."
+  },
+  "Echinus esculentus": {
+    "measure": "test-diameter",
+    "max": {
+      "cm": 17.6,
+      "source": "marlin:1311",
+      "stated": "the largest diameter recorded was 17.6 cm"
+    },
+    "note": "MarLIN's 'up to 15-16 cm' is for urchins seven to eight years old, so only the record is shown."
+  },
+  "Psammechinus miliaris": {
+    "measure": "test-diameter",
+    "typical": {
+      "form": "up-to",
+      "cm": 3.5,
+      "source": "marlin:1189",
+      "stated": "more typically to 35 mm diameter"
+    },
+    "max": {
+      "cm": 5.7,
+      "source": "marlin:1189",
+      "stated": "grows up to 57 mm in diameter"
+    }
+  },
+  "Paracentrotus lividus": {
+    "measure": "test-diameter",
+    "max": {
+      "cm": 7,
+      "source": "marlin:1499",
+      "stated": "Test up to 7 cm in diameter"
+    }
+  },
+  "Echinocardium cordatum": {
+    "measure": "test-length",
+    "typical": {
+      "form": "about",
+      "cm": 6,
+      "source": "marlin:1417",
+      "stated": "usually 6 cm in length"
+    },
+    "max": {
+      "cm": 9,
+      "source": "marlin:1417",
+      "stated": "can grow up to 9 cm long"
+    }
+  },
+  "Spatangus purpureus": {
+    "measure": "test-length",
+    "max": {
+      "cm": 12,
+      "source": "marlin:1191",
+      "stated": "grows up to 12 cm long"
+    }
+  },
+  "Phalacrocorax aristotelis": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 72,
+      "toCm": 80,
+      "source": "wildlife-trusts:shag",
+      "stated": "Length: 72-80cm"
+    },
+    "note": "MarLIN's 'up to about 78 cm' falls inside the Wildlife Trusts range, so no larger maximum is shown."
+  },
+  "Phalacrocorax carbo": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 80,
+      "toCm": 100,
+      "source": "wildlife-trusts:cormorant",
+      "stated": "Length: 80-100cm"
+    }
+  },
+  "Somateria mollissima": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 55,
+      "toCm": 60,
+      "source": "wildlife-trusts:eider",
+      "stated": "Length: 55-60cm"
+    }
+  },
+  "Halichoerus grypus": {
+    "measure": "length",
+    "max": {
+      "cm": 230,
+      "source": "marlin:1995",
+      "stated": "Adults can grow up to 2.3 m long"
+    }
+  },
+  "Phoca vitulina": {
+    "measure": "length",
+    "typical": {
+      "form": "range",
+      "fromCm": 120,
+      "toCm": 200,
+      "source": "marlin:2088",
+      "stated": "grow up to 1.2 to 2 metres long"
+    },
+    "note": "MarLIN's 'grow up to 1.2 to 2 metres' is a span of adult lengths, read as the usual range."
+  }
+}

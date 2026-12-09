@@ -44,6 +44,7 @@ npm run refs:resolve     # WoRMS identity + MarLIN / FishBase / BTO links, each 
 npm run refs:verify      # the external gate: re-check every link against the live web
 npm run refs:extract     # bind field notes, marks, traits and diet to read passages
 npm run refs:diet        # bind individual food-web feeding links to FishBase diet records
+npm run refs:size        # bind each "How big it is" figure to the size passage it was read from
 npm run refs:audit       # the scorecard: what is bound, what is not
 ```
 
@@ -78,10 +79,28 @@ fieldNote                     the prose field note
 mark:<diagnosticMarkId>       one diagnostic-mark description
 trait:size | habitat | behavior
 diet:eats | diet:eatenBy      the species-level diet statements
+size:typical | size:max       the figures on the "How big it is" strip
 trophic:tier                  its tier in the food web
 farm:role                     created / enhanced / harmed / anyway
 edge:<prey>-><predator>       one feeding link
 ```
+
+## Size figures (the "How big it is" strip)
+
+The strip draws a species at a usual adult size, with a maximum written
+beside it. The figures live in `src/data/species-size.json`, one entry per
+species, each figure carrying `source` (the source id) and `stated` (the
+fragment of a `trait:size` passage that states it, verbatim). How a figure is
+chosen when the passages offer several is written at the top of
+`src/lib/species-size/true-size.ts`: a usual size from "common length",
+"usually", "typically" and the like, never a "usual size limit"; MarLIN first,
+then other UK accounts, then FishBase and global sources; no number, no figure.
+
+After editing a figure, run `npm run refs:size`. It finds the one passage the
+fragment comes from, writes the `size:typical` / `size:max` claim, and sets
+`claimSupported` only when `readSizes` reads the same number, in the same role,
+out of the fragment. `true-size.test.ts` runs the same check in CI. A species
+with no entry shows no strip; the list of such species is pinned in that test.
 
 ## Adding a source by hand
 

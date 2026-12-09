@@ -13,6 +13,7 @@
 import { CATALOGUE } from "@/lib/idguide/catalogue";
 import { REFERENCES, formatCitation, getSource, referencesFor, sourcesFor, type ResolvedSource } from "./catalogue";
 import type { Identity } from "./schema";
+import { buildTrueSize, type TrueSizePayload } from "@/lib/species-size/true-size-payload";
 
 export type SourcePayload = {
   id: string;
@@ -61,6 +62,11 @@ export type SpeciesProvenance = {
   sources: SourcePayload[];
   /** Claim key -> which sources back it. Only claims with a live source appear. */
   claims: Record<string, ClaimPayload>;
+  /**
+   * The "How big it is" strip: the size figures whose claims are evidenced
+   * above, and the outline to draw. Null when no figure survived.
+   */
+  trueSize: TrueSizePayload | null;
   /** Total claims bound vs the total the audit knows about, for the honesty note. */
   summary: { sourceCount: number; claimsBound: number; claimsEvidenced: number; conflicts: number };
 };
@@ -139,6 +145,7 @@ export function getSpeciesProvenance(scientificName: string): SpeciesProvenance 
     identity: entry.identity ?? null,
     sources: [...live, ...extraSources].map(toPayload),
     claims,
+    trueSize: buildTrueSize(scientificName, claims),
     summary: {
       sourceCount: live.length + extraSources.length,
       claimsBound: Object.keys(claims).length,

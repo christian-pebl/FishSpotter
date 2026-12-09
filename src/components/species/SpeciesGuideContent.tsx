@@ -24,6 +24,7 @@ import type { SpeciesImagePayload } from "@/app/api/species-images/[scientificNa
 import { SpeciesIdentityLine, SpeciesSources } from "@/components/species/SpeciesSources";
 import { SourceCite } from "@/components/species/SourceCite";
 import { SpeciesDiet } from "@/components/species/SpeciesDiet";
+import { TrueSizeStrip } from "@/components/species/TrueSizeStrip";
 import type { SpeciesDiet as SpeciesDietData } from "@/lib/foodweb/diet";
 import type { ClaimPayload, SourcePayload, SpeciesProvenance } from "@/lib/references/payload";
 import { factClaimKey, getSpeciesFacts, type SpeciesFactKey } from "@/lib/biodiversity/species-facts";
@@ -234,6 +235,18 @@ export function SpeciesGuideContent({
           />
         ))}
       </section>
+
+      {/* How big it is: the outline at its real size beside a hand or a
+          person, from sourced figures only. No figure, no strip. */}
+      {provenance?.trueSize && (
+        <TrueSizeStrip
+          commonName={commonName}
+          trueSize={provenance.trueSize}
+          claims={provenance.claims}
+          order={sourceOrder}
+          allSources={allSources}
+        />
+      )}
 
       {/* In the food web: what it eats and what eats it. */}
       {dietData && <SpeciesDiet commonName={commonName} diet={dietData} provenance={provenance} />}
