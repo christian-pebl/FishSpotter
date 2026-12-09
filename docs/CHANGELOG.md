@@ -3013,6 +3013,12 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 - **The seal now renders in client components.** Its artwork data moved to `src/lib/certificate-art.ts` and the profile section to `CertificateCard.tsx`, so the message does not pull the award logic or the species catalogue into the browser.
 - **Needs `npm run db:push` for the `seenAt` column.** Until then the endpoint answers "no message" and nothing else changes.
 
+## 9 Dec 2026: hard-to-spot clips wait for experienced spotters
+
+- **Clips that many people watch but few answer now go to the back of the queue for newer spotters.** Christian asked for it on 9 Dec: they are harder to spot and are for experienced spotters, so they should not come up early. `src/lib/hard-to-spot.ts` picks them from data, never from a list of ids: at least 15 distinct viewers (consented `clip_view` events) and answers from 15% of them or fewer. On production that day it picked 4 of 165 live clips, the same ones the 8 Dec analytics review named; a typical clip with 15 or more viewers is answered by 47%.
+- **Below 20 IDs they sit behind every other unanswered clip, ahead of the answered ones.** They are never removed, so the end-of-feed card stays true, and they are not marked or led as new. From 20 IDs (31 of 248 spotters that day) the feed orders them like any other clip. The tour can still pin its tutorial clip first.
+- **The lookup is cached for ten minutes** (`src/lib/hard-to-spot-pool.ts`, like the easy-start pool) and holds nothing back if it fails. A clip leaves the set by itself once enough people answer it.
+
 ## 9 Dec 2026: "How big it is", each species drawn at its real size
 
 - **A new card on every species guide with a sourced size** (74 of 75 species): the animal's silhouette at its usual adult size beside an adult hand, 19 cm long, or an adult person, 1.7 m tall, for anything over 60 cm, at one scale. Under it, "Usually about 25 cm long, up to 42 cm." with the same citation markers as the fact tiles, a line on what is measured where it is not nose to tail (shell width for crabs, mantle for cephalopods, bell for jellyfish, test for urchins, disc for brittlestars), and a credit for any outline PEBL did not draw. Nothing is drawn onto the photos.
