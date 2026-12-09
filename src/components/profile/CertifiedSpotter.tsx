@@ -1,4 +1,5 @@
 import type { CertifiedStatus } from "@/lib/certified-spotter";
+import { formatCertificateNumber } from "@/lib/certificates";
 
 /**
  * The certified fish spotter badge on a profile (src/lib/certified-spotter.ts).
@@ -7,6 +8,9 @@ import type { CertifiedStatus } from "@/lib/certified-spotter";
  * can see the profile once the badge is held. `CertifiedProgress` is the
  * checklist toward it, shown only to the spotter themselves (and staff), since
  * it carries their agreement rate.
+ *
+ * A spotter who holds a numbered certificate (src/lib/certificates.ts) keeps
+ * the pill even if their live agreement later dips: the certificate is theirs.
  */
 
 function SealIcon({ className }: { className: string }) {
@@ -28,17 +32,38 @@ function SealIcon({ className }: { className: string }) {
   );
 }
 
-export function CertifiedBadge({ status }: { status: CertifiedStatus }) {
-  if (!status.certified) return null;
+export function CertifiedBadge({
+  status,
+  certificateNumber = null,
+}: {
+  status: CertifiedStatus;
+  certificateNumber?: number | null;
+}) {
+  if (!status.certified && certificateNumber === null) return null;
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white">
       <SealIcon className="h-4 w-4 shrink-0" />
       Certified fish spotter
+      {certificateNumber !== null && (
+        <span className="font-normal text-white/80">No. {formatCertificateNumber(certificateNumber)}</span>
+      )}
     </span>
   );
 }
 
-export function CertifiedProgress({ status }: { status: CertifiedStatus }) {
+export function CertifiedProgress({
+  status,
+  certificateNumber = null,
+}: {
+  status: CertifiedStatus;
+  certificateNumber?: number | null;
+}) {
+  const summary =
+    certificateNumber !== null
+      ? `You hold certificate No. ${formatCertificateNumber(certificateNumber)}. It is yours to keep.`
+      : status.certified
+        ? "You have met the bar. Your numbered certificate arrives with the next daily update."
+        : "A badge for spotters whose calls the community keeps arriving at on its own.";
   return (
     <section className="pebl-surface rounded-card p-6" aria-labelledby="certified-heading">
       <div className="flex items-center gap-2">
@@ -48,9 +73,7 @@ export function CertifiedProgress({ status }: { status: CertifiedStatus }) {
         </h2>
       </div>
       <p className="mt-2 text-sm leading-6 text-navy-900/70">
-        {status.certified
-          ? "You hold the badge. The community keeps arriving at the animals you name."
-          : "A badge for spotters whose calls the community keeps arriving at on its own."}
+        {summary}
       </p>
       <ul className="mt-4 space-y-2">
         {status.steps.map((step) => (

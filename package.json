@@ -39,6 +39,7 @@
     "db:refresh-images": "tsx --env-file=.env.local scripts/refresh-images.ts",
     "db:migrate-clip-keys": "tsx --env-file=.env.local scripts/migrate-clip-keys.ts",
     "db:migrate-to-r2": "tsx --env-file=.env.local scripts/migrate-clip-keys.ts",
+    "db:award-certificates": "tsx --env-file=.env.local scripts/award-certificates.ts",
     "db:seed-aliases": "tsx --env-file=.env.local scripts/seed-aliases.ts",
     "db:seed-fish-marks": "tsx --env-file=.env.local scripts/seed-fish-marks.ts",
     "db:seed-invert-marks": "tsx --env-file=.env.local scripts/seed-invert-marks.ts",
