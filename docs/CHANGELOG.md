@@ -3005,6 +3005,14 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 - **The profile shows it.** A certificate card under the header (the seal, the number, the species with a link to its guide page, the award date) wherever the profile itself is visible, and the pill reads "Certified fish spotter No. 007". The seal is `src/components/profile/CertificateSeal.tsx`: navy disc, gold lettering, the species as a plain teal silhouette, and a ribbon whose band, stitching, number and diamonds sit on one curve. Six silhouettes are original PEBL drawings in `public/certificate/`; four reuse CC0 and public-domain catalogue silhouettes already in `public/silhouettes/`.
 - **Before this deploys, the table must exist:** `npm run db:push`, then `npm run db:enable-rls`. Until then the profile renders without a certificate and the cron reports the award step as an error without failing.
 
+## 9 Dec 2026: certificate holders are told in the app
+
+- **A one-time "You're a certified fish spotter" message on the feed** (`src/components/CertificateNotice.tsx`) shows the holder's seal, number and species, with a button to their certificate on their profile. Each holder sees it once, ever: `POST /api/me/certificate` stamps the new `Certificate.seenAt` as it hands the message over, conditionally, so two tabs cannot both show it (`src/lib/certificate-ping-server.ts`).
+- **In the app, not by email.** Of the first seven holders, four were guests with no email address and none had opted in to optional emails, which the privacy policy requires, so an award email would have reached nobody.
+- **It never stacks on another message.** It waits for the age question, gives the arrival messages (such as the 2,000 Pebbles prize) a moment to open, and does not ask at all while a dialog is up, so the stamp is not spent and the message comes on a later page.
+- **The seal now renders in client components.** Its artwork data moved to `src/lib/certificate-art.ts` and the profile section to `CertificateCard.tsx`, so the message does not pull the award logic or the species catalogue into the browser.
+- **Needs `npm run db:push` for the `seenAt` column.** Until then the endpoint answers "no message" and nothing else changes.
+
 ## 9 Dec 2026: "How big it is", each species drawn at its real size
 
 - **A new card on every species guide with a sourced size** (74 of 75 species): the animal's silhouette at its usual adult size beside an adult hand, 19 cm long, or an adult person, 1.7 m tall, for anything over 60 cm, at one scale. Under it, "Usually about 25 cm long, up to 42 cm." with the same citation markers as the fact tiles, a line on what is measured where it is not nose to tail (shell width for crabs, mantle for cephalopods, bell for jellyfish, test for urchins, disc for brittlestars), and a credit for any outline PEBL did not draw. Nothing is drawn onto the photos.
