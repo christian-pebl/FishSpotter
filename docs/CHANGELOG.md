@@ -3100,3 +3100,8 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 - **An audit found them.** Every gallery photo linked to an iNaturalist observation (672) was checked against that observation's identification on iNaturalist today, with renamed species counted as matches. 29 show a different species: horse mackerel 9 of 12 (other jack mackerels), dab 8 of 10 (winter flounder, lemon sole), conger 2 (a green moray among them), common octopus 2, cuttlefish 2 (Caribbean reef squid), and one each for sprat, European squid, harbour seal, barrel jellyfish, eider (a hybrid) and pollack (saithe from Nova Scotia).
 - **All 29 are blocklisted** in `photo-blocklist.json` so the image refresh never brings them back, and the barrel jellyfish pin in `species-images.json` is removed. The 27 without teaching rings are deleted from the gallery.
 - **Still to do.** The lead teaching photos of dab and horse mackerel are among the 29 and carry rings. They stay until a correct photo is chosen and ringed.
+
+## 9 Dec 2026: dab and horse mackerel lead with the right fish
+
+- The lead teaching photos of dab and horse mackerel were a winter flounder from Massachusetts and a blue jack mackerel from Tarifa (the 9 Dec audit). Dab now leads with Bernard Picton's live dab from Forsand, Norway (CC BY), and horse mackerel with a clear side view from Málaga (CC BY-NC). Both pins in `species-images.json` point at the new photos.
+- The three rings on each were moved to the new photo and re-placed by eye (Christian delegated the choice and the placement to Claude). The two wrong photos are deleted and stay blocklisted.
