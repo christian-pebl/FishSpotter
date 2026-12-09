@@ -24,6 +24,8 @@ export const EXCLUDED_SNIPPET_EXTERNAL_IDS: readonly string[] = [
   "ATLMAR_2025-09-28_13-00-47_trackmanual_7_0-2538_20260619_172421",
   "OYS_2025-09-25_10-00-52_trackmanual_19_0-920_20260619_174043",
   "OYS_2025-09-21_13-00-53_trackmanual_1_0-567_20260622_090657",
+  // Expert review, 9 Dec 2026: labelled octopus, but 13 spotters answered and none named one.
+  "CYM_Farm_S_2026-05-10_17-00_octopus00009640_track_manual_12-105_20260826_143609",
 ];
 
 const blocked = new Set(EXCLUDED_SNIPPET_EXTERNAL_IDS);
