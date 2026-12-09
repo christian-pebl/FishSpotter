@@ -6568,6 +6568,151 @@
     "http://www.inaturalist.org/observations/1408805": {
       "reason": "wrong-subject",
       "scientificName": "Loligo forbesii"
+    },
+    "https://www.inaturalist.org/observations/262007234": {
+      "reason": "wrong-subject",
+      "scientificName": "Sprattus sprattus",
+      "note": "iNaturalist now identifies it as Maurolicus parvipinnis (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/60196271": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus picturatus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/209454383": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/10534830": {
+      "reason": "wrong-subject",
+      "scientificName": "Conger conger",
+      "note": "iNaturalist now identifies it as Gnathophis habenatus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/110195205": {
+      "reason": "wrong-subject",
+      "scientificName": "Octopus vulgaris",
+      "note": "iNaturalist now identifies it as Octopus americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/101698827": {
+      "reason": "wrong-subject",
+      "scientificName": "Conger conger",
+      "note": "iNaturalist now identifies it as Gymnothorax funebris (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/263032602": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/57134705": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/23074938": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/22529771": {
+      "reason": "wrong-subject",
+      "scientificName": "Loligo vulgaris",
+      "note": "iNaturalist now identifies it as Loligo reynaudii (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/232927640": {
+      "reason": "wrong-subject",
+      "scientificName": "Phoca vitulina",
+      "note": "iNaturalist now identifies it as Phoca largha (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/139533646": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/110218273": {
+      "reason": "wrong-subject",
+      "scientificName": "Sepia officinalis",
+      "note": "iNaturalist now identifies it as Sepioteuthis sepioidea (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/297536044": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/10588660": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/82807871": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/67172514": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus murphyi (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/69848018": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/144572820": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "iNaturalist now identifies it as Trachurus novaezelandiae (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/40060329": {
+      "reason": "wrong-subject",
+      "scientificName": "Sepia officinalis",
+      "note": "iNaturalist now identifies it as Sepioteuthis sepioidea (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/234194781": {
+      "reason": "wrong-subject",
+      "scientificName": "Rhizostoma octopus",
+      "note": "iNaturalist now identifies it as Rhizostoma pulmo (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/47182457": {
+      "reason": "wrong-subject",
+      "scientificName": "Somateria mollissima",
+      "note": "iNaturalist now identifies it as Somateria mollissima × spectabilis (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/333529736": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/216880117": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Microstomus kitt (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/242670857": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/10379229": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Microstomus kitt (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/374482895": {
+      "reason": "wrong-subject",
+      "scientificName": "Limanda limanda",
+      "note": "iNaturalist now identifies it as Pseudopleuronectes americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/102307485": {
+      "reason": "wrong-subject",
+      "scientificName": "Octopus vulgaris",
+      "note": "iNaturalist now identifies it as Octopus americanus (audit 9 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/374982327": {
+      "reason": "wrong-subject",
+      "scientificName": "Pollachius pollachius",
+      "note": "iNaturalist now identifies it as Pollachius virens (audit 9 Dec 2026)"
     }
   }
 }
