@@ -1043,10 +1043,10 @@
     ],
     "Trachurus trachurus": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96233085/medium.jpg",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/96233085/square.jpg",
-        "attribution": "(c) whodden, some rights reserved (CC BY-NC)",
-        "sourceUrl": "https://www.inaturalist.org/observations/60196271",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434211595/medium.jpeg",
+        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/434211595/square.jpeg",
+        "attribution": "(c) IHUNTA, some rights reserved (CC BY-NC)",
+        "sourceUrl": "https://www.inaturalist.org/observations/243503722",
         "license": "cc-by-nc",
         "lifeStage": "adult",
         "sex": null,
@@ -1359,11 +1359,11 @@
     ],
     "Limanda limanda": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/91108782/medium.jpg",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/91108782/square.jpg",
-        "attribution": "(c) Alex Shure, some rights reserved (CC BY-NC)",
-        "sourceUrl": "https://www.inaturalist.org/observations/57134705",
-        "license": "cc-by-nc",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/6977930/medium.jpg",
+        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/6977930/square.jpg",
+        "attribution": "(c) Bernard Picton, some rights reserved (CC BY)",
+        "sourceUrl": "https://www.inaturalist.org/observations/5639694",
+        "license": "cc-by",
         "lifeStage": "adult",
         "sex": null,
         "ordering": 1
