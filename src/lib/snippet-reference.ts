@@ -1,8 +1,10 @@
 /**
- * Retro-judging for the admin reference editor. When a staffer sets (or clears)
- * a clip's reference, every existing answer on that clip must be re-judged
- * against the new reference, and any now-correct answer on a species-level
- * reference unlocks that species in the spotter's pokedex.
+ * Reference matching for the admin reference editor. When a staffer sets (or
+ * clears) a clip's reference, every existing answer is matched against it, and
+ * a matching answer on a species-level reference unlocks that species in the
+ * spotter's pokedex. The editor uses the match only for unlocks and its own
+ * count: since 8 Dec 2026 it no longer writes the verdict to `Answer.isCorrect`,
+ * which belongs to the consensus cron (see the action's doc).
  *
  * IMPORTANT (Pebbles invariant): this re-judges the VERDICT (`isCorrect`) and
  * unlocks ONLY, it must never touch `Answer.points`. Since the 18 Jun sea-

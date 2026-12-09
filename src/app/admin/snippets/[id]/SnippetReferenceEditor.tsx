@@ -69,20 +69,20 @@ export function SnippetReferenceEditor({
         disabled={!changed || pending}
         className="mt-3 inline-flex items-center rounded-md bg-teal-600 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
       >
-        {pending ? "Saving…" : "Save + re-judge"}
+        {pending ? "Saving…" : "Save reference"}
       </button>
 
       {result && (
         <p className="mt-2 text-[12px] text-teal-700">
-          Re-judged {result.rescored} answers · {result.nowCorrect} correct · {result.unlocked} species
-          unlocked.
+          Saved. {result.matched} of {result.answers} answers name this reference ·{" "}
+          {result.unlocked} species unlocked.
         </p>
       )}
       {error && <p className="mt-2 text-[12px] text-red-600">{error}</p>}
       <p className="mt-2 text-[11px] text-navy-500">
-        Saving re-judges every existing answer&apos;s verdict on this clip and unlocks the species for
-        spotters who got it right. Pebbles balances are never changed. Clearing makes it a community
-        clip (crowd consensus decides).
+        Saving sets the reference shown on the reveal and unlocks the species for spotters whose
+        answer names it. Answer verdicts and Pebbles stay with the crowd consensus. Clearing makes it
+        a community clip.
       </p>
     </section>
   );
