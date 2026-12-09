@@ -101,7 +101,7 @@
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.60.0",
     "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/nextjs": "^10.6.7",
+    "@storybook/nextjs": "^11.0.3",
     "@storybook/react": "^10.6.7",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
