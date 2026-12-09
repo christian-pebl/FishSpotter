@@ -4,7 +4,10 @@
  * Body: { token, decision: "grant" | "decline", confirmParent?, ukAddress? }
  *
  * Agreeing needs the parent to confirm they are the child's parent or carer
- * and an adult, and, for the prize, that the book can go to a UK address.
+ * and an adult. Until 8 Dec 2026 a prize also needed the parent to confirm a
+ * UK address; we now post anywhere, so `ukAddress` is no longer required.
+ * A page loaded before the change still sends it, and it is still recorded
+ * in `ukAddressConfirmed`.
  * Saying no deletes the request and the parent's address with it.
  *
  * On agreement the response hands back a short-lived manage token so the
@@ -77,13 +80,6 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  if (pending.purpose === "prize" && parsed.ukAddress !== true) {
-    return NextResponse.json(
-      { error: "We can only post the prize to a UK address.", code: "uk-address" },
-      { status: 400 },
-    );
-  }
-
   await grantConsent(
     prisma,
     pending.id,

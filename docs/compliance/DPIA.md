@@ -242,7 +242,7 @@ This section is the re-run section 1 asks for "before lowering the minimum age".
 | Analytics | Consent banner only | Also never for signed-in under-13 or unasked accounts |
 | Comments | Any saved account | Declared 13+ only |
 | AI chat | Any signed-in account | Declared adults only |
-| Prize | Verified email and activity gates | Also a declared age, UK address, and a parent's consent for anyone under 18; staff write only to the parent |
+| Prize | Verified email and activity gates | Also a declared age, and a parent's consent for anyone under 18; staff write only to the parent. (A UK address was also required until 8 Dec 2026.) |
 | School-like addresses on accounts with no age | Kept | One notice email explaining the change, then the address is removed on the date it gives (14 days later); progress kept |
 | New data | n/a | Parent or carer's email address, consent state and dates; hashed one-time links |
 

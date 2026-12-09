@@ -226,7 +226,7 @@ describe("PrizeCard", () => {
     });
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/prize/claim",
-      expect.objectContaining({ method: "POST", body: JSON.stringify({ ukAddress: true }) }),
+      expect.objectContaining({ method: "POST", body: JSON.stringify({}) }),
     );
     expect(
       screen.getByText("Claimed! PEBL will email you to arrange delivery."),
@@ -251,9 +251,10 @@ describe("PrizeCard", () => {
     expect(screen.queryByText("Claimed")).not.toBeInTheDocument();
   });
 
-  it("says the guide goes to UK addresses right where the claim is made", () => {
+  it("says where the guide is posted right where the claim is made", () => {
     renderCard({ initialEarned: 2400, status: status() });
-    expect(screen.getByText(/Posted free to UK addresses/)).toBeInTheDocument();
+    expect(screen.getByText(/Posted free, anywhere in the world/)).toBeInTheDocument();
+    expect(screen.queryByText(/UK addresses/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Prize rules" })).toHaveAttribute("href", "/prize-rules");
   });
 

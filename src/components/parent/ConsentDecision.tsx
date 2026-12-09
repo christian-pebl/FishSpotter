@@ -7,7 +7,7 @@ import type { ParentalConsentPurpose } from "@/lib/parental-consent-shared";
 /**
  * The parent's yes or no (POST /api/parent/consent), as two buttons and no
  * form to fill in. The yes button carries the declaration (parent or carer,
- * 18 or over, and for a prize a UK address), stated in the line above it, so
+ * 18 or over), stated in the line above it, so
  * agreeing is one deliberate tap. On a yes the parent goes straight on to the
  * manage page; the confirmation email follows a day later.
  */
@@ -35,7 +35,7 @@ export function ConsentDecision({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           decision === "grant"
-            ? { token, decision, confirmParent: true, ukAddress: isPrize }
+            ? { token, decision, confirmParent: true }
             : { token, decision },
         ),
       });
@@ -74,8 +74,7 @@ export function ConsentDecision({
   return (
     <div className="mt-5">
       <p className="text-xs leading-5 text-navy-900/70">
-        By saying yes you confirm you are {childName}&apos;s parent or carer and 18 or over
-        {isPrize ? ", and that the book can be posted to a UK address you'll give us by email" : ""}.
+        By saying yes you confirm you are {childName}&apos;s parent or carer and 18 or over.
       </p>
       {error && (
         <p className="mt-2 text-sm text-incorrect-ink" role="alert">

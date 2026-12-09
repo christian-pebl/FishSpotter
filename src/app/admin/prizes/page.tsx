@@ -98,7 +98,9 @@ export default async function AdminPrizesPage() {
         then mark it posted here.
       </p>
       <p className="mt-2 text-sm text-navy-600">
-        UK addresses only (see /prize-rules). For anyone under 18, write only to the parent or
+        We post anywhere (see /prize-rules); a parcel leaving the UK needs a customs form.
+        If the recipient is charged an import or handling fee on delivery, refund it against their receipt.
+        For anyone under 18, write only to the parent or
         carer shown, and delete their postal address once the book is posted.
       </p>
       <p className="mt-2 text-[12px] text-navy-500">

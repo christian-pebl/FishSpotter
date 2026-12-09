@@ -100,7 +100,7 @@ export interface PrizeClaimInput {
  * client bundle never has to import the trust module for two numbers.
  */
 export function prizeRulesSummary(): string {
-  return `To claim it you also need a confirmed email address and at least ${PRIZE_MIN_ACTIVE_DAYS} separate spotting days, spread over ${PRIZE_MIN_ACTIVITY_SPAN_DAYS} days or more. We post to UK addresses only, and under-18s need a parent or carer's OK.`;
+  return `To claim it you also need a confirmed email address and at least ${PRIZE_MIN_ACTIVE_DAYS} separate spotting days, spread over ${PRIZE_MIN_ACTIVITY_SPAN_DAYS} days or more. We post anywhere in the world, free, and under-18s need a parent or carer's OK.`;
 }
 
 /**

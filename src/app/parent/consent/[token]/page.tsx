@@ -25,7 +25,7 @@ const KEY_POINTS = {
   ],
   prize: [
     "We email you, not your child, to ask where to send the book.",
-    "Postage is free, to UK addresses only.",
+    "Postage is free, wherever you live.",
     "Your address is used only to send the book.",
     "You can change your mind at any time before it is posted.",
   ],

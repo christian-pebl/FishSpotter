@@ -13,7 +13,6 @@ import { prizeGate, type PrizeBlock } from "@/lib/prize-requirements";
 import { loadConsentContext } from "@/lib/parental-consent";
 import { isMinor, isUnder13 } from "@/lib/age";
 import { notifyStaffOfPrizeClaim } from "@/lib/email/prize-notify";
-import { z } from "zod";
 
 /**
  * Claim the Seasearch guide prize. The prize is a GIFT for reaching
@@ -28,11 +27,13 @@ import { z } from "zod";
  * "more spotting history" nudge (trust internals are never shown).
  *
  * Since 16 Sep 2026 the gate (prizeGate in src/lib/prize-requirements.ts)
- * also needs a declared age, and a parent's OK for anyone under 18. The
- * spotter must confirm the book can go to a UK address (the prize rules at
- * /prize-rules); for a minor, their parent confirmed it too.
+ * also needs a declared age, and a parent's OK for anyone under 18.
+ *
+ * Until 8 Dec 2026 the guide went to UK addresses only, and the body had to
+ * carry { ukAddress: true }. Christian lifted that, so we now post anywhere
+ * and the body is not read. A page loaded before the change still sends the
+ * old body, which is simply ignored.
  */
-const BodySchema = z.object({ ukAddress: z.literal(true) });
 
 function blockMessage(block: PrizeBlock, user: { isGuest: boolean; ageBracket: string | null }): {
   error: string;
@@ -73,15 +74,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const userId = session.user.id;
-
-  try {
-    BodySchema.parse(await req.json());
-  } catch {
-    return NextResponse.json(
-      { error: "We can only post the guide to a UK address.", code: "uk-address-required" },
-      { status: 400 },
-    );
-  }
 
   if (!(await checkShopRateLimit(userId))) {
     return NextResponse.json(

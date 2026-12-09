@@ -39,7 +39,7 @@ export function ParentConsentConfirmedEmail({
       <Text style={P}>Hello,</Text>
       <Text style={P}>
         {isPrize
-          ? `On ${grantedOn} you agreed that we can post the FishSpotter prize to ${childName}. If they claim it, we will email you to ask for a UK address.`
+          ? `On ${grantedOn} you agreed that we can post the FishSpotter prize to ${childName}. If they claim it, we will email you to ask where to send it.`
           : `On ${grantedOn} you agreed that ${childName} can keep a FishSpotter account. Their progress is saved.`}
       </Text>
       <Text style={P}>
