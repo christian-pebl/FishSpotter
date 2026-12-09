@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useModalFocus } from "@/lib/useModalFocus";
 import {
   GUEST_MILESTONE_EVENT,
+  GUEST_PRIZE_DISMISS_KEY,
   GUEST_PRIZE_EVENT,
   GUEST_SAVED_EVENT,
   GUEST_SAVE_REQUEST_EVENT,
@@ -41,7 +42,7 @@ import type { ConsentSummary } from "@/lib/parental-consent-shared";
  */
 
 const DISMISS_KEY = "fishspotter:guestSaveDismissed";
-const PRIZE_DISMISS_KEY = "fishspotter:guestPrizeDismissed";
+const PRIZE_DISMISS_KEY = GUEST_PRIZE_DISMISS_KEY;
 
 function dismissed(key: string): boolean {
   try {

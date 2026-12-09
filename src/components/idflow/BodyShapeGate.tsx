@@ -25,7 +25,7 @@ import { SpeciesComparison } from "@/components/idflow/SpeciesComparison";
 import { bodyFormConfigFor } from "@/lib/idflow/body-forms";
 import { narrowCandidates } from "@/lib/idguide/narrow";
 import { CATALOGUE } from "@/lib/idguide/catalogue";
-import { SHAPE_CLASS_PLURAL_NOUN } from "@/components/ShapeGate";
+import { SHAPE_CLASS_PLURAL_NOUN } from "@/lib/idguide/shape-class-labels";
 import { comparisonGroupForShapeClass } from "@/lib/idflow/comparisons";
 import type { ShapeClass } from "@/lib/idguide/traits";
 import type { TraitKey } from "@/lib/idguide/narrow";

@@ -11,9 +11,19 @@
 # never writes; it fails the run if ANY public table has RLS disabled, so a
 # regression surfaces as a failed Action within a week rather than silently.
 #
-# Required repo secrets (same as the bootstrap workflow):
-#   - POSTGRES_PRISMA_URL        pooled connection string
-#   - POSTGRES_URL_NON_POOLING   direct connection string
+# Required repo secret:
+#   - POSTGRES_PRISMA_URL   pooled connection string, a plain postgres:// URL
+#
+# This audit deliberately does not use POSTGRES_URL_NON_POOLING. That secret
+# is the direct host (db.<ref>.supabase.co), which has only an IPv6 address,
+# and GitHub-hosted runners can only reach IPv4. Every run from 23 Nov 2026
+# failed with "Can't reach database server". The pooled host is IPv4 and is
+# plenty for one read-only SELECT.
+#
+# Why it also fails on SKIPPED: scripts/enable-rls.ts exits 0 with a SKIPPED
+# notice when it has no plain postgres:// URL (for example a Prisma Accelerate
+# prisma:// secret). From 26 Oct to 16 Nov 2026 every scheduled run did that,
+# so the audit went green while checking nothing. In CI a skip is a failure.
 
 name: RLS audit
 
@@ -39,8 +49,14 @@ jobs:
       - name: Audit RLS on all public tables (read-only)
         env:
           POSTGRES_PRISMA_URL: ${{ secrets.POSTGRES_PRISMA_URL }}
-          POSTGRES_URL_NON_POOLING: ${{ secrets.POSTGRES_URL_NON_POOLING }}
         # Call tsx directly (not the `db:enable-rls` npm script, which hardcodes
         # --env-file=.env.local that doesn't exist in CI). --check is read-only
-        # and exits non-zero if any public table is unprotected.
-        run: npx tsx scripts/enable-rls.ts --check
+        # and exits non-zero if any public table is unprotected. The SKIPPED
+        # notice goes to stderr, so merge it into the log we grep.
+        run: |
+          set -o pipefail
+          npx tsx scripts/enable-rls.ts --check 2>&1 | tee rls-audit.log
+          if grep -q '^SKIPPED' rls-audit.log; then
+            echo "::error::RLS audit skipped. POSTGRES_PRISMA_URL is missing or not a plain postgres:// URL."
+            exit 1
+          fi

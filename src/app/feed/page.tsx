@@ -9,10 +9,13 @@ import { OnboardingTour } from "@/components/onboarding/OnboardingTour";
 import { VerificationBanner } from "@/components/VerificationBanner";
 import { GuestGate } from "@/components/guest/GuestGate";
 import { GuestSavePrompt } from "@/components/guest/GuestSavePrompt";
+import { PrizeWonNotice } from "@/components/PrizeWonNotice";
+import { CertificateNotice } from "@/components/CertificateNotice";
+import { NewClipsAlertPrompt } from "@/components/feed/NewClipsAlertPrompt";
 import { orderFeed } from "@/lib/feed-ordering";
 import { readinessFromAnsweredCount } from "@/lib/difficulty";
 import { safeParseJson } from "@/lib/safe-json";
-import { countNewClipsSince, newClipBaseline } from "@/lib/new-clips";
+import { leadWithNewClips, newSinceLastVisit } from "@/lib/new-clips";
 import type { FeedCompleteProps } from "@/components/feed/FeedComplete";
 import { emptySpeciesIndex, loadSpeciesIndex } from "@/lib/snippet-species";
 import {
@@ -26,6 +29,10 @@ import { FeedFilterNotice } from "@/components/FeedFilterNotice";
 import { archiveUrl, feedUrlForFilter } from "@/lib/archive-url";
 import { canReceiveOptionalEmail } from "@/lib/age";
 import { pinTutorialClip } from "@/lib/onboarding-clip";
+import { EASY_START_GOAL, leadWithEasyStart, pickEasyStart } from "@/lib/easy-start";
+import { loadEasyClips } from "@/lib/easy-start-pool";
+import { holdBackHardToSpot, isExperiencedSpotter } from "@/lib/hard-to-spot";
+import { loadHardToSpotIds } from "@/lib/hard-to-spot-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -117,6 +124,8 @@ export default async function FeedPage({
         depthM: true,
         recordingDatetime: true,
         difficultyScore: true,
+        // For "new since your last visit"; never sent to the browser.
+        createdAt: true,
       },
     }),
     getServerSession(authOptions),
@@ -128,16 +137,19 @@ export default async function FeedPage({
   // (minted by src/proxy.ts on first request).
   let seed: string;
   let answeredIds = new Set<string>();
+  let answerTimes: Date[] = [];
   let pebbleTotal = 0;
   if (session?.user?.id) {
     seed = session.user.id;
     const answers = await prisma.answer.findMany({
       where: { userId: session.user.id },
       // points rides along for the end-of-feed card's Pebble total, which
-      // would otherwise need a second aggregate over the same rows.
-      select: { snippetId: true, points: true },
+      // would otherwise need a second aggregate over the same rows. createdAt
+      // dates the spotter's previous visit (src/lib/new-clips.ts).
+      select: { snippetId: true, points: true, createdAt: true },
     });
     answeredIds = new Set(answers.map((a) => a.snippetId));
+    answerTimes = answers.map((a) => a.createdAt);
     pebbleTotal = answers.reduce((sum, a) => sum + a.points, 0);
   } else {
     // Read the proxy-set cookie. Defensive fallback: if the cookie
@@ -155,7 +167,26 @@ export default async function FeedPage({
   //, a reasonable default since a signed-out visitor is, by definition,
   // new to this browser's session.
   const readiness = readinessFromAnsweredCount(answeredIds.size);
-  const orderedSnippets = orderFeed(snippets, answeredIds, seed, { readiness });
+  // Clips that many watch and few answer wait at the back of the unanswered
+  // queue until the spotter has made PRO_MIN_ANSWERS IDs (src/lib/hard-to-spot.ts,
+  // 9 Dec 2026). Started here so it runs alongside the easy-start lookup. A
+  // failed lookup holds nothing back.
+  const heldBackLookup = isExperiencedSpotter(answeredIds.size)
+    ? Promise.resolve([] as string[])
+    : loadHardToSpotIds().catch(() => [] as string[]);
+  // On top of that ramp, a spotter's first EASY_START_GOAL clips are the
+  // clearest settled ones: one species each, chosen from how strongly the crowd
+  // agreed (src/lib/easy-start.ts). Not on a filtered feed, which is a
+  // selection the spotter chose. A failed lookup just leaves the plain order.
+  const easyStart = !hasSnippetFilter(filter) && answeredIds.size < EASY_START_GOAL;
+  const easyPicks = easyStart
+    ? pickEasyStart(await loadEasyClips().catch(() => []), seed)
+    : [];
+  const orderedSnippets = leadWithEasyStart(
+    orderFeed(snippets, answeredIds, seed, { readiness }),
+    easyPicks,
+    answeredIds,
+  );
 
   let needsTour = false;
   let unverified = false;
@@ -170,8 +201,13 @@ export default async function FeedPage({
   // same as it does for a signed-out spotter.
   let unansweredCount: number | undefined;
   let completion: FeedCompleteProps | undefined;
+  let newClipsPromptEligible = false;
   let newClipCount = 0;
+  // Unanswered clips added since the spotter's previous visit: each carries a
+  // "New" marker, and they lead the feed.
+  let newClipIds = new Set<string>();
   const filtered = hasSnippetFilter(filter);
+  const heldBack = new Set(await heldBackLookup);
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
@@ -204,7 +240,31 @@ export default async function FeedPage({
         // not yet asked their age (src/lib/age.ts).
         offerEmail: !user.isGuest && canReceiveOptionalEmail(user.ageBracket),
       };
-      newClipCount = await countNewClipsSince(prisma, newClipBaseline(user));
+    }
+    if (user) {
+      // "Last visit" comes from the spotter's own answer times, so it needs no
+      // stored field, and it is measured against the clips actually served.
+      // A held-back clip is not offered as new either: "new" would lead the
+      // feed with it, which is what holding it back is for.
+      const fresh = newSinceLastVisit({
+        clips: heldBack.size ? snippets.filter((s) => !heldBack.has(s.id)) : snippets,
+        answeredIds,
+        answerTimes,
+        user,
+        now: new Date(),
+      });
+      newClipIds = fresh.newClipIds;
+      // The banner speaks for the whole feed, so a filtered feed shows only
+      // the card markers.
+      newClipCount = filtered ? 0 : fresh.bannerCount;
+      // Offered at a win (src/lib/new-clips-prompt.ts), and only to someone the
+      // new-clip cron could actually mail: a real account with a verified
+      // address, aged 13 or over, not already on the list.
+      newClipsPromptEligible =
+        !user.isGuest &&
+        !!user.emailVerified &&
+        canReceiveOptionalEmail(user.ageBracket) &&
+        !user.newClipsOptIn;
     }
     // An account with no age is asked that first (AgeCheck); the tour waits
     // for its next visit rather than stacking a second dialog on top.
@@ -224,9 +284,17 @@ export default async function FeedPage({
   // front (src/lib/onboarding-clip.ts). Done before the opening cards' tracks
   // are inlined, so the clip keeps its crop anchor. If the clip is missing the
   // order is untouched and the tour falls back to shape-agnostic coaching.
-  const tourOrdered = needsTour ? pinTutorialClip(orderedSnippets as FeedSnippetRow[]) : null;
+  // Held-back clips move last of all, so no earlier lead (easy start, new
+  // clips) can bring one forward. The tutorial pin below still can: the tour
+  // needs its clip.
+  const newFirst = holdBackHardToSpot(
+    leadWithNewClips(orderedSnippets, newClipIds),
+    heldBack,
+    answeredIds,
+  );
+  const tourOrdered = needsTour ? pinTutorialClip(newFirst as FeedSnippetRow[]) : null;
   const tutorialClipPinned = tourOrdered?.pinned ?? false;
-  const servedSnippets = tourOrdered?.rows ?? orderedSnippets;
+  const servedSnippets = tourOrdered?.rows ?? newFirst;
 
   const inlineIds = servedSnippets.slice(0, INLINE_TRACK_COUNT).map((s) => s.id);
   const inlineTrackRows = inlineIds.length
@@ -255,6 +323,7 @@ export default async function FeedPage({
       lon: snippet.lon,
       depthM: snippet.depthM,
       recordingDatetime: snippet.recordingDatetime,
+      isNew: newClipIds.has(snippet.id),
     };
   });
 
@@ -279,6 +348,13 @@ export default async function FeedPage({
         // Signed out means the guest gate below will cover the feed, so the
         // clips wait for it (src/lib/guest-gate.ts).
         holdVideoForGuestGate={!session?.user?.id}
+        // Progress toward the first goal, for a signed-in spotter still short
+        // of it. A signed-out visitor's guesses are not saved yet, so not theirs.
+        firstGoal={
+          session?.user?.id && easyStart
+            ? { initialCount: answeredIds.size, goal: EASY_START_GOAL }
+            : undefined
+        }
       />
       {/* A filtered feed must say so, or a spotter who launched one from the
           archive has no way to tell a 5-clip selection from a 5-clip site. */}
@@ -294,6 +370,11 @@ export default async function FeedPage({
           self-gate on session state, so they no-op for signed-in users. */}
       <GuestGate />
       <GuestSavePrompt />
+      <PrizeWonNotice />
+      <CertificateNotice />
+      {session?.user?.id && (
+        <NewClipsAlertPrompt eligible={newClipsPromptEligible} userId={session.user.id} />
+      )}
     </main>
   );
 }

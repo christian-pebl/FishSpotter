@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { bucketAnswersByNormalized } from "@/lib/answer-histogram";
 import { consensusSummary } from "@/lib/consensus";
 import { prisma } from "@/lib/prisma";
-import { normaliseCommonName } from "@/lib/biodiversity/gbif-match";
+import { resolveReferenceScientific } from "@/lib/reference-scientific";
 
 // Blind submission. The community histogram IS the answer on this app (the
 // crowd is the authority and the consensus payout follows it), so it is only
@@ -91,14 +91,9 @@ export async function GET(
     }))
     .sort((a, b) => b.count - a.count);
 
-  // An empty or missing reference has nothing to look up (and no gallery).
-  const staffAnswerScientific = snippet.staffAnswer
-    ? ((
-        await prisma.speciesNameMap.findUnique({
-          where: { commonName: normaliseCommonName(snippet.staffAnswer) },
-        })
-      )?.scientificName ?? null)
-    : null;
+  // An empty or missing reference has nothing to look up (and no gallery). A
+  // species the name map lacks still resolves through the catalogue.
+  const staffAnswerScientific = await resolveReferenceScientific(snippet.staffAnswer);
 
   return NextResponse.json(
     {

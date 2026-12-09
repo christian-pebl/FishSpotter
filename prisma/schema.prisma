@@ -75,12 +75,17 @@ model User {
   // `prizeSendableAlertedAt`.
   prizeAlertedAt         DateTime?
   prizeSendableAlertedAt DateTime?
+  // When the spotter was shown the in-app "you've won a prize" message
+  // (src/lib/prize-ping-server.ts, 8 Dec 2026). Stamped as it is delivered, so
+  // each spotter gets it once, ever, not once per tab.
+  prizePingSeenAt        DateTime?
   isTrustSeed         Boolean              @default(false)
   trustScore          Float                @default(0)
   trustUpdatedAt      DateTime?
   createdAt           DateTime             @default(now())
   answers             Answer[]
   unlockedSpecies     UnlockedSpecies[]
+  certificate         Certificate?
   pebblePurchases     PebblePurchase[]
   events              Event[]
   accounts            Account[]
@@ -248,6 +253,7 @@ model Snippet {
   createdAt         DateTime @default(now())
   answers           Answer[]
   comments          Comment[]
+  flags             ClipFlag[]
 
   // S4-06: indexes for archive filter / sort / search.
   @@index([createdAt])
@@ -464,6 +470,24 @@ model UnlockedSpecies {
   @@index([userId])
 }
 
+// A numbered Certified Fish Spotter certificate (src/lib/certificates.ts).
+// Awarded once, by the daily consensus-rescore cron, the first time the
+// spotter meets the bar in src/lib/certified-spotter.ts, and then kept: the
+// number and its species never change, even if their agreement later dips.
+// The species is stored rather than derived so that reordering or growing the
+// species list can never redraw a certificate someone already holds.
+model Certificate {
+  number         Int      @id
+  userId         String   @unique
+  scientificName String // catalogue binomial drawn on the seal
+  awardedAt      DateTime @default(now())
+  // When the spotter was shown the in-app "you're certified" message
+  // (src/lib/certificate-ping-server.ts). Stamped as it is handed over, so
+  // each holder is told once, ever, not once per tab.
+  seenAt         DateTime?
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 // Read-through caches for the species profile's OBIS-derived sections, so a
 // profile render doesn't re-hit OBIS (a cold render is ~15s). Keyed by the
 // catalogue binomial; refreshed when staleAfter passes (see species-cache.ts).
@@ -600,4 +624,23 @@ model CommentReport {
 
   @@unique([commentId, userId]) // one report per person per comment
   @@index([commentId])
+}
+
+// A private "tell PEBL" flag on a clip, for spotters who cannot comment:
+// guests, under-13s and accounts not yet asked their age (src/lib/clip-flags.ts).
+// A fixed reason code and nothing else: no free text, and deliberately no
+// userId, so a flag holds nothing about the person who sent it. Never shown to
+// other spotters; it lands in /admin/comments under "Private flags".
+model ClipFlag {
+  id        String    @id @default(cuid())
+  snippetId String
+  reason    String // FLAG_REASONS in src/lib/clip-flags.ts
+  status    String    @default("new") // FLAG_STATUSES: new | resolved | dismissed
+  handledBy String? // admin email (same audit pattern as Comment.handledBy)
+  handledAt DateTime?
+  createdAt DateTime  @default(now())
+  snippet   Snippet   @relation(fields: [snippetId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([snippetId])
 }

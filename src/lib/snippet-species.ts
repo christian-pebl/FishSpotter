@@ -89,13 +89,13 @@ const EMPTY_INDEX: SpeciesIndex = {
  * Pure index builder. Takes raw per-clip answer tallies and the alias list,
  * returns the settled species and the clips under each.
  */
-export function buildSpeciesIndex(
-  rows: SpeciesTallyRow[],
-  aliases: AliasEntry[],
-  threshold: number = CONSENSUS_THRESHOLD_USERS,
-): SpeciesIndex {
-  // Collapse each clip's answers onto the consensus grouping key, so
-  // "Hermit crab" and "hermit crabs" count towards the same camp.
+/**
+ * Each clip's answers collapsed onto the consensus grouping key, so "Hermit
+ * crab" and "hermit crabs" count towards the same camp: snippetId -> (key ->
+ * distinct spotters). Shared with the newcomer's easy start
+ * (src/lib/easy-start.ts), which needs the same camps to measure agreement.
+ */
+export function tallyCamps(rows: SpeciesTallyRow[]): Map<string, Map<string, number>> {
   const perSnippet = new Map<string, Map<string, number>>();
   for (const row of rows) {
     if (row.spotters <= 0) continue;
@@ -108,16 +108,32 @@ export function buildSpeciesIndex(
     }
     camps.set(key, (camps.get(key) ?? 0) + row.spotters);
   }
+  return perSnippet;
+}
+
+/**
+ * A clip's leading camp: most spotters wins, ties break on the normalised name
+ * so the answer is stable across requests. The same ordering as
+ * consensus.pickLeaderGroup, so the two never disagree about who won a clip.
+ */
+export function leadingCamp(camps: Map<string, number>): [string, number] | undefined {
+  return Array.from(camps.entries()).sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+  )[0];
+}
+
+export function buildSpeciesIndex(
+  rows: SpeciesTallyRow[],
+  aliases: AliasEntry[],
+  threshold: number = CONSENSUS_THRESHOLD_USERS,
+): SpeciesIndex {
+  const perSnippet = tallyCamps(rows);
 
   const snippetIdsBySlug = new Map<string, string[]>();
   const scientificBySlug = new Map<string, string>();
 
   for (const [snippetId, camps] of perSnippet) {
-    // Same ordering as consensus.pickLeaderGroup: most spotters wins, ties
-    // break on the normalised name so the answer is stable across requests.
-    const leader = Array.from(camps.entries()).sort(
-      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-    )[0];
+    const leader = leadingCamp(camps);
     if (!leader || leader[1] < threshold) continue;
 
     const scientificName = scientificFromLocalName(leader[0], aliases);

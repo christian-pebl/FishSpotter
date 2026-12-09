@@ -18,6 +18,7 @@
 import { useMemo, type JSX } from "react";
 import { narrowCandidates } from "@/lib/idguide/narrow";
 import { SHAPE_CLASS, type ShapeClass } from "@/lib/idguide/traits";
+import { SHAPE_CLASS_LABEL } from "@/lib/idguide/shape-class-labels";
 import { CATALOGUE } from "@/lib/idguide/catalogue";
 import type { SpeciesCatalogue } from "@/lib/idguide/traits";
 import { TileGate, MaskSilhouette, type TileSpec } from "@/components/idflow/TileGate";
@@ -141,53 +142,22 @@ function SilOtherWildlife() {
   );
 }
 
-const TILES: { key: ShapeClass; label: string; Icon: () => JSX.Element }[] = [
-  { key: "fish",       label: "Fish",       Icon: SilFish },
-  { key: "flatfish",   label: "Flatfish",   Icon: SilFlatfish },
-  { key: "crab",       label: "Crab",       Icon: SilCrab },
-  { key: "jellyfish",  label: "Jellyfish",  Icon: SilJellyfish },
-  { key: "starfish",   label: "Starfish",   Icon: SilStarfish },
-  { key: "gastropod",  label: "Snail / slug", Icon: SilGastropod },
-  { key: "squid",      label: "Squid, Cuttlefish, Octopus", Icon: SilSquid },
-  { key: "urchin",     label: "Sea Urchin", Icon: SilUrchin },
-  { key: "other",      label: "Birds & seals", Icon: SilOtherWildlife },
-];
-
-/** ShapeClass → its gate label, for breadcrumbs in later rungs. */
-export const SHAPE_CLASS_LABEL = Object.fromEntries(
-  TILES.map((t) => [t.key, t.label]),
-) as Record<ShapeClass, string>;
-
-/**
- * ShapeClass -> a singular noun for the "It's just a ___" coarse commit
- * (FeedCard's Rung-3 fallback, also submitted verbatim as the answer text).
- * Most tile labels already read as a singular noun; `squid` and `other` now
- * span multiple animals in their tile label, so they get a dedicated noun
- * here instead of reusing SHAPE_CLASS_LABEL.
- */
-export const SHAPE_CLASS_COMMIT_NOUN: Record<ShapeClass, string> = {
-  ...SHAPE_CLASS_LABEL,
-  squid: "cephalopod",
-  other: "bird or seal",
-};
-
-/**
- * ShapeClass -> a plural noun for the "compare all N ___" escape hatch on
- * Rung 2. Kept separate from SHAPE_CLASS_COMMIT_NOUN because several of these
- * pluralise irregularly (fish, starfish) or read badly pluralised from the tile
- * label ("Snail / slugs").
- */
-export const SHAPE_CLASS_PLURAL_NOUN: Record<ShapeClass, string> = {
-  fish: "fish",
-  flatfish: "flatfish",
-  crab: "crabs",
-  jellyfish: "jellyfish",
-  starfish: "starfish",
-  gastropod: "snails and slugs",
-  squid: "cephalopods",
-  urchin: "sea urchins",
-  other: "birds and seals",
-};
+// Tile order and icons. The labels come from SHAPE_CLASS_LABEL in
+// src/lib/idguide/shape-class-labels.ts, which the answer matcher also reads,
+// so a tile cannot be renamed without the matcher following it.
+const TILES: { key: ShapeClass; label: string; Icon: () => JSX.Element }[] = (
+  [
+    ["fish", SilFish],
+    ["flatfish", SilFlatfish],
+    ["crab", SilCrab],
+    ["jellyfish", SilJellyfish],
+    ["starfish", SilStarfish],
+    ["gastropod", SilGastropod],
+    ["squid", SilSquid],
+    ["urchin", SilUrchin],
+    ["other", SilOtherWildlife],
+  ] as const
+).map(([key, Icon]) => ({ key, label: SHAPE_CLASS_LABEL[key], Icon }));
 
 // ---------------------------------------------------------------------------
 

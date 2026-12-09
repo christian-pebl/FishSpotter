@@ -156,9 +156,9 @@ function printRoundup(r: Roundup) {
   );
   row("Median species per spotter", r.learning.medianSpeciesPerSpotter?.toString() ?? "-");
   row(
-    "Consensus accuracy",
-    pctOrNull(r.learning.consensusAccuracy),
-    `${n(r.learning.settledIds)} settled IDs`,
+    "Agreement with leader",
+    pctOrNull(r.learning.leaderAgreementRate),
+    `of ${n(r.learning.settledIds)} settled IDs (not accuracy)`,
   );
   if (r.learning.topAnswers.length) {
     console.log("\n  \x1b[2mMost-submitted IDs:\x1b[0m");
@@ -166,11 +166,20 @@ function printRoundup(r: Roundup) {
   }
 
   heading("Community consensus");
-  row("Clips with ≥3 spotters", n(r.community.clipsEligibleForConsensus), "eligible for consensus");
   row(
-    "Consensus reached",
+    "Live clips with ≥3 spotters",
+    n(r.community.liveClipsEligibleForConsensus),
+    `eligible (${n(r.community.clipsEligibleForConsensus)} incl. excluded clips)`,
+  );
+  row(
+    "Live clips with consensus",
+    n(r.community.liveClipsWithConsensus),
+    pct(r.community.liveClipsWithConsensus, r.community.liveClipsEligibleForConsensus) + " of eligible",
+  );
+  row(
+    "Consensus events",
     n(r.community.consensusReached),
-    pct(r.community.consensusReached, r.community.clipsEligibleForConsensus) + " of eligible",
+    "rows, one per clip and winning name",
   );
   row("Answers retro-credited", n(r.community.answersRetroCredited));
   row("Median time to consensus", duration(r.community.medianTimeToConsensusMs));

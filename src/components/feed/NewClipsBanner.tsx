@@ -11,25 +11,42 @@
  *
  * Dismissal is explicit and stamps User.lastFeedSeenAt, so the notice survives
  * an accidental reload rather than being burned on page load.
+ *
+ * It sits in the row under the header (src/lib/feed-notice-row.ts), never in
+ * the header's own band, where the logo drew through it. It spans that row, so
+ * it holds both sides and the clip's top overlays step down below it. While the
+ * Spot It panel is open it steps aside without being dismissed, since the panel
+ * shrinks the clip and the banner would then cover the picture being named.
  */
 
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { TRANSITION } from "@/lib/motion";
+import { FEED_NOTICE_TOP, useHoldNoticeRow } from "@/lib/feed-notice-row";
+import { useSplitOpen } from "@/lib/split-screen";
+
+/** The banner's height (a 36 px close button plus padding) and the gap below it. */
+const BANNER_ROW = "3.5rem";
 
 export interface NewClipsBannerProps {
   /** Feed-visible clips added since this spotter's lastFeedSeenAt watermark. */
   count: number;
+  /** Told when the spotter closes the banner, for anything waiting on its space. */
+  onDismiss?: () => void;
 }
 
-export function NewClipsBanner({ count }: NewClipsBannerProps) {
+export function NewClipsBanner({ count, onDismiss }: NewClipsBannerProps) {
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(count > 0);
+  const splitOpen = useSplitOpen();
+  const shown = count > 0 && visible && !splitOpen;
+  useHoldNoticeRow(shown, BANNER_ROW, "both");
 
   if (count <= 0) return null;
 
   const dismiss = () => {
     setVisible(false);
+    onDismiss?.();
     // Fire-and-forget: the banner is a nicety, and a failed stamp just means it
     // shows again next visit. Never block the spotter on it.
     void fetch("/api/account/feed-seen", { method: "POST" }).catch(() => {});
@@ -37,7 +54,7 @@ export function NewClipsBanner({ count }: NewClipsBannerProps) {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {shown && (
         <motion.div
           key="new-clips-banner"
           initial={reduceMotion ? false : { opacity: 0, y: -8 }}
@@ -45,7 +62,7 @@ export function NewClipsBanner({ count }: NewClipsBannerProps) {
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
           transition={reduceMotion ? { duration: 0 } : TRANSITION.standard}
           className="absolute inset-x-0 z-30 flex justify-center px-3"
-          style={{ top: "calc(env(safe-area-inset-top, 0px) + 0.75rem)" }}
+          style={{ top: FEED_NOTICE_TOP }}
         >
           <div className="flex items-center gap-2 rounded-full bg-teal-600 py-1.5 pl-3.5 pr-1.5 text-white shadow-menu">
             <svg

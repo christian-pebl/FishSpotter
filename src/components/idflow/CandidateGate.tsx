@@ -17,10 +17,8 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   narrowCandidates,
-  speciesValuesFor,
   type TraitKey,
 } from "@/lib/idguide/narrow";
-import { SUB_SPLITS } from "@/lib/idflow/body-forms";
 import {
   TileGate,
   MaskSilhouette,
@@ -32,11 +30,7 @@ import { SpeciesComparison } from "@/components/idflow/SpeciesComparison";
 import { comparisonGroupForCandidates } from "@/lib/idflow/comparisons";
 import { CATALOGUE } from "@/lib/idguide/catalogue";
 import type { ShapeClass, TraitSelection } from "@/lib/idguide/traits";
-import silhouetteCredits from "@/data/silhouette-credits.json";
-import bodyformCredits from "@/data/bodyform-silhouette-credits.json";
-
-const HAS_SILHOUETTE = new Set(Object.keys(silhouetteCredits));
-const HAS_FORM_SILHOUETTE = new Set(Object.keys(bodyformCredits));
+import { silhouetteSrcFor } from "@/lib/idflow/silhouette";
 
 // Cap the photo grid on a NARROWED path, so an unexpectedly wide candidate set
 // stays a bounded, performant grid; narrowCandidates orders by likelihood, so
@@ -59,36 +53,6 @@ type LocalLikelihood = {
   totalRecords: number;
   byScientific: Record<string, { count: number; probability: number }>;
 };
-
-/** Which trait supplies a species' fallback silhouette. Normally the class's
- * Rung-2 sub-split trait, because that IS the shape the user just picked.
- *
- * Fish are the exception. Their Rung-2 cut moved to `fishZone` (seabed vs water
- * column) on 28 Aug 2026, and zone is a position, not a shape: keying off it
- * collapsed every photo-less fish onto one of two generic silhouettes, so a
- * catshark and a butterfish both drew the same bottom-fish blob. `fishGroup` is
- * the family gestalt and stays the authoritative source here, exactly as
- * CLAUDE.md records. */
-function silhouetteTraitFor(shapeClass: ShapeClass): TraitKey | undefined {
-  return shapeClass === "fish" ? "fishGroup" : SUB_SPLITS[shapeClass]?.key;
-}
-
-/** The best simple silhouette for a species when it has no cached photo:
- * its body-form silhouette, else its shape-class silhouette, else none. */
-function fallbackSilhouetteSrc(
-  shapeClass: ShapeClass | null,
-  scientificName: string,
-): string | null {
-  if (!shapeClass) return null;
-  const formKey = silhouetteTraitFor(shapeClass);
-  const traits = CATALOGUE[scientificName];
-  if (formKey && traits) {
-    const v = speciesValuesFor(traits, formKey)[0];
-    if (v && HAS_FORM_SILHOUETTE.has(v)) return `/silhouettes/forms/${v}.svg`;
-  }
-  if (HAS_SILHOUETTE.has(shapeClass)) return `/silhouettes/${shapeClass}.svg`;
-  return null;
-}
 
 export function CandidateGate({
   snippetId,
@@ -284,7 +248,7 @@ export function CandidateGate({
 
   const tiles: TileSpec[] = visible.map((c) => {
     const strip = photos[c.scientificName] ?? [];
-    const sil = fallbackSilhouetteSrc(shapeClass, c.scientificName);
+    const sil = silhouetteSrcFor(shapeClass, c.scientificName);
     return {
       key: c.scientificName,
       label: c.commonName,

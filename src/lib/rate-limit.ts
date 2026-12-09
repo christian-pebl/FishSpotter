@@ -190,6 +190,16 @@ export async function checkCommentRateLimit(userId: string): Promise<boolean> {
   return consume(`comment:${userId}`, COMMENT_WINDOW_MS, COMMENT_MAX_PER_HOUR);
 }
 
+// Private flags to PEBL (POST /api/clip-flags). Keyed on the account even
+// though the stored flag never names it: the limit is what stops one account
+// burying a clip under copies of the same flag, and the flag row cannot.
+const FLAG_WINDOW_MS = 60 * 60 * 1000;
+const FLAG_MAX_PER_HOUR = 20;
+
+export async function checkFlagRateLimit(userId: string): Promise<boolean> {
+  return consume(`flag:${userId}`, FLAG_WINDOW_MS, FLAG_MAX_PER_HOUR);
+}
+
 // NOT a request limiter: this throttles the OUTBOUND instant-notification email
 // to a single admin (see src/lib/email/comment-notify.ts). Comments notify PEBL
 // staff instantly, which is the right default at launch volume but would turn a

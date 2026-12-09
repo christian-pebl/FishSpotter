@@ -66,7 +66,7 @@
 | `scripts/backup-pre-drop.ts` | Pre-migration safety net: dumps tables/columns about to be dropped by a `prisma db push --accept-data-loss` to `./backups/` as JSON. Edit the table list before running. |
 | `scripts/seed-fish-marks.ts` | Bulk fish DiagnosticMark seeder (2 Jun 2026). Covers **21 fish species** across 4 batches: gadoids (Saithe, Bib/Pouting, Poor Cod, Atlantic Cod), wrasses (Ballan, Cuckoo, Corkwing, Goldsinny), gobies/benthic (Two-spotted Goby, Common Goby, Rock Goby, Sand Goby, Butterfish, Shanny, Long-spined Sea Scorpion), and pelagic/schooling (Horse Mackerel, Atlantic Mackerel, Sprat, Sand Smelt, Sea Bass, Thick-lipped Grey Mullet). Idempotent, skips species that already have marks. Requires a curated `SpeciesImage` row per species (add to `species-images.json` overrides + run `db:refresh-images --species` first). Run via `npx tsx --env-file=.env.local scripts/seed-fish-marks.ts`. |
 | `scripts/audit-reference-ids.ts` | Q4-B1 diagnostic (read-only). Groups `Snippet.staffAnswer` by normalised label, joins SpeciesNameMap resolution, and proposes a per-label action: `keep` (species-level binomial), `backfill` (identifiable but coarse, needs a human binomial), `nullify` (indeterminate like "Fish"/"Crab" -> should become a no-reference snippet), `none` (already null). Run `npm run db:audit-references` (add `-- --json` for a machine dump). Never writes; the approved backfill/nullify + retro-score is a separate step. |
-| `scripts/confusion-matrix.ts` | Q4-B3 diagnostic (read-only). Ranks `(reference, guessed-as)` pairs from incorrect Answers (`isCorrect=false`), grouped by the live matcher's normalise key, plus a most-confused-reference rollup. This is the authoring brief for mark expansion (where the wizard most needs a discriminating mark). Run `npm run db:confusion-matrix` (`-- --limit N`, `-- --json`). Note: junk references like "Fish"/"Crab" dominate until they're nullified via the audit above. |
+| `scripts/confusion-matrix.ts` | Diagnostic (read-only). Ranks which names spotters give INSTEAD of a clip's anchor name. **Default anchor is the community leader** (`pickLeaderGroup`, the rule the consensus cron pays on), so blank-reference clips count and a pair is disagreement with the crowd, not a proven error. `-- --reference` anchors on `staffAnswer` instead, judged with the alias-aware matcher, skipping blank and coarse ("Fish", "Crab", "Scooter") references. Neither reads `Answer.isCorrect`, which since Pebbles means "matched the leader at the last cron run". Live clips only unless `-- --include-excluded`. Logic in `src/lib/metrics/confusion.ts` (unit-tested). `-- --limit N`, `-- --json`. |
 | `src/lib/biodiversity/gemini-vision.ts` | **Gemini vision client (image quality tool).** Claude orchestrates; Gemini 3.6 Flash (override `GEMINI_MODEL`) does the actual vision. `assessImageQuality()` downloads a photo, sends it inline to Gemini with a strict JSON `responseSchema`, and returns a teaching-suitability assessment (subjectType, individualCount, condition, view, nonPhotographic, focus/lighting/framing/occlusion/diagnostic-feature scores 0..100, teachingScore + ideal/usable/poor/reject + a one-line note). Never throws on expected failures (returns `{ok:false,error}`); retries 429/503/500. Reads `GEMINI_API_KEY` from `.env.local` (gitignored, never commit). This is the escape hatch for the photo-curation gap: iNat "research grade" = community ID agreement, not photo composition. **Use this tool whenever a task needs accurate image analysis.** |
 | `scripts/assess-image-quality.ts` | CLI for the image quality tool. `npm run images:assess -- --species "Labrus mixtus"` ranks every cached `SpeciesImage` row for a species and recommends which to pin as a `curated` override; `--url <u> --species <s>` scores one ad-hoc image (no DB); `--all [--limit N]` sweeps the catalogue; `--json` for a machine dump. Read-only (never writes the DB). |
 | `scripts/onboard-species.ts` | **One-command species onboarding (19 Jun 2026).** Chains the per-species DATA steps so a newly-added catalogue species lands with photos + a vetted gallery + provenance + diagnostic-mark rings, instead of falling through the old 5-script manual chain (which left whiting with reference photos but no ID circles). Runs, in order: `refresh-images --species` → `build-species-galleries --species` (Gemini) → `place-diagnostic-marks --mode author --species --apply` (Gemini, only if the species has a draft in `scripts/data/p2-mark-drafts.ts`) → `enrich-image-meta` → `seed-aliases`. Orchestrator only, it spawns the existing tested scripts, doesn't re-implement them. `npm run db:onboard-species -- --species "Genus species"` (`--skip-gallery`, `--skip-marks`, `--dry-run`, `--continue`). Needs `.env.local` + `GEMINI_API_KEY`. Placed rings are DRAFTS pending expert sign-off (review in `/admin/species/...`). |
@@ -423,9 +423,10 @@ Jun 2026.
 ## Grounded species guide (provenance)
 
 Every user-facing factual claim on a species guide rests on a passage somebody
-read. The audit counts **935 rendered claims** across the 72 catalogue species
-(288 fact tiles, 179 diagnostic-mark descriptions, 72 field notes, 396 diet
-bullets) and **935 are evidenced**. Run `npm run refs:audit`.
+read. The audit counts **1070 rendered claims** across the 75 catalogue species
+(294 fact tiles, 187 diagnostic-mark descriptions, 75 field notes, 397 diet
+bullets, 117 size figures) and **1070 are evidenced** (9 Dec 2026). Run
+`npm run refs:audit`.
 
 **The guide does not render the Spot It wizard's trait tokens.** Those tokens
 (`size` has three values; `habitat` and `behavior` a short controlled
@@ -441,6 +442,17 @@ rather than about the animal. It reads `src/data/species-diet.json`: up to three
 broad statements a side, each bound to a published account. The farm-web trophic
 tier is not on the guide. The food-web page and workshop deck still use the
 older species-level `diet:eats` / `diet:eatenBy` claims, which the guide ignores.
+
+**"How big it is" draws the animal at a sourced size** (9 Dec 2026): its
+silhouette beside an adult hand (a person above 60 cm), at one scale, from
+`src/data/species-size.json`. Each figure records the fragment of a `trait:size`
+passage it was read from and is bound by its own `size:typical` / `size:max`
+claim (`npm run refs:size`); `readSizes` must read the same number back out of
+the fragment, in CI and in the binder. A silhouette is scaled by the part the
+source measures (shell, mantle, bell), calibrated per drawing in
+`strip-layout.ts`, whose test checks each calibration against the SVG's viewBox.
+A round scale bar sits in one fixed spot under the drawing on every species;
+nothing is drawn across the animal, and nothing is ever drawn onto a photo. Only the European lobster has no figure.
 
 **Two trust levels, deliberately separate.** `linkVerified` is machine: the URL
 resolves and the document says *in its own title* that it is about this species.
@@ -485,6 +497,7 @@ the default clipped it and showed up as intermittent "http 0" misses.
 | `npm run refs:verify` | The external gate: re-checks every link against the live web. `-- --check` for CI, `-- --stale-only` for links older than 30 days. |
 | `npm run refs:extract` | Binds field notes, marks, traits and diet to read passages by deterministic section parse. |
 | `npm run refs:diet` | Binds individual food-web feeding links to FishBase diet records. |
+| `npm run refs:size` | Binds each size figure in `species-size.json` to its passage; supported only when the fragment reads back to the same number. |
 | `npm run refs:audit` | The scorecard: bound / evidenced / unbound per surface. `-- --queue` lists the work. |
 
 | File | Purpose |
@@ -496,6 +509,7 @@ the default clipped it and showed up as intermittent "http 0" misses.
 | `src/lib/references/payload.ts` | Server-side provenance payload (verified sources only). |
 | `src/lib/references/catalogue.test.ts` | Structural CI gate: no dangling ids, no unciteable source, no hollow `claimSupported`. |
 | `src/components/species/SpeciesSources.tsx` | Sources block, taxonomic identity line, superscript markers. |
+| `src/lib/species-size/` | Size figures: zod loader and wording (`true-size.ts`), the passage reader (`read-size.ts`), silhouette calibration and layout (`strip-layout.ts`), the payload (`true-size-payload.ts`). Drawn by `src/components/species/TrueSizeStrip.tsx`. |
 | `src/app/api/species/references/route.ts` | Serves provenance so the reference catalogue never ships to the browser. |
 
 Pages are cached to `.refs-cache/` (gitignored). Full detail in

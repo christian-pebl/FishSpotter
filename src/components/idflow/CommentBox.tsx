@@ -24,6 +24,7 @@ import {
 } from "@/lib/comments";
 import { isAgeKnown, isUnder13 } from "@/lib/age";
 import { requestAgeCheck } from "@/lib/age-events";
+import { FlagToPebl } from "./FlagToPebl";
 
 export function CommentBox({
   snippetId,
@@ -100,41 +101,55 @@ export function CommentBox({
     }
   }
 
+  // A spotter turned away from comments for who they are can still tell PEBL
+  // privately (src/lib/clip-flags.ts). Not under a reply: a flag is about the
+  // clip, not about someone's comment.
+  const privateFlag = parentId ? null : <FlagToPebl snippetId={snippetId} />;
+
   if (ageBand !== undefined && isUnder13(ageBand)) {
     return (
-      <p className="rounded-modal border border-white/10 bg-white/[0.06] p-3 text-xs text-white/75">
-        Comments are for spotters aged 13 and over. You can still read what others think.
-      </p>
+      <div className="space-y-2">
+        <p className="rounded-modal border border-white/10 bg-white/[0.06] p-3 text-xs text-white/75">
+          Comments are for spotters aged 13 and over. You can still read what others think.
+        </p>
+        {privateFlag}
+      </div>
     );
   }
 
   if (ageBand !== undefined && !isAgeKnown(ageBand)) {
     return (
-      <div className="rounded-modal border border-teal-500/30 bg-teal-500/10 p-3">
-        <p className="text-xs text-white/75">Tell us your age to join the discussion.</p>
-        <button
-          type="button"
-          onClick={requestAgeCheck}
-          className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-500 px-4 text-xs font-semibold text-navy-900 transition-colors hover:bg-teal-400"
-        >
-          Tell us your age
-        </button>
+      <div className="space-y-2">
+        <div className="rounded-modal border border-teal-500/30 bg-teal-500/10 p-3">
+          <p className="text-xs text-white/75">Tell us your age to join the discussion.</p>
+          <button
+            type="button"
+            onClick={requestAgeCheck}
+            className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-500 px-4 text-xs font-semibold text-navy-900 transition-colors hover:bg-teal-400"
+          >
+            Tell us your age
+          </button>
+        </div>
+        {privateFlag}
       </div>
     );
   }
 
   if (isGuest) {
     return (
-      <div className="rounded-modal border border-teal-500/30 bg-teal-500/10 p-3">
-        <p className="text-xs text-white/75">
-          Create a free profile to join the discussion. Your spots are saved either way.
-        </p>
-        <Link
-          href={signUpHref}
-          className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-500 px-4 text-xs font-semibold text-navy-900 transition-colors hover:bg-teal-400"
-        >
-          Sign up free
-        </Link>
+      <div className="space-y-2">
+        <div className="rounded-modal border border-teal-500/30 bg-teal-500/10 p-3">
+          <p className="text-xs text-white/75">
+            Create a free profile to join the discussion. Your spots are saved either way.
+          </p>
+          <Link
+            href={signUpHref}
+            className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-500 px-4 text-xs font-semibold text-navy-900 transition-colors hover:bg-teal-400"
+          >
+            Sign up free
+          </Link>
+        </div>
+        {privateFlag}
       </div>
     );
   }

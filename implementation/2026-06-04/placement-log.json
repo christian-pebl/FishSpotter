@@ -14033,3 +14033,1151 @@
     }
   ]
 }
+{
+  "ranAt": "2026-12-08 append dry-run",
+  "mode": "append",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "append",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 1,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Broad oval shell",
+          "description": "A heavy, wide, oval shell, reddish-brown in life, with massive black-tipped pincers. Very large individuals reach a carapace width of 25 cm, though most are typically up to 15 cm.",
+          "overlayX": 0.49,
+          "overlayY": 0.4335,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Black-tipped claws",
+          "description": "Both heavy pincers end in black tips.",
+          "overlayX": 0.6805,
+          "overlayY": 0.8675,
+          "overlayRadius": 0.08932564163498098
+        }
+      ],
+      "after": [
+        {
+          "label": "Spine-tipped legs",
+          "description": "The walking legs end in spine-like tips. Velvet and harbour crabs have their last pair of legs flattened into swimming paddles.",
+          "overlayX": 0.9245,
+          "overlayY": 0.553,
+          "overlayRadius": 0.057600000000000005
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Spine-tipped legs",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 is positioned directly over the pointed tip of the walking leg."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "The marker accurately points to the spine-tipped end of the walking leg. The image clearly demonstrates the feature for identification purposes."
+      },
+      "applied": false
+    },
+    {
+      "scientificName": "Carcinus maenas",
+      "commonName": "Shore Crab",
+      "mode": "append",
+      "heroImageId": "cmpx2mifr00427isghmiyxdxe",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/164795017/medium.jpeg",
+      "features": 1,
+      "rounds": 5,
+      "before": [
+        {
+          "label": "Five teeth each side",
+          "description": "Five sharp teeth run along the edge of the shell either side of the eyes, with three rounded lobes between them.",
+          "overlayX": 0.5825,
+          "overlayY": 0.3865,
+          "overlayRadius": 0.08865
+        },
+        {
+          "label": "Pointed walking legs",
+          "description": "The walking legs end in simple points, and the last segment of the rear legs is flattened but never expanded into a swimming paddle.",
+          "overlayX": 0.558,
+          "overlayY": 0.88,
+          "overlayRadius": 0.0702
+        }
+      ],
+      "after": [
+        {
+          "label": "Green, orange or red",
+          "description": "Shore crabs range from dark green to orange or red, so colour cannot rule one out. Check the shell edge: five teeth either side of the eyes, where an edible crab has rounded pie-crust lobes.",
+          "overlayX": 0.464,
+          "overlayY": 0.4395,
+          "overlayRadius": 0.25733532934131736
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Green, orange or red, Shore crabs range from dark green to orange or red, so colour cannot rule one out. Check the shell edge: five teeth either side of the eyes, where an edible crab has rounded pie-crust lobes.",
+            "featurePresentAtRing": true,
+            "alignment": "off",
+            "clarity": 55,
+            "note": "Marker 1 is placed in the center of the carapace rather than on the five marginal teeth along the shell edge."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 1 needs to be moved from the center of the carapace to the teeth along the edge of the carapace. This will clearly highlight the diagnostic edge feature described in the text."
+      },
+      "applied": false
+    },
+    {
+      "scientificName": "Liocarcinus depurator",
+      "commonName": "Harbour Crab",
+      "mode": "append",
+      "heroImageId": "cmpylm18500007i148idmkid2",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/112128449/medium.jpeg",
+      "features": 1,
+      "rounds": 1,
+      "before": [
+        {
+          "label": "Flattened swimming paddles",
+          "description": "The last pair of legs ends in a strongly flattened paddle, violet tinted in larger crabs. The shore crab's rear legs are flattened but never expanded into a swimming paddle.",
+          "overlayX": 0.286,
+          "overlayY": 0.4245,
+          "overlayRadius": 0.054
+        },
+        {
+          "label": "Five side teeth",
+          "description": "Five pointed teeth run along each front side edge of the shell, with wide eye sockets and three similar rounded lobes between the eyes.",
+          "overlayX": 0.405,
+          "overlayY": 0.4995,
+          "overlayRadius": 0.036
+        },
+        {
+          "label": "Paddle back legs",
+          "description": "The last pair of legs are flattened into swimming paddles - it is a swimming crab.",
+          "overlayX": 0.807,
+          "overlayY": 0.3355,
+          "overlayRadius": 0.04455
+        },
+        {
+          "label": "Broad reddish-brown shell",
+          "description": "The shell is broader than long and relatively flat, pale reddish-brown, and crossed by rows of hairs that are most obvious towards the rear.",
+          "overlayX": 0.521,
+          "overlayY": 0.525,
+          "overlayRadius": 0.1488
+        }
+      ],
+      "after": [
+        {
+          "label": "Three-lobed brow",
+          "description": "Between the eyes are three rounded lobes, the middle one slightly more prominent. A velvet crab has up to ten narrow teeth there.",
+          "overlayX": 0.5135,
+          "overlayY": 0.5445,
+          "overlayRadius": 0.0738
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Three-lobed brow",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 75,
+            "note": "Marker 1 is positioned directly between the eyes over the three frontal lobes."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "The marker is correctly aligned on the three-lobed brow between the eyes. This image is clear and suitable as a reference photo."
+      },
+      "applied": false
+    },
+    {
+      "scientificName": "Necora puber",
+      "commonName": "Velvet Swimming Crab",
+      "mode": "append",
+      "heroImageId": "cmpyllxf500007iw4uqo5vgmd",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/439118717/medium.jpeg",
+      "features": 1,
+      "rounds": 1,
+      "before": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.6,
+          "overlayY": 0.375,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Velvety carapace",
+          "description": "The carapace is covered in fine short hairs giving it a matte, velvet-brown look.",
+          "overlayX": 0.34,
+          "overlayY": 0.42,
+          "overlayRadius": 0.222
+        },
+        {
+          "label": "Paddle-shaped rear legs",
+          "description": "The last pair of legs are flattened into swimming paddles, marking it a swimming crab.",
+          "overlayX": 0.7,
+          "overlayY": 0.58,
+          "overlayRadius": 0.1
+        }
+      ],
+      "after": [
+        {
+          "label": "Toothed brow",
+          "description": "Between the eyes the shell edge carries up to ten narrow teeth, the middle two often larger. Shore and harbour crabs have three rounded lobes there instead.",
+          "overlayX": 0.508,
+          "overlayY": 0.3955,
+          "overlayRadius": 0.07919999999999999
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 60,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Toothed brow",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 55,
+            "note": "Marker 1 sits directly between the red eyes over the frontal margin teeth, though lighting makes fine tooth detail somewhat low-contrast."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "The marker is accurately placed on the frontal margin between the eyes. Image quality is acceptable for teaching, though a higher-contrast frontal shot would show the teeth even better."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08 append dry-run (shore reworded)",
+  "mode": "append",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Carcinus maenas",
+      "commonName": "Shore Crab",
+      "mode": "append",
+      "heroImageId": "cmpx2mifr00427isghmiyxdxe",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/164795017/medium.jpeg",
+      "features": 1,
+      "rounds": 1,
+      "before": [
+        {
+          "label": "Five teeth each side",
+          "description": "Five sharp teeth run along the edge of the shell either side of the eyes, with three rounded lobes between them.",
+          "overlayX": 0.5825,
+          "overlayY": 0.3865,
+          "overlayRadius": 0.08865
+        },
+        {
+          "label": "Pointed walking legs",
+          "description": "The walking legs end in simple points, and the last segment of the rear legs is flattened but never expanded into a swimming paddle.",
+          "overlayX": 0.558,
+          "overlayY": 0.88,
+          "overlayRadius": 0.0702
+        }
+      ],
+      "after": [
+        {
+          "label": "Green, orange or red",
+          "description": "Shore crabs range from dark green to orange or red, and edible crabs are reddish-brown, so colour alone does not tell the two apart.",
+          "overlayX": 0.4615,
+          "overlayY": 0.5395,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Green, orange or red",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 sits directly on the carapace, highlighting the characteristic mottled green coloration of the shore crab."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "The photo clearly shows the green coloration on the carapace of the Shore Crab, and the single marker is correctly positioned."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08 append apply (from reviewed dry runs)",
+  "mode": "append",
+  "apply": true,
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "append",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Broad oval shell",
+          "description": "A heavy, wide, oval shell, reddish-brown in life, with massive black-tipped pincers. Very large individuals reach a carapace width of 25 cm, though most are typically up to 15 cm.",
+          "overlayX": 0.49,
+          "overlayY": 0.4335,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Black-tipped claws",
+          "description": "Both heavy pincers end in black tips.",
+          "overlayX": 0.6805,
+          "overlayY": 0.8675,
+          "overlayRadius": 0.08932564163498098
+        }
+      ],
+      "after": [
+        {
+          "label": "Spine-tipped legs",
+          "description": "The walking legs end in spine-like tips. Velvet and harbour crabs have their last pair of legs flattened into swimming paddles.",
+          "overlayX": 0.9245,
+          "overlayY": 0.553,
+          "overlayRadius": 0.057600000000000005
+        }
+      ],
+      "finalGrade": null,
+      "applied": true
+    },
+    {
+      "scientificName": "Carcinus maenas",
+      "commonName": "Shore Crab",
+      "mode": "append",
+      "heroImageId": "cmpx2mifr00427isghmiyxdxe",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/164795017/medium.jpeg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Five teeth each side",
+          "description": "Five sharp teeth run along the edge of the shell either side of the eyes, with three rounded lobes between them.",
+          "overlayX": 0.5825,
+          "overlayY": 0.3865,
+          "overlayRadius": 0.08865
+        },
+        {
+          "label": "Pointed walking legs",
+          "description": "The walking legs end in simple points, and the last segment of the rear legs is flattened but never expanded into a swimming paddle.",
+          "overlayX": 0.558,
+          "overlayY": 0.88,
+          "overlayRadius": 0.0702
+        }
+      ],
+      "after": [
+        {
+          "label": "Green, orange or red",
+          "description": "Shore crabs range from dark green to orange or red, and edible crabs are reddish-brown, so colour alone does not tell the two apart.",
+          "overlayX": 0.4615,
+          "overlayY": 0.5395,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": null,
+      "applied": true
+    },
+    {
+      "scientificName": "Liocarcinus depurator",
+      "commonName": "Harbour Crab",
+      "mode": "append",
+      "heroImageId": "cmpylm18500007i148idmkid2",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/112128449/medium.jpeg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Flattened swimming paddles",
+          "description": "The last pair of legs ends in a strongly flattened paddle, violet tinted in larger crabs. The shore crab's rear legs are flattened but never expanded into a swimming paddle.",
+          "overlayX": 0.286,
+          "overlayY": 0.4245,
+          "overlayRadius": 0.054
+        },
+        {
+          "label": "Five side teeth",
+          "description": "Five pointed teeth run along each front side edge of the shell, with wide eye sockets and three similar rounded lobes between the eyes.",
+          "overlayX": 0.405,
+          "overlayY": 0.4995,
+          "overlayRadius": 0.036
+        },
+        {
+          "label": "Paddle back legs",
+          "description": "The last pair of legs are flattened into swimming paddles - it is a swimming crab.",
+          "overlayX": 0.807,
+          "overlayY": 0.3355,
+          "overlayRadius": 0.04455
+        },
+        {
+          "label": "Broad reddish-brown shell",
+          "description": "The shell is broader than long and relatively flat, pale reddish-brown, and crossed by rows of hairs that are most obvious towards the rear.",
+          "overlayX": 0.521,
+          "overlayY": 0.525,
+          "overlayRadius": 0.1488
+        }
+      ],
+      "after": [
+        {
+          "label": "Three-lobed brow",
+          "description": "Between the eyes are three rounded lobes, the middle one slightly more prominent. A velvet crab has up to ten narrow teeth there.",
+          "overlayX": 0.5135,
+          "overlayY": 0.5445,
+          "overlayRadius": 0.0738
+        }
+      ],
+      "finalGrade": null,
+      "applied": true
+    },
+    {
+      "scientificName": "Necora puber",
+      "commonName": "Velvet Swimming Crab",
+      "mode": "append",
+      "heroImageId": "cmpyllxf500007iw4uqo5vgmd",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/439118717/medium.jpeg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.6,
+          "overlayY": 0.375,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Velvety carapace",
+          "description": "The carapace is covered in fine short hairs giving it a matte, velvet-brown look.",
+          "overlayX": 0.34,
+          "overlayY": 0.42,
+          "overlayRadius": 0.222
+        },
+        {
+          "label": "Paddle-shaped rear legs",
+          "description": "The last pair of legs are flattened into swimming paddles, marking it a swimming crab.",
+          "overlayX": 0.7,
+          "overlayY": 0.58,
+          "overlayRadius": 0.1
+        }
+      ],
+      "after": [
+        {
+          "label": "Toothed brow",
+          "description": "Between the eyes the shell edge carries up to ten narrow teeth, the middle two often larger. Shore and harbour crabs have three rounded lobes there instead.",
+          "overlayX": 0.508,
+          "overlayY": 0.3955,
+          "overlayRadius": 0.07919999999999999
+        }
+      ],
+      "finalGrade": null,
+      "applied": true
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 5,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.4865,
+          "overlayY": 0.481,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Two fishing tentacles",
+          "description": "Two long fishing tentacles with side filaments trail behind, and can be pulled right back into the body.",
+          "overlayX": 0.531,
+          "overlayY": 0.617,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Clear round body",
+          "description": "A transparent, almost round body only 1 to 2.5 cm high.",
+          "overlayX": 0.489,
+          "overlayY": 0.465,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 is placed directly over one of the iridescent comb rows."
+          },
+          {
+            "number": 2,
+            "label": "Two fishing tentacles",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 65,
+            "note": "Marker 2 sits near the base of the trailing tentacle structure inside the body rather than on the extended tentacle outside."
+          },
+          {
+            "number": 3,
+            "label": "Clear round body",
+            "featurePresentAtRing": true,
+            "alignment": "off",
+            "clarity": 70,
+            "note": "Marker 3 is crowded in the center near comb rows instead of highlighting the outer transparent body shape."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "The photo clearly shows the sea gooseberry features, but markers 2 and 3 are clustered in the center. Reposition marker 3 to the transparent outer body wall and marker 2 onto the trailing tentacle below."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 5,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.5645,
+          "overlayY": 0.2565,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin legs",
+          "description": "The second to fifth pairs of legs are very long and slender, like a spider's.",
+          "overlayX": 0.473,
+          "overlayY": 0.5375,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.49,
+          "overlayY": 0.5305,
+          "overlayRadius": 0.0876
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 60,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 55,
+            "note": "Marker 1 is placed accurately on the rostrum, though camouflage algae obscures detail slightly."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin legs",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 70,
+            "note": "Marker 2 is placed on the side of the main carapace body rather than directly on a leg."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 65,
+            "note": "Marker 3 sits directly on the bulbous central shell."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 2 is placed on the main body shell instead of an actual slender leg segment. Move marker 2 onto one of the long, clear leg shafts extending out."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 4,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.4865,
+          "overlayY": 0.4735,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Fishing tentacle",
+          "description": "One of the two long fishing tentacles, trailing out well beyond the body. They carry side filaments and can be pulled right back into the body.",
+          "overlayX": 0.5735,
+          "overlayY": 0.737,
+          "overlayRadius": 0.1575
+        },
+        {
+          "label": "Clear body edge",
+          "description": "The edge of the transparent, almost round body, which is only 1 to 2.5 cm high.",
+          "overlayX": 0.2315,
+          "overlayY": 0.294,
+          "overlayRadius": 0.1
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 1 sits directly on one of the prominent shimmering comb rows running down the body."
+          },
+          {
+            "number": 2,
+            "label": "Fishing tentacle",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 75,
+            "note": "Marker 2 is placed near the trailing tentacle structure at the lower part of the body, though slightly overlapping a comb row."
+          },
+          {
+            "number": 3,
+            "label": "Clear body edge",
+            "featurePresentAtRing": true,
+            "alignment": "near",
+            "clarity": 85,
+            "note": "Marker 3 is very close to the outer edge of the transparent body, positioned slightly inside the margin."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "The photo clearly shows the diagnostic features of the Sea Gooseberry. Reposition marker 2 directly onto the trailing tentacle strand and nudge marker 3 slightly outward onto the clear body edge."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 1,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.566,
+          "overlayY": 0.2565,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin leg",
+          "description": "One of the long walking legs. The second to fifth pairs are all very long and slender, like a spider's.",
+          "overlayX": 0.663,
+          "overlayY": 0.8055,
+          "overlayRadius": 0.20160000000000003
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.49,
+          "overlayY": 0.5285,
+          "overlayRadius": 0.08775
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 65,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 60,
+            "note": "Marker 1 sits directly on the elongated rostrum structure extending from the front of the shell."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin leg",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 75,
+            "note": "Marker 2 is correctly placed on one of the slender, long walking legs."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 70,
+            "note": "Marker 3 sits in the middle of the small main body carapace."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately placed on their corresponding diagnostic features. The annotations are well-positioned for an identification game."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": true,
+  "results": [
+    {
+      "scientificName": "Pleurobrachia pileus",
+      "commonName": "Sea Gooseberry",
+      "mode": "author",
+      "heroImageId": "cmxf69z4100007iegwb34lu08",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/645407556/medium.jpg",
+      "features": 3,
+      "rounds": 4,
+      "before": [],
+      "after": [
+        {
+          "label": "Eight comb rows",
+          "description": "Eight rows of tiny beating combs run nearly end to end down the body and give it a shimmering look.",
+          "overlayX": 0.49,
+          "overlayY": 0.4755,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Fishing tentacle",
+          "description": "One of the two long fishing tentacles, trailing out well beyond the body. They carry side filaments and can be pulled right back into the body.",
+          "overlayX": 0.5725,
+          "overlayY": 0.723,
+          "overlayRadius": 0.1665
+        },
+        {
+          "label": "Clear body edge",
+          "description": "The edge of the transparent, almost round body, which is only 1 to 2.5 cm high.",
+          "overlayX": 0.223,
+          "overlayY": 0.243,
+          "overlayRadius": 0.07284836065573772
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Eight comb rows",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 1 is placed directly on one of the prominent shimmering comb rows."
+          },
+          {
+            "number": 2,
+            "label": "Fishing tentacle",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 2 points directly to a trailing tentacle near the bottom of the body."
+          },
+          {
+            "number": 3,
+            "label": "Clear body edge",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 3 accurately pinpoints the outer edge of the transparent ctenophore body."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately aligned with their respective diagnostic features. The photo clearly shows the comb rows, body margin, and tentacle structure."
+      },
+      "applied": true
+    }
+  ]
+}
+{
+  "ranAt": null,
+  "mode": "author",
+  "apply": true,
+  "results": [
+    {
+      "scientificName": "Macropodia",
+      "commonName": "Long-legged Spider Crab",
+      "mode": "author",
+      "heroImageId": "cmxf6a2ml00007imkva13321u",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/441815580/medium.jpeg",
+      "features": 3,
+      "rounds": 1,
+      "before": [],
+      "after": [
+        {
+          "label": "Pointed snout",
+          "description": "The shell narrows at the front to a pointed snout, the rostrum.",
+          "overlayX": 0.5735,
+          "overlayY": 0.2255,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Thread-thin leg",
+          "description": "One of the long walking legs. The second to fifth pairs are all very long and slender, like a spider's.",
+          "overlayX": 0.36,
+          "overlayY": 0.356,
+          "overlayRadius": 0.15030000000000002
+        },
+        {
+          "label": "Triangular shell",
+          "description": "A small triangular shell, broad at the back and narrowing to the front.",
+          "overlayX": 0.4905,
+          "overlayY": 0.5045,
+          "overlayRadius": 0.10935
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pointed snout",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 70,
+            "note": "Marker 1 sits directly on the elongated rostrum snout area."
+          },
+          {
+            "number": 2,
+            "label": "Thread-thin leg",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 2 is precisely placed on one of the slender walking legs."
+          },
+          {
+            "number": 3,
+            "label": "Triangular shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 3 is centered directly on the main pear-shaped shell body."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All three markers are accurately aligned over their corresponding diagnostic features. The image effectively demonstrates key features of the Long-legged Spider Crab."
+      },
+      "applied": true
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08-relocate-velvet",
+  "mode": "relocate",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Necora puber",
+      "commonName": "Velvet Swimming Crab",
+      "mode": "relocate",
+      "heroImageId": "cmpyllxf500007iw4uqo5vgmd",
+      "heroImageUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/439118717/medium.jpeg",
+      "features": 1,
+      "rounds": 5,
+      "before": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.6,
+          "overlayY": 0.375,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Velvety carapace",
+          "description": "The carapace is covered in fine short hairs giving it a matte, velvet-brown look.",
+          "overlayX": 0.34,
+          "overlayY": 0.42,
+          "overlayRadius": 0.222
+        },
+        {
+          "label": "Paddle-shaped rear legs",
+          "description": "The last pair of legs are flattened into swimming paddles, marking it a swimming crab.",
+          "overlayX": 0.7,
+          "overlayY": 0.58,
+          "overlayRadius": 0.1
+        },
+        {
+          "label": "Toothed brow",
+          "description": "Between the eyes the shell edge carries up to ten narrow teeth, the middle two often larger. Shore and harbour crabs have three rounded lobes there instead.",
+          "overlayX": 0.508,
+          "overlayY": 0.3955,
+          "overlayRadius": 0.07919999999999999
+        }
+      ],
+      "after": [
+        {
+          "label": "Red eyes",
+          "description": "Striking red eyes, a quick giveaway against the dark body.",
+          "overlayX": 0.497,
+          "overlayY": 0.379,
+          "overlayRadius": 0.1
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 75,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Red eyes",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 85,
+            "note": "Marker 1 is placed centrally on the carapace front between the antennae rather than directly on one of the bright red eyes."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 1 is misplaced between the eyes on the frontal margin. Reposition the marker directly onto one of the striking red eyes."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08-relocate-edible",
+  "mode": "relocate",
+  "apply": false,
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "relocate",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 5,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Broad oval shell",
+          "description": "A heavy, wide, oval shell, reddish-brown in life, with massive black-tipped pincers. Very large individuals reach a carapace width of 25 cm, though most are typically up to 15 cm.",
+          "overlayX": 0.49,
+          "overlayY": 0.4335,
+          "overlayRadius": 0.26
+        },
+        {
+          "label": "Black-tipped claws",
+          "description": "Both heavy pincers end in black tips.",
+          "overlayX": 0.6805,
+          "overlayY": 0.8675,
+          "overlayRadius": 0.08932564163498098
+        },
+        {
+          "label": "Spine-tipped legs",
+          "description": "The walking legs end in spine-like tips. Velvet and harbour crabs have their last pair of legs flattened into swimming paddles.",
+          "overlayX": 0.9245,
+          "overlayY": 0.553,
+          "overlayRadius": 0.05760000000000001
+        }
+      ],
+      "after": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.495,
+          "overlayY": 0.5105,
+          "overlayRadius": 0.26
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": false,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pie-crust shell edge",
+            "featurePresentAtRing": false,
+            "alignment": "off",
+            "clarity": 80,
+            "note": "Marker 1 is placed centrally on top of the carapace rather than on the scalloped pie-crust margin of the shell."
+          }
+        ],
+        "recommendation": "reposition-circles",
+        "summary": "Marker 1 is placed on the middle of the dorsal carapace instead of the pie-crust edge. Move marker 1 down and slightly to the side to point directly to the scalloped shell margin."
+      },
+      "applied": false
+    }
+  ]
+}
+{
+  "ranAt": "2026-12-08-hand-edible",
+  "mode": "relocate-hand",
+  "apply": true,
+  "note": "Placed by hand on the crimped front margin after the Gemini localiser twice put it mid-shell; graded on the full set before and after writing.",
+  "results": [
+    {
+      "scientificName": "Cancer pagurus",
+      "commonName": "Edible Crab",
+      "mode": "relocate-hand",
+      "heroImageId": "cmpwkpf2u00057itsemym4fhh",
+      "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Cancer_pagurus.jpg",
+      "features": 1,
+      "rounds": 0,
+      "before": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.4925,
+          "overlayY": 0.4975,
+          "overlayRadius": 0.26
+        }
+      ],
+      "after": [
+        {
+          "label": "Pie-crust shell edge",
+          "description": "The front margin of the broad oval shell is crimped like the edge of a pie - unmistakable once you've seen it.",
+          "overlayX": 0.355,
+          "overlayY": 0.62,
+          "overlayRadius": 0.08
+        }
+      ],
+      "finalGrade": {
+        "imageOk": true,
+        "overallClarity": 85,
+        "overallAligned": true,
+        "perMark": [
+          {
+            "number": 1,
+            "label": "Pie-crust shell edge",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 80,
+            "note": "Marker 1 is correctly placed directly over the crimped pie-crust edge of the anterior carapace."
+          },
+          {
+            "number": 2,
+            "label": "Broad oval shell",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 90,
+            "note": "Marker 2 sits centrally on the wide, reddish-brown main body shell."
+          },
+          {
+            "number": 3,
+            "label": "Black-tipped claws",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 85,
+            "note": "Marker 3 is placed directly over the black tip of the right claw."
+          },
+          {
+            "number": 4,
+            "label": "Spine-tipped legs",
+            "featurePresentAtRing": true,
+            "alignment": "on",
+            "clarity": 75,
+            "note": "Marker 4 points precisely to the dactylus tip of a walking leg."
+          }
+        ],
+        "recommendation": "keep",
+        "summary": "All four markers are accurately aligned on their diagnostic features and the high-contrast photo clearly illustrates the species."
+      },
+      "applied": true
+    }
+  ]
+}

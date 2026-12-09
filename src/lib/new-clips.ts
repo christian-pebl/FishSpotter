@@ -86,6 +86,99 @@ export function newClipBaseline(user: {
   return user.lastFeedSeenAt ?? user.createdAt;
 }
 
+/**
+ * Answers less than this far apart belong to one visit. Two hours is long
+ * enough to cover a spotter who pauses mid-session, and short enough that
+ * the next morning is a new visit.
+ */
+export const VISIT_GAP_MS = 2 * 60 * 60 * 1000;
+
+/**
+ * When the spotter's PREVIOUS visit ended, read off their own answer times, or
+ * null if this is their first visit (no answer before the current one).
+ *
+ * The current visit is the run of answers reaching back from `now` with no gap
+ * longer than VISIT_GAP_MS; its answers are ignored, so answering a new clip
+ * does not make every other new clip stop being new on the next reload. The
+ * previous visit ended at the last answer before that run. Derived, not
+ * stored: nothing new is written to the database.
+ */
+export function previousVisitEnd(
+  answerTimes: readonly Date[],
+  now: Date,
+  gapMs: number = VISIT_GAP_MS,
+): Date | null {
+  const times = answerTimes
+    .map((d) => d.getTime())
+    .filter((t) => t <= now.getTime())
+    .sort((a, b) => b - a);
+  let edge = now.getTime();
+  for (const t of times) {
+    if (edge - t > gapMs) return new Date(t);
+    edge = t;
+  }
+  return null;
+}
+
+export interface NewSinceLastVisit {
+  /** Unanswered clips added after the previous visit ended: each gets the card marker. */
+  newClipIds: Set<string>;
+  /**
+   * How many of those the "N new clips since your last visit" banner counts:
+   * the same set, less any clip that landed before the spotter last dismissed
+   * the banner (User.lastFeedSeenAt).
+   */
+  bannerCount: number;
+}
+
+/**
+ * Which served clips are new to this spotter since their last visit.
+ *
+ * A first visit (no earlier answer) has nothing new, so a brand-new account is
+ * never greeted with the whole back catalogue. Answered clips are never new,
+ * whatever their age. Pure: the feed page passes the clips it is about to
+ * serve, so the banner number always equals the number of marked cards.
+ */
+export function newSinceLastVisit(input: {
+  clips: ReadonlyArray<{ id: string; createdAt: Date }>;
+  answeredIds: ReadonlySet<string>;
+  answerTimes: readonly Date[];
+  user: { lastFeedSeenAt?: Date | null; createdAt: Date };
+  now: Date;
+}): NewSinceLastVisit {
+  const lastVisit = previousVisitEnd(input.answerTimes, input.now);
+  const newClipIds = new Set<string>();
+  let bannerCount = 0;
+  if (!lastVisit) return { newClipIds, bannerCount };
+  const since = Math.max(lastVisit.getTime(), input.user.createdAt.getTime());
+  const dismissedAt = input.user.lastFeedSeenAt?.getTime() ?? 0;
+  for (const c of input.clips) {
+    const added = c.createdAt.getTime();
+    if (added <= since || input.answeredIds.has(c.id)) continue;
+    newClipIds.add(c.id);
+    if (added > dismissedAt) bannerCount++;
+  }
+  return { newClipIds, bannerCount };
+}
+
+/**
+ * The feed with this spotter's new clips moved to the front, in the order the
+ * feed already had them. A returning spotter lands on the footage that most
+ * needs a third opinion: the 8 Dec 2026 review found 19 of the 22 clips added
+ * in November still below the three spotters consensus needs. Returns `order`
+ * itself when nothing is new.
+ */
+export function leadWithNewClips<T extends { id: string }>(
+  order: T[],
+  newClipIds: ReadonlySet<string>,
+): T[] {
+  if (newClipIds.size === 0) return order;
+  const fresh: T[] = [];
+  const rest: T[] = [];
+  for (const s of order) (newClipIds.has(s.id) ? fresh : rest).push(s);
+  return fresh.length === 0 ? order : [...fresh, ...rest];
+}
+
 /** Count the feed-visible clips added since `since`. */
 export async function countNewClipsSince(
   prisma: PrismaClient,

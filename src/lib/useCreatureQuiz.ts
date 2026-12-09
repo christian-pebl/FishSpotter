@@ -15,6 +15,7 @@ import {
   readGuestQueue,
   removeGuestAnswer,
 } from "@/lib/guestAnswers";
+import { ID_SAVED_EVENT, type IdSavedDetail } from "@/lib/new-clips-prompt";
 
 // S2-T04 killed the sharedBaselineStreak module global + the
 // follow-up GET /api/streak after each submit. The streak diff is now
@@ -299,6 +300,16 @@ export function useCreatureQuiz(snippet: SnippetForQuiz, signInCallbackUrl?: str
             firstSighting: data.pebbles.firstSighting ?? false,
           });
         }
+        // Any listener that wants to mark a win (the new-clip alert prompt,
+        // src/lib/new-clips-prompt.ts) hears about every saved ID.
+        window.dispatchEvent(
+          new CustomEvent<IdSavedDetail>(ID_SAVED_EVENT, {
+            detail: {
+              answerCount: data.answerCount ?? 0,
+              firstSighting: data.pebbles?.firstSighting ?? false,
+            },
+          }),
+        );
         // Zero-friction guest flow: once a username-only guest has spotted
         // GUEST_SAVE_PROMPT_AT clips, nudge them to save with an email. The
         // GuestSavePrompt listens for this; it decides whether to actually show.

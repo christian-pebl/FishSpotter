@@ -6,6 +6,7 @@ import Link from "next/link";
 import { FeedCard } from "./FeedCard";
 import { FeedComplete, type FeedCompleteProps } from "./feed/FeedComplete";
 import { NewClipsBanner } from "./feed/NewClipsBanner";
+import { FirstGoalProgress } from "./feed/FirstGoalProgress";
 import { TRANSITION } from "@/lib/motion";
 import { useEngagementTracker } from "@/lib/useEngagement";
 import { useSplitOpen } from "@/lib/split-screen";
@@ -106,6 +107,9 @@ export interface FeedSnippet {
   lon: number | null;
   depthM: number | null;
   recordingDatetime: string | null;
+  /** Added since this spotter's previous visit and not yet answered
+   *  (src/lib/new-clips.ts). The card shows a "New" marker. */
+  isNew?: boolean;
 }
 
 interface FeedPlayerProps {
@@ -153,6 +157,12 @@ interface FeedPlayerProps {
    * gate can never be left holding.
    */
   holdVideoForGuestGate?: boolean;
+  /**
+   * A newcomer's first goal (src/lib/easy-start.ts): the IDs they had made at
+   * render and how many the goal is. Undefined hides the progress chip, which
+   * the page does for anyone past the goal, signed out, or on a filtered feed.
+   */
+  firstGoal?: { initialCount: number; goal: number };
 }
 
 /**
@@ -178,6 +188,7 @@ export function FeedPlayer({
   initialIsDesktopGuess = false,
   leadClipId,
   holdVideoForGuestGate = false,
+  firstGoal,
 }: FeedPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hintVisible, setHintVisible] = useState(false);
@@ -196,6 +207,9 @@ export function FeedPlayer({
   const [recentlyAnswered, setRecentlyAnswered] = useState<Set<string>>(
     () => new Set(),
   );
+  // The new-clips banner and the first-goal chip share the top of the clip on
+  // a phone, so the chip waits until the banner is closed.
+  const [bannerUp, setBannerUp] = useState(newClipCount > 0);
 
   // The order this feed shows: the server's order at mount, then kept for as
   // long as the feed is mounted. The guest gate refreshes /feed the moment
@@ -586,7 +600,14 @@ export function FeedPlayer({
           </motion.section>
         )}
       </div>
-      <NewClipsBanner count={newClipCount} />
+      <NewClipsBanner count={newClipCount} onDismiss={() => setBannerUp(false)} />
+      {firstGoal && (
+        <FirstGoalProgress
+          initialCount={firstGoal.initialCount}
+          goal={firstGoal.goal}
+          hidden={bannerUp}
+        />
+      )}
       <AnimatePresence>
         {hintVisible && !gateOpen && (
           // Float ABOVE FeedCard's docked "Watching… tap to identify" bar.

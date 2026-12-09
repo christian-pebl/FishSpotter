@@ -300,6 +300,11 @@ export const BELL_FORM = [
   "saucer", // domed saucer bell with short marginal tentacles (moon, compass, blue)
   "frilly-arms", // solid bell + frilly mouth-arms, no long tentacles (barrel)
   "trailing-mass", // bell trailing a dense mass of long tentacles (lion's mane)
+  // Not a bell at all: a comb jelly (Ctenophora), a clear ball with eight
+  // shimmering comb rows and two long tentacles (sea gooseberry). Sits on the
+  // Jellyfish tile because that is where a spotter will look for it. Added
+  // 8 Dec 2026.
+  "comb-jelly",
 ] as const;
 export type BellForm = (typeof BELL_FORM)[number];
 

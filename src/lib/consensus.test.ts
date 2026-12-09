@@ -24,6 +24,16 @@ describe("groupPendingAnswers", () => {
     expect(pollack.answers.map((a) => a.id).sort()).toEqual(["a1", "a2"]);
   });
 
+  it("keeps a type-tile noun apart from the bare class word (grouping is text, not shape class)", () => {
+    // The shape-class map gives "Sea Urchin" urchin credit for scoring, but
+    // consensus groups on the normalised text alone, so the two stay two camps.
+    const groups = groupPendingAnswers([
+      ans("a1", "u1", "snip1", "Sea Urchin"),
+      ans("a2", "u2", "snip1", "urchin"),
+    ]);
+    expect(groups.map((g) => g.normalisedName).sort()).toEqual(["sea urchin", "urchin"]);
+  });
+
   it("normalises whitespace and case", () => {
     const groups = groupPendingAnswers([
       ans("a1", "u1", "snip1", "Pollack"),

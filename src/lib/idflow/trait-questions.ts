@@ -66,6 +66,7 @@ const QUESTIONS: Partial<Record<TraitKey, Record<string, string>>> = {
     saucer: "Is it a domed saucer-shaped bell with only short fringing tentacles?",
     "frilly-arms": "Is it a solid bell with frilly cauliflower-like arms and no long tentacles?",
     "trailing-mass": "Is it trailing a dense mass of long stinging tentacles?",
+    "comb-jelly": "Is it a small clear ball with shimmering rows of combs and two long tentacles?",
   },
   urchinForm: {
     "round-spiny": "Is it a round ball covered in spines all over?",

@@ -28,3 +28,7 @@ export const GUEST_SAVED_EVENT = "fishspotter:guest-saved";
  * once-per-tab "Not now", so dismissing the clip-3 nudge doesn't hide it.
  */
 export const GUEST_PRIZE_EVENT = "fishspotter:guest-prize";
+
+/** sessionStorage key: the prize message has been shown to this guest in this tab. Shared by
+ *  GuestSavePrompt and PrizeWonNotice so a guest is told once per tab, not twice. */
+export const GUEST_PRIZE_DISMISS_KEY = "fishspotter:guestPrizeDismissed";

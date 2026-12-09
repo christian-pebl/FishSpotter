@@ -18,6 +18,7 @@ const session = vi.hoisted(() => ({
 const prismaMock = vi.hoisted(() => ({
   snippet: { findUnique: vi.fn() },
   speciesNameMap: { findUnique: vi.fn() },
+  speciesAlias: { findMany: vi.fn(async () => []) },
   answer: { findFirst: vi.fn(), findMany: vi.fn() },
 }));
 
@@ -173,6 +174,41 @@ describe("GET /api/snippets/[id]/stats", () => {
 
     const body = await (await get()).json();
     expect(body.staffAnswer).toBe(REFERENCE);
+    expect(body.staffAnswerScientific).toBeNull();
+  });
+
+  it("falls back to the catalogue when the name map has no row for the reference", async () => {
+    // Measured 8 Dec 2026: the name map had no row for Dragonet, so a clip
+    // referenced "Dragonet" showed the name on the reveal but no photos.
+    session.current = { user: { id: "u1" } };
+    prismaMock.answer.findFirst.mockResolvedValue({ id: "a1" });
+    prismaMock.snippet.findUnique.mockResolvedValue({ id: SNIPPET_ID, staffAnswer: "Dragonet" });
+    prismaMock.speciesNameMap.findUnique.mockResolvedValue(null);
+
+    const body = await (await get()).json();
+    expect(body.staffAnswer).toBe("Dragonet");
+    expect(body.staffAnswerScientific).toBe("Callionymus lyra");
+  });
+
+  it("resolves a binomial reference the name map lacks to itself", async () => {
+    session.current = { user: { id: "u1" } };
+    prismaMock.answer.findFirst.mockResolvedValue({ id: "a1" });
+    prismaMock.snippet.findUnique.mockResolvedValue({ id: SNIPPET_ID, staffAnswer: "Ctenolabrus rupestris" });
+    prismaMock.speciesNameMap.findUnique.mockResolvedValue(null);
+
+    const body = await (await get()).json();
+    expect(body.staffAnswerScientific).toBe("Ctenolabrus rupestris");
+  });
+
+  it("returns no scientific name for a coarse shape-word reference", async () => {
+    // "Jellyfish" names no single species, so there is nothing to picture.
+    session.current = { user: { id: "u1" } };
+    prismaMock.answer.findFirst.mockResolvedValue({ id: "a1" });
+    prismaMock.snippet.findUnique.mockResolvedValue({ id: SNIPPET_ID, staffAnswer: "Jellyfish" });
+    prismaMock.speciesNameMap.findUnique.mockResolvedValue({ scientificName: null });
+
+    const body = await (await get()).json();
+    expect(body.staffAnswer).toBe("Jellyfish");
     expect(body.staffAnswerScientific).toBeNull();
   });
 

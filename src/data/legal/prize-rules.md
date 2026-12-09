@@ -1,6 +1,6 @@
 # Prize rules
 
-**Last updated: 8 December 2026**
+**Last updated: 9 December 2026**
 
 These rules cover the FishSpotter prize: a free printed copy of the Seasearch guide to the marine life of Britain and Ireland. They sit alongside our [Terms of Service](/terms) and [Privacy Policy](/privacy).
 
@@ -8,7 +8,7 @@ These rules cover the FishSpotter prize: a free printed copy of the Seasearch gu
 
 - Earn **2,000 Pebbles** by spotting, and you can claim the book. Nothing is deducted.
 - It is **free**. There is nothing to buy, and postage is free.
-- We post **anywhere in the world**.
+- We post **anywhere in the world**. If your country charges an import or handling fee when the book arrives, we pay it back.
 - If you are **under 18**, a parent or carer must say yes first, and we arrange delivery with them, not you.
 - It is won by effort and skill, never by chance.
 
@@ -39,7 +39,7 @@ You can see your progress on each of these on the [Stats page](/pebbles), from y
 
 1. When every step shows a tick, press **Claim your guide** on the Stats page.
 2. Within **7 days** we email you, or your parent or carer if you are under 18, to ask where to send it.
-3. We aim to post the book within **30 days** of receiving the address. Outside the UK it can take a few weeks longer to arrive.
+3. We aim to post the book within **30 days** of receiving the address. Outside the UK it can take a few weeks longer to arrive. If you are charged a customs, import or handling fee when it is delivered, send us the receipt and we will refund it.
 
 If we hear nothing back within 60 days of our email, we may close the claim. Write to us and we will reopen it.
 
@@ -61,7 +61,7 @@ To send the prize we use your email address (or your parent or carer's) and the 
 
 ## How long the prize runs
 
-There is no fixed closing date. If we decide to end the prize, or change these rules, we will say so on this page at least 28 days before the change, and every claim made before then will be honoured on the rules that applied when it was made.
+There is no fixed closing date. If we decide to end the prize, or change these rules, we will say so on this page at least 28 days before the change, and every claim made before then will be honoured on the rules that applied when it was made. A change that only adds a prize, or lets more people claim one, takes effect straight away, because it takes nothing away from anyone.
 
 ## Law
 

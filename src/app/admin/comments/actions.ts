@@ -10,6 +10,12 @@ import {
   type CommentStatus,
   type OutcomeCode,
 } from "@/lib/comments";
+import {
+  FLAG_REASONS,
+  FLAG_STATUSES,
+  canTransitionFlag,
+  type FlagStatus,
+} from "@/lib/clip-flags";
 
 /**
  * Staff actions for the comment inbox + moderation queue.
@@ -201,6 +207,26 @@ export async function markAllRead() {
   await prisma.comment.updateMany({
     where: { readAt: null },
     data: { readAt: new Date() },
+  });
+  refresh();
+}
+
+/**
+ * Close every open private flag on one clip for one reason (src/lib/clip-flags.ts).
+ * Flags carry no sender and no text, so the group is the unit of work: five
+ * flags saying a trail is wrong are one fix.
+ */
+export async function settleFlags(snippetId: string, reason: string, to: string) {
+  const { email } = await requireAdminSession();
+  if (!(FLAG_REASONS as readonly string[]).includes(reason)) {
+    throw new Error(`Unknown flag reason: ${reason}`);
+  }
+  if (!(FLAG_STATUSES as readonly string[]).includes(to) || !canTransitionFlag("new", to as FlagStatus)) {
+    throw new Error(`Cannot move a flag to ${to}`);
+  }
+  await prisma.clipFlag.updateMany({
+    where: { snippetId, reason, status: "new" },
+    data: { status: to, handledBy: email, handledAt: new Date() },
   });
   refresh();
 }

@@ -84,6 +84,8 @@ degrading silently. See `docs/runbooks/add-a-species.md`.
 ```
 /feed (server component, src/app/feed/page.tsx)
   → feed-ordering.ts: per-user deterministic shuffle, first-unanswered first
+  → easy-start.ts leads a newcomer with settled clips; new-clips.ts leads with new ones
+  → hard-to-spot.ts: below 20 IDs, clips many watch and few answer go last of the unanswered
   → FeedPlayer sets the active card from the scroll position, held by snippet id (feed-stage.ts)
   → FeedCard (the orchestrator) renders one snippet + the guess UI
        ├─ MCQ path:    MCQCandidatePicker  → /api/snippets/[id]/quiz

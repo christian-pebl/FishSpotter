@@ -11,6 +11,8 @@ import { MarineBackdrop } from "@/components/MarineBackdrop";
 import { BackToFeed } from "@/components/BackToFeed";
 import { SpeciesCollection } from "@/components/species/SpeciesCollection";
 import { SpotterRecord } from "@/components/profile/SpotterRecord";
+import { CertifiedBadge, CertifiedProgress } from "@/components/profile/CertifiedSpotter";
+import { CertificateCard } from "@/components/profile/CertificateCard";
 import { readSpotterRecord } from "@/lib/spotter-record";
 import { canBePubliclyNamed } from "@/lib/age";
 
@@ -102,6 +104,7 @@ export default async function ProfilePage({
     allAnswerDates,
     pointsAgg,
     record,
+    certificate,
   ] =
     await Promise.all([
       prisma.answer.count({ where: { userId: id } }),
@@ -127,6 +130,15 @@ export default async function ProfilePage({
       prisma.answer.aggregate({ where: { userId: id }, _sum: { points: true } }),
       // The three-category record, and the Confirmed rate in the tile below.
       readSpotterRecord(prisma, id),
+      // A numbered certificate (src/lib/certificates.ts). Read softly: until
+      // the Certificate table exists in a database the profile still renders,
+      // just without one.
+      prisma.certificate
+        .findUnique({
+          where: { userId: id },
+          select: { number: true, scientificName: true, awardedAt: true },
+        })
+        .catch(() => null),
     ]);
 
   const streak = await readStreak(prisma, id, datesFromAnswers(allAnswerDates));
@@ -145,6 +157,11 @@ export default async function ProfilePage({
       ? `${Math.round((record.counts.consensus / record.resolvedCalls) * 100)}%`
       : null;
 
+  // The checklist carries the spotter's agreement rate, so it stays on the
+  // server unless the viewer may see it: SpotterRecord is a client component,
+  // and everything passed to it is in the page data whoever is looking.
+  const { certification, ...recordForClient } = record;
+
   return (
     <MarineBackdrop>
     <main
@@ -153,9 +170,12 @@ export default async function ProfilePage({
       className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-10 min-h-0 overflow-y-auto"
     >
       <BackToFeed />
-      <section className="pebl-surface overflow-hidden rounded-card p-6 md:p-8">
+      <section className="pebl-surface shrink-0 overflow-hidden rounded-card p-6 md:p-8">
         <p className="pebl-eyebrow">Spotter profile</p>
-        <h1 className="mt-2 font-brand text-h1 text-navy-900">{displayName}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="font-brand text-h1 text-navy-900">{displayName}</h1>
+          <CertifiedBadge status={certification} certificateNumber={certificate?.number ?? null} />
+        </div>
         <p className="mt-1 text-xs text-navy-900/55">
           Joined {user.createdAt.toLocaleDateString()}
         </p>
@@ -186,7 +206,19 @@ export default async function ProfilePage({
         )}
       </section>
 
-      <SpotterRecord record={record} />
+      {certificate && (
+        <CertificateCard
+          number={certificate.number}
+          scientificName={certificate.scientificName}
+          awardedAt={certificate.awardedAt}
+        />
+      )}
+
+      {canSeeAnswers && totalAnswers > 0 && (
+        <CertifiedProgress status={certification} certificateNumber={certificate?.number ?? null} />
+      )}
+
+      <SpotterRecord record={recordForClient} />
 
       <SpeciesCollection userId={id} />
 

@@ -15,7 +15,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { email } = await requireAdminSession();
   // This layout is already force-dynamic and already hits the DB for the gate,
   // so the unread badge is close to free.
-  const unreadComments = await prisma.comment.count({ where: { status: "new" } });
+  // Open private flags (src/lib/clip-flags.ts) count too: they land in the
+  // same inbox.
+  const [newComments, newFlags] = await Promise.all([
+    prisma.comment.count({ where: { status: "new" } }),
+    prisma.clipFlag.count({ where: { status: "new" } }),
+  ]);
+  const unreadComments = newComments + newFlags;
 
   return (
     // The root <body> is h-[100dvh] overflow-hidden (for the feed), so the

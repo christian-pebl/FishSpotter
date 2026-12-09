@@ -11,6 +11,7 @@
  *   mark:<id>                          each diagnostic-mark description
  *   fieldNote                          the prose field note
  *   diet:eats:<n> / diet:eatenBy:<n>   each authored diet bullet
+ *   size:typical / size:max            the figures on the "How big it is" strip
  *
  * The per-edge feeding links and the farm-web trophic tier are gone from the
  * guide, so they are gone from here. Counting claims the app no longer makes
@@ -30,6 +31,7 @@ import path from "path";
 import speciesTraitsData from "../../src/data/species-traits.json";
 import speciesFacts from "../../src/data/species-facts.json";
 import statedDiet from "../../src/data/species-diet.json";
+import speciesSize from "../../src/data/species-size.json";
 import { referenceFileSchema, type ReferenceFile } from "../../src/lib/references/schema";
 
 const REFS = path.join(process.cwd(), "src", "data", "species-references.json");
@@ -50,6 +52,7 @@ type Traits = {
 const CATALOGUE = speciesTraitsData as unknown as Record<string, Traits>;
 const FACTS = speciesFacts as Record<string, Partial<Record<"depth" | "size" | "habitat" | "behaviour", { text: string }>>>;
 const DIETS = statedDiet as Record<string, { eats: { text: string }[]; eatenBy: { text: string }[] }>;
+const SIZES = speciesSize as Record<string, { typical?: { stated: string }; max?: { stated: string } }>;
 
 /** Food-web nodes are named by common name; map them back to the catalogue. */
 const BY_COMMON = new Map<string, string>();
@@ -133,6 +136,12 @@ async function main() {
     d.eatenBy.forEach((b, i) => push(sci, "diet bullet", `diet:eatenBy:${i}`, `eaten by: ${b.text}`));
   }
 
+  // --- the size figures the strip draws
+  for (const [sci, z] of Object.entries(SIZES)) {
+    if (z.typical) push(sci, "true size", "size:typical", `usual size: ${z.typical.stated}`);
+    if (z.max) push(sci, "true size", "size:max", `maximum: ${z.max.stated}`);
+  }
+
   // --- gaps: what the page does NOT say, which an audit of claims alone hides
   const gapRows: { species: string; commonName: string; missing: string }[] = [];
   for (const [sci, t] of Object.entries(CATALOGUE)) {
@@ -143,6 +152,7 @@ async function main() {
     }
     if (!(DIETS[sci]?.eats?.length)) missing.push("eats");
     if (!(DIETS[sci]?.eatenBy?.length)) missing.push("eatenBy");
+    if (!SIZES[sci]) missing.push("true size");
     if (missing.length) gapRows.push({ species: sci, commonName: t.commonName, missing: missing.join(", ") });
   }
 
@@ -183,7 +193,7 @@ async function main() {
   // page perfectly, so the gaps are reported right beside it.
   const gapTally = gapRows.reduce((a, g) => a + g.missing.split(", ").length, 0);
   console.log(
-    `Coverage: ${gapRows.length} species have an unfilled surface (${gapTally} of ${Object.keys(CATALOGUE).length * 6} possible).`,
+    `Coverage: ${gapRows.length} species have an unfilled surface (${gapTally} of ${Object.keys(CATALOGUE).length * 7} possible).`,
   );
   if (SHOW_QUEUE && gapRows.length) {
     console.log("\nUnfilled surfaces:\n");
@@ -192,7 +202,7 @@ async function main() {
 
   if (SHOW_QUEUE) {
     // Teaching text first: it is what a user reads and acts on.
-    const order = ["diagnostic mark", "field note", "fact tile", "diet bullet"];
+    const order = ["diagnostic mark", "field note", "fact tile", "true size", "diet bullet"];
     const queue = rows
       .filter((r) => r.state === "unbound")
       .sort((a, b) => order.indexOf(a.surface) - order.indexOf(b.surface) || a.species.localeCompare(b.species));

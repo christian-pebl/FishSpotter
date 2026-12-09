@@ -131,6 +131,7 @@ export const SUB_SPLITS: Partial<Record<ShapeClass, SubSplit>> = {
       { value: "saucer", label: "Saucer, short tentacles" },
       { value: "frilly-arms", label: "Solid bell, frilly arms" },
       { value: "trailing-mass", label: "Long trailing tentacles" },
+      { value: "comb-jelly", label: "Clear ball, shimmering combs" },
     ],
   },
   urchin: {
