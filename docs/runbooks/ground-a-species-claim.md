@@ -114,6 +114,16 @@ with no entry shows no strip; the list of such species is pinned in that test.
 4. Set `claimSupported: true` **only** if you read the passage and it carries
    the claim.
 5. `npm run refs:verify` then `npm test src/lib/references`.
+6. If `refs:verify` cannot settle the source (the publisher refuses automated
+   requests, or Crossref holds no abstract), read it in a real browser and save
+   the text you read to `.refs-cache/text/<id>.txt`, with every character
+   outside `a-zA-Z0-9._-` in the id replaced by `_` (`safeName`). Then run
+   `npx tsx --env-file=.env.local scripts/refs/confirm-by-document.ts` to see
+   what it would confirm, and again with `--write`. Its status says the subject
+   was confirmed against the copy read, never against the live page. On 8 Dec
+   2026 The Wildlife Trusts' lobster page answered 403 to scripted fetches
+   and went in this way. For FAO catalogues, link the `/4/<doc>/<part>.pdf`
+   form: the `/3/` part links returned an HTML page, not the PDF.
 
 ## What is deliberately not sourced this way
 
