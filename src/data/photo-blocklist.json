@@ -6564,6 +6564,10 @@
     "https://www.inaturalist.org/observations/99691798": {
       "reason": "dead",
       "scientificName": "Gadus morhua"
+    },
+    "http://www.inaturalist.org/observations/1408805": {
+      "reason": "wrong-subject",
+      "scientificName": "Loligo forbesii"
     }
   }
 }

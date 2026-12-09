@@ -18214,36 +18214,6 @@
           ],
           "claimSupported": true
         },
-        "mark:cmpzcw17c000e7i6oyry85kag": {
-          "sourceIds": [
-            "habitas:S26720",
-            "seasearch:necora-puber"
-          ],
-          "support": [
-            {
-              "sourceId": "habitas:S26720",
-              "locator": "Description",
-              "quote": "Fifth pair of legs are modified to paddles to allow this crab to swim, the paddles have a distinctive lined pattern.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "habitas:S26720",
-              "locator": "Key Identification Features",
-              "quote": "Fifth pair of legs flattened to paddles bearing distinctive pattern.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "seasearch:necora-puber",
-              "locator": "p.1 Description",
-              "quote": "they are often observed in a fighting stance with the claws and swimming legs raised advancing towards divers",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            }
-          ],
-          "claimSupported": true
-        },
         "trait:habitat": {
           "sourceIds": [
             "marlin:1181",
@@ -27012,72 +26982,6 @@
           ],
           "claimSupported": true
         },
-        "mark:cmpyls4kt000c7isoovnlo8lt": {
-          "sourceIds": [
-            "marlin:2090",
-            "adw:Cyanea-capillata"
-          ],
-          "support": [
-            {
-              "sourceId": "marlin:2090",
-              "locator": "Summary > Identifying features",
-              "quote": "Usually yellow brown or red in colour.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "marlin:2090",
-              "locator": "Summary > Description",
-              "quote": "Cyanea capillata has a saucer-shaped bell (the umbrella) with a uniform thickness until thinning dramatically around the edges. Usually yellowish brown or reddish in colour.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "adw:Cyanea-capillata",
-              "locator": "Physical Description",
-              "quote": "The bell may be pink to reddish-gold or brownish-violet.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "adw:Cyanea-capillata",
-              "locator": "Physical Description",
-              "quote": "This member of the giant jellyfish has a hemispherical bell with scalloped edges.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            }
-          ],
-          "claimSupported": true
-        },
-        "mark:cmpyls4kt000d7iso3mmey64z": {
-          "sourceIds": [
-            "marlin:2090"
-          ],
-          "support": [
-            {
-              "sourceId": "marlin:2090",
-              "locator": "Summary > Description",
-              "quote": "Cyanea capillata is one of the largest species of jellyfish and is commonly referred to as Lions mane jellyfish due to the highly distinguishable mass of long, thin, hair-like tentacles.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "marlin:2090",
-              "locator": "Summary > Identifying features",
-              "quote": "It is easily distinguished by a mass of long, hair-like tentacles.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "marlin:2090",
-              "locator": "Summary > Description",
-              "quote": "The margin of the bell bears hollow tentacles, arranged in eight groups with 70 to 150 or more tentacles in each.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            }
-          ],
-          "claimSupported": true
-        },
         "trait:habitat": {
           "sourceIds": [
             "marlin:2090",
@@ -27851,29 +27755,6 @@
               "sourceId": "wildlife-trusts:blue-jellyfish",
               "locator": "About",
               "quote": "Like many of the jellyfish species, this animal does sting, so if you find one on the beach it's best not to handle it.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            }
-          ],
-          "claimSupported": true
-        },
-        "mark:cmpyls52d000e7isoyapb9keg": {
-          "sourceIds": [
-            "marlin:2025",
-            "wildlife-trusts:blue-jellyfish"
-          ],
-          "support": [
-            {
-              "sourceId": "marlin:2025",
-              "locator": "Identifying features",
-              "quote": "Umbrella or saucer shaped. Uniformly fairly thick jelly, that thins suddenly at the bell margin.",
-              "readBy": "claim-verification-sweep",
-              "readOn": "2026-08-29"
-            },
-            {
-              "sourceId": "wildlife-trusts:blue-jellyfish",
-              "locator": "How to identify",
-              "quote": "A typical looking jellyfish, with a dome-shaped bell and stinging tentacles trailing underneath. The bell colour depends on maturity and can vary from pale yellow to purple.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
             }

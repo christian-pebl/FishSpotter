@@ -541,13 +541,15 @@
     ],
     "Majoidea": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/199155354/medium.jpg",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/199155354/square.jpg",
-        "attribution": "(c) Ian Manning, some rights reserved (CC BY)",
-        "sourceUrl": "https://www.inaturalist.org/observations/117902959",
-        "license": "cc-by",
-        "lifeStage": "adult",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175950741/medium.jpg",
+        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/175950741/square.jpg",
+        "attribution": "(c) Hunter Stevens, some rights reserved (CC BY-NC)",
+        "sourceUrl": "https://www.inaturalist.org/observations/104937183",
+        "license": "cc-by-nc",
+        "lifeStage": null,
         "sex": null,
+        "width": 2048,
+        "height": 1536,
         "ordering": 1
       }
     ],
@@ -591,11 +593,11 @@
     ],
     "Loligo forbesii": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532577319/medium.jpg",
+        "url": "https://www.artsobservasjoner.no/MediaLibrary/2023/4/6300d281-1a76-49da-8401-74e976c5c67b_image.jpg",
         "thumbUrl": null,
-        "attribution": "(c) Ana Santos, CC BY-NC via iNaturalist",
-        "sourceUrl": "https://www.inaturalist.org/observations/295816201",
-        "license": "cc-by-nc",
+        "attribution": "(c) Snorre Bakke, CC BY 4.0",
+        "sourceUrl": "https://www.gbif.org/occurrence/4079895549",
+        "license": "cc-by",
         "lifeStage": "adult",
         "sex": null,
         "ordering": 1
@@ -611,11 +613,11 @@
         "ordering": 5
       },
       {
-        "url": "https://www.artsobservasjoner.no/MediaLibrary/2023/4/6300d281-1a76-49da-8401-74e976c5c67b_image.jpg",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532577319/medium.jpg",
         "thumbUrl": null,
-        "attribution": "(c) Snorre Bakke, CC BY 4.0",
-        "sourceUrl": "https://www.gbif.org/occurrence/4079895549",
-        "license": "cc-by",
+        "attribution": "(c) Ana Santos, CC BY-NC via iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/observations/295816201",
+        "license": "cc-by-nc",
         "lifeStage": "adult",
         "sex": null,
         "ordering": 6
@@ -655,6 +657,18 @@
         "lifeStage": "adult",
         "sex": null,
         "ordering": 1
+      },
+      {
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/672307667/medium.jpg",
+        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/672307667/square.jpg",
+        "attribution": "(c) Tony Gilbert, some rights reserved (CC BY-NC)",
+        "sourceUrl": "https://www.inaturalist.org/observations/368113358",
+        "license": "cc-by-nc",
+        "lifeStage": null,
+        "sex": null,
+        "width": 1200,
+        "height": 800,
+        "ordering": 13
       }
     ],
     "Octopus vulgaris": [
@@ -759,13 +773,15 @@
     ],
     "Steromphala umbilicalis": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/393785471/medium.jpeg",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/393785471/square.jpeg",
-        "attribution": "(c) Alex Press, some rights reserved (CC BY)",
-        "sourceUrl": "https://www.inaturalist.org/observations/222317579",
-        "license": "cc-by",
-        "lifeStage": "adult",
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484458772/medium.jpeg",
+        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/484458772/square.jpeg",
+        "attribution": "(c) Charcos Companhia, some rights reserved (CC BY-NC)",
+        "sourceUrl": "https://www.inaturalist.org/observations/269439660",
+        "license": "cc-by-nc",
+        "lifeStage": null,
         "sex": null,
+        "width": 2048,
+        "height": 2048,
         "ordering": 1
       }
     ],
@@ -871,13 +887,15 @@
     ],
     "Gadus morhua": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/221921431/medium.jpg",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/221921431/square.jpg",
-        "attribution": "(c) Hunter Stevens, some rights reserved (CC BY-NC)",
-        "sourceUrl": "https://www.inaturalist.org/observations/130487742",
-        "license": "cc-by-nc",
-        "lifeStage": "adult",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG/1280px-Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG/500px-Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG",
+        "attribution": "Hans-Petter Fjeld, CC BY-SA 2.5 via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gadus_morhua_Cod-2b-Atlanterhavsparken-Norway.JPG",
+        "license": "cc-by-sa",
+        "lifeStage": null,
         "sex": null,
+        "width": 1280,
+        "height": 701,
         "ordering": 1
       }
     ],
@@ -1390,13 +1408,15 @@
     },
     "Pollachius pollachius": [
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448420368/medium.png",
-        "thumbUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/448420368/square.png",
-        "attribution": "(c) celticdeep, CC BY via iNaturalist",
-        "sourceUrl": "https://www.inaturalist.org/observations/250697031",
-        "license": "cc-by",
-        "lifeStage": "adult",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Pollachius_pollachius_aquarium.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Pollachius_pollachius_aquarium.jpg/960px-Pollachius_pollachius_aquarium.jpg",
+        "attribution": "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0, CC BY-SA 3.0 via Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pollachius_pollachius_aquarium.jpg",
+        "license": "cc-by-sa",
+        "lifeStage": null,
         "sex": null,
+        "width": 1000,
+        "height": 664,
         "ordering": 1
       }
     ],
