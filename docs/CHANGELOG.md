@@ -2983,12 +2983,60 @@ Tests: the hook (five cases, three of which fail on the old effect), the stats r
 
 Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six cases, all of which fail on the old route), and a real-Postgres roundup case with null and rated rows mixed.
 
+## 8 Dec 2026: the non-fish type tiles score as their shape class (#237)
+
+- **The "It's just a ..." tiles now map to their shape class.** They save their on-screen noun ("Snail / slug", "Sea Urchin", "cephalopod", "bird or seal"), and `buildShapeClassByForm` mapped none of them, so the 8 Dec analytics review counted 17 live answers as unmatched. The gate labels live in `src/lib/idguide/shape-class-labels.ts`, which the gate, `FeedCard` and the matcher all read, so a renamed tile cannot drift from the matcher again.
+- **No visible behaviour changes.** The map only moves `points`, in `matchAnswer` (no caller since Pebbles) and the admin reference editor (which keeps only `isCorrect`). Consensus grouping does not use it, and a test pins that "Sea Urchin" and "urchin" stay separate camps.
+
+## 8 Dec 2026: the analytics tools say what they measure (#238)
+
+- **The confusion matrix anchors each clip on its community leader by default** and pairs the answers that lost to it. The old reference view is behind `--reference`. It used to read `isCorrect = false` as "missed the reference" (since Pebbles it means "missed the leader") and skipped the 69 blank-reference clips.
+- **The roundup adds three fields and keeps every old key**, so `/api/metrics/summary`, `/admin/metrics` and the metrics skill keep working. `community.liveClipsWithConsensus` and `community.liveClipsEligibleForConsensus` count clips, where `consensusReached` counts ConsensusEvent rows (it read 143 against 141 eligible). `learning.leaderAgreementRate` names what `consensusAccuracy` measures. Two new caveats say which field to quote, and the `/admin/metrics` card reads "Agreement with leader" (its URL key stays `accuracy`).
+
+## 8 Dec 2026: returning spotters are asked back at a win (#239)
+
+- **The new-clip alert is offered once, at a win** (a First Sighting or a spotter's fifth ID), and only to an account the new-clip cron could mail: not a guest, a verified email, 13 or over, not already opted in. The box starts unticked and closing it never asks again on that device. A species unlock was not used as the moment, because unlocks settle later in the consensus cron.
+- **Clips added since the spotter's last visit carry a "New since last visit" marker** and lead the unanswered part of the feed. The last visit is read from the spotter's own answer times (the last answer before a gap of more than 2 hours), so there is no schema change.
+- This answers the 8 Dec analytics review, which found the 30-day active figure had fallen from 85 to 34, 78% of spotters were active on one day only, and 1 of 298 accounts had opted into alerts.
+
+## 8 Dec 2026: a newcomer's feed opens with five easy wins (#240)
+
+- **Until a spotter has five IDs, the feed leads with the clearest settled clips**, one per species. A clip qualifies when its leader has at least 3 spotters and 75% of the clip's spotters and resolves to a catalogue species. Clips rank by the Wilson lower bound on that share, and five are drawn per spotter from the eight clearest species. It is one grouped Answer query, cached for ten minutes. Filtered feeds are left alone, and the first-run tour clip still comes first.
+- **A chip reads "2 of 5 spotted"** and counts Pebble awards, so a re-guess does not move it. At five it shows "First 5 spotted" for six seconds.
+- This answers the 8 Dec analytics review: 44 spotters made one ID and never came back, and 108 left after four or fewer. `difficultyScore` is seeded from apparent organism size, not from how people do on a clip, so about 3 in 10 opening cards could be medium or hard.
+- Verified live, signed out: for two fixed `fs.anon_seed` cookies, the first five clips on `/feed` were exactly the picks computed from production data (29 qualifying clips on 8 Dec).
+
+## 8 Dec 2026: the feed's notices sit under the header (#241)
+
+- **The "2 of 5 spotted" chip and the "N new clips" banner moved into the row under the header** (`src/lib/feed-notice-row.ts`, 3.75rem below the safe area). On a phone the transparent header had drawn its menu button and logo over both. A notice says how much of the row it holds through `--fs-notice-left` and `--fs-notice-right` on `<html>`, set before paint, so cards read it in CSS without re-rendering.
+- The "New since last visit" marker and the picture controls step down below whichever notice is showing, and the banner steps aside while the Spot It panel is open.
+- Found while checking #239 and #240 signed in, on a local production build against a throwaway database.
+
+## 8 Dec 2026: spotters who cannot comment can flag a clip to PEBL privately (#245)
+
+- **Guests, under-13s and accounts not yet asked their age see "Tell PEBL privately"** where the comment composer turns them away. It offers four reason chips (the species isn't in the list, too unclear to call, the trail follows the wrong animal, juvenile or different life stage), and one tap sends. There is no text box. `offersPrivateFlag` is exactly the set `canPost` refuses for who they are, and a test sweeps every age band and guest state to prove the two agree.
+- **A `ClipFlag` row holds the clip, the reason and triage fields, and no userId.** `POST /api/clip-flags` reads the session only to check that the sender cannot comment and has answered the clip, with a per-account limit of 20 an hour.
+- **Staff see flags in `/admin/comments` under "Private flags"**, grouped by clip and reason. Resolved and Dismiss close a whole group, each group names the tool that fixes it, and open flags count in the Feedback badge. `docs/compliance/children.md` has a row for it.
+- The table was pushed to production before merge, with RLS on and no policies (checked). The signed-in flow was verified on a local throwaway database only.
+
 ## 8 Dec 2026: sea gooseberry and long-legged spider crab onboarded
 
 - **Two new catalogue species, 75 in all.** The sea gooseberry (*Pleurobrachia pileus*) sits under Jellyfish with a new `comb-jelly` bell form and tile ("Clear ball, shimmering combs", PhyloPic CC0 silhouette). Its first mark says it is a comb jelly, not a true jellyfish, and that it does not sting, because the guide shows the field note only for species with no marks. The long-legged spider crab is a genus-level entry, `Macropodia`, pinned to *Macropodia rostrata* by `fetchName`, because MarLIN says the species are told apart by the spines on the upper shell, which a clip cannot show. It joins the spider tile.
 - **Onboarded on production**: photos, a 10-photo gallery each (checked by eye on a contact sheet), three draft marks each placed by Gemini and checked by eye, image metadata and aliases. Every rendered claim is bound to a read passage. Sources are MarLIN 2050, 1971 and 2108, the NI Marine Biodiversity Data Portal, Naturalis, Snorkel Scotland and VIMS, all link-verified on 8 Dec.
 - **`refs:resolve` no longer matches a congener's page for a genus entry.** For a `fetchName` entry it used the catalogue key ("Macropodia") as a name, so any *Macropodia* page title passed the identity test. That bound the slender spider crab's MarLIN page as "Long-legged Spider Crab (Macropodia rostrata)". It now uses only the pinned species and its synonyms.
 - **Photos on `thumb.wikimedia.org` load.** Wikimedia's API began returning thumbnails on that host in Nov 2026. The CSP allowed only `upload.wikimedia.org`, so 7 European lobster photos and 1 sea gooseberry photo showed as broken tiles. The host is now in the CSP, the 500 px resize and the cookie-free load, and in `check:photos`' slow lane.
+
+## 8 Dec 2026: comparison marks for the four crabs spotters confuse (#247)
+
+- **One new mark each on velvet, harbour, shore and edible crab**, naming what separates it from the crab it is mistaken for. They are "Toothed brow" (velvet), "Three-lobed brow" (harbour), "Green, orange or red" (shore) and "Spine-tipped legs" (edible). All four were approved in the 9 Dec review of every ring.
+- **Chosen from live data.** Of 31 settled crab clips, 6 are contested by `isContested`, and every one is a split between these four species. The brief had said 12.
+- Every sentence is bound to MarLIN 1175, 1179, 1181 and 1497 and the NI Marine Biodiversity Data Portal velvet crab account, and all 13 quotes were checked verbatim against their pages. Verified live, signed out: all four marks are served and cited.
+
+## 8 Dec 2026: certified fish spotter badge (#244)
+
+- **A "Certified fish spotter" pill on the profile** for spotters whose calls the community keeps arriving at on its own. A spotter holds it with at least 10 species learned (`UnlockedSpecies`), 20 settled clips called and 65% agreement with the leader. Christian signed off the thresholds on 8 Dec. Nothing new is stored.
+- **Agreement is measured independently.** Each clip is re-settled without the spotter's own answer, with the same `groupPendingAnswers` and `pickLeaderGroup` the rescore cron pays on. A clip that settles only with their help counts neither way, and three accounts cannot certify one another. Independent agreement ran about five points below plain agreement for the most active spotters.
+- Read only against production on 8 Dec, 7 of the 248 spotters with an answer qualified, 4 of whom may be named in public. Verified live, signed out: 4 of the top 50 public profiles show the pill, and none shows the checklist or the agreement rate. The numbered certificates (#252) build on it.
 
 ## 8 Dec 2026: crab mark fixes and the European lobster grounded
 
