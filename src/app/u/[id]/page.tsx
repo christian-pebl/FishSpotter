@@ -12,6 +12,7 @@ import { BackToFeed } from "@/components/BackToFeed";
 import { SpeciesCollection } from "@/components/species/SpeciesCollection";
 import { SpotterRecord } from "@/components/profile/SpotterRecord";
 import { CertifiedBadge, CertifiedProgress } from "@/components/profile/CertifiedSpotter";
+import { CertificateCard } from "@/components/profile/CertificateSeal";
 import { readSpotterRecord } from "@/lib/spotter-record";
 import { canBePubliclyNamed } from "@/lib/age";
 
@@ -103,6 +104,7 @@ export default async function ProfilePage({
     allAnswerDates,
     pointsAgg,
     record,
+    certificate,
   ] =
     await Promise.all([
       prisma.answer.count({ where: { userId: id } }),
@@ -128,6 +130,15 @@ export default async function ProfilePage({
       prisma.answer.aggregate({ where: { userId: id }, _sum: { points: true } }),
       // The three-category record, and the Confirmed rate in the tile below.
       readSpotterRecord(prisma, id),
+      // A numbered certificate (src/lib/certificates.ts). Read softly: until
+      // the Certificate table exists in a database the profile still renders,
+      // just without one.
+      prisma.certificate
+        .findUnique({
+          where: { userId: id },
+          select: { number: true, scientificName: true, awardedAt: true },
+        })
+        .catch(() => null),
     ]);
 
   const streak = await readStreak(prisma, id, datesFromAnswers(allAnswerDates));
@@ -163,7 +174,7 @@ export default async function ProfilePage({
         <p className="pebl-eyebrow">Spotter profile</p>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="font-brand text-h1 text-navy-900">{displayName}</h1>
-          <CertifiedBadge status={certification} />
+          <CertifiedBadge status={certification} certificateNumber={certificate?.number ?? null} />
         </div>
         <p className="mt-1 text-xs text-navy-900/55">
           Joined {user.createdAt.toLocaleDateString()}
@@ -195,8 +206,16 @@ export default async function ProfilePage({
         )}
       </section>
 
+      {certificate && (
+        <CertificateCard
+          number={certificate.number}
+          scientificName={certificate.scientificName}
+          awardedAt={certificate.awardedAt}
+        />
+      )}
+
       {canSeeAnswers && totalAnswers > 0 && (
-        <CertifiedProgress status={certification} />
+        <CertifiedProgress status={certification} certificateNumber={certificate?.number ?? null} />
       )}
 
       <SpotterRecord record={recordForClient} />
