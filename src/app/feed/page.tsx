@@ -31,6 +31,8 @@ import { canReceiveOptionalEmail } from "@/lib/age";
 import { pinTutorialClip } from "@/lib/onboarding-clip";
 import { EASY_START_GOAL, leadWithEasyStart, pickEasyStart } from "@/lib/easy-start";
 import { loadEasyClips } from "@/lib/easy-start-pool";
+import { holdBackHardToSpot, isExperiencedSpotter } from "@/lib/hard-to-spot";
+import { loadHardToSpotIds } from "@/lib/hard-to-spot-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -165,6 +167,13 @@ export default async function FeedPage({
   //, a reasonable default since a signed-out visitor is, by definition,
   // new to this browser's session.
   const readiness = readinessFromAnsweredCount(answeredIds.size);
+  // Clips that many watch and few answer wait at the back of the unanswered
+  // queue until the spotter has made PRO_MIN_ANSWERS IDs (src/lib/hard-to-spot.ts,
+  // 9 Dec 2026). Started here so it runs alongside the easy-start lookup. A
+  // failed lookup holds nothing back.
+  const heldBackLookup = isExperiencedSpotter(answeredIds.size)
+    ? Promise.resolve([] as string[])
+    : loadHardToSpotIds().catch(() => [] as string[]);
   // On top of that ramp, a spotter's first EASY_START_GOAL clips are the
   // clearest settled ones: one species each, chosen from how strongly the crowd
   // agreed (src/lib/easy-start.ts). Not on a filtered feed, which is a
@@ -198,6 +207,7 @@ export default async function FeedPage({
   // "New" marker, and they lead the feed.
   let newClipIds = new Set<string>();
   const filtered = hasSnippetFilter(filter);
+  const heldBack = new Set(await heldBackLookup);
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
@@ -234,8 +244,10 @@ export default async function FeedPage({
     if (user) {
       // "Last visit" comes from the spotter's own answer times, so it needs no
       // stored field, and it is measured against the clips actually served.
+      // A held-back clip is not offered as new either: "new" would lead the
+      // feed with it, which is what holding it back is for.
       const fresh = newSinceLastVisit({
-        clips: snippets,
+        clips: heldBack.size ? snippets.filter((s) => !heldBack.has(s.id)) : snippets,
         answeredIds,
         answerTimes,
         user,
@@ -272,7 +284,14 @@ export default async function FeedPage({
   // front (src/lib/onboarding-clip.ts). Done before the opening cards' tracks
   // are inlined, so the clip keeps its crop anchor. If the clip is missing the
   // order is untouched and the tour falls back to shape-agnostic coaching.
-  const newFirst = leadWithNewClips(orderedSnippets, newClipIds);
+  // Held-back clips move last of all, so no earlier lead (easy start, new
+  // clips) can bring one forward. The tutorial pin below still can: the tour
+  // needs its clip.
+  const newFirst = holdBackHardToSpot(
+    leadWithNewClips(orderedSnippets, newClipIds),
+    heldBack,
+    answeredIds,
+  );
   const tourOrdered = needsTour ? pinTutorialClip(newFirst as FeedSnippetRow[]) : null;
   const tutorialClipPinned = tourOrdered?.pinned ?? false;
   const servedSnippets = tourOrdered?.rows ?? newFirst;
