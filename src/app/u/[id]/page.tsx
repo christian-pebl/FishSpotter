@@ -12,7 +12,7 @@ import { BackToFeed } from "@/components/BackToFeed";
 import { SpeciesCollection } from "@/components/species/SpeciesCollection";
 import { SpotterRecord } from "@/components/profile/SpotterRecord";
 import { CertifiedBadge, CertifiedProgress } from "@/components/profile/CertifiedSpotter";
-import { CertificateCard } from "@/components/profile/CertificateSeal";
+import { CertificateCard } from "@/components/profile/CertificateCard";
 import { readSpotterRecord } from "@/lib/spotter-record";
 import { canBePubliclyNamed } from "@/lib/age";
 

@@ -10,6 +10,7 @@ import { VerificationBanner } from "@/components/VerificationBanner";
 import { GuestGate } from "@/components/guest/GuestGate";
 import { GuestSavePrompt } from "@/components/guest/GuestSavePrompt";
 import { PrizeWonNotice } from "@/components/PrizeWonNotice";
+import { CertificateNotice } from "@/components/CertificateNotice";
 import { NewClipsAlertPrompt } from "@/components/feed/NewClipsAlertPrompt";
 import { orderFeed } from "@/lib/feed-ordering";
 import { readinessFromAnsweredCount } from "@/lib/difficulty";
@@ -370,6 +371,7 @@ export default async function FeedPage({
       <GuestGate />
       <GuestSavePrompt />
       <PrizeWonNotice />
+      <CertificateNotice />
       {session?.user?.id && (
         <NewClipsAlertPrompt eligible={newClipsPromptEligible} userId={session.user.id} />
       )}
