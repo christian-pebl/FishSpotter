@@ -264,6 +264,27 @@ export const SILHOUETTE_OVERRIDES: Record<string, string> = {
   Majoidea: "/silhouettes/crab.svg",
 };
 
+/**
+ * The lengths a scale bar may take. A round number reads at a glance; "10 cm"
+ * is a ruler, "13.7 cm" is a puzzle.
+ */
+export const SCALE_STEPS_CM = [1, 2, 5, 10, 20, 50, 100, 200, 500] as const;
+
+/** The longest share of the strip a scale bar may cover. */
+export const SCALE_BAR_MAX_SHARE = 0.4;
+
+/**
+ * The longest round length that fits within `SCALE_BAR_MAX_SHARE` of the
+ * strip. The bar is drawn in a band of its own under the ground line, never
+ * across the animal, so it sits in the same place on every species.
+ */
+export function scaleBarCm(stripWidthCm: number): number {
+  const limit = stripWidthCm * SCALE_BAR_MAX_SHARE;
+  let best: number = SCALE_STEPS_CM[0];
+  for (const step of SCALE_STEPS_CM) if (step <= limit) best = step;
+  return best;
+}
+
 export type StripLayout = {
   /** The whole strip, in cm. */
   widthCm: number;
@@ -283,8 +304,14 @@ export type StripLayout = {
    * mask sized and offset by these shows exactly the cropped animal.
    */
   mask: { widthPct: number; heightPct: number; leftPct: number; topPct: number };
-  /** The measured part, in strip cm, when it is only part of the animal. */
+  /**
+   * The measured part, in strip cm, when it is only part of the animal. Not
+   * drawn (a line across the animal hides it); kept so the tests can prove
+   * each calibration puts the measured part at exactly the sourced figure.
+   */
   measured: { x1: number; y1: number; x2: number; y2: number } | null;
+  /** A round-length scale bar, as a share of the strip's width. */
+  scaleBar: { lengthCm: number; widthPct: number };
   reference: { kind: "hand" | "person"; leftCm: number; topCm: number; widthCm: number; heightCm: number };
 };
 
@@ -349,6 +376,7 @@ export function layoutStrip(
       topPct: (-cy0 / (cy1 - cy0)) * 100,
     },
     measured: calibration.part ? { x1: a.x, y1: a.y, x2: b.x, y2: b.y } : null,
+    scaleBar: { lengthCm: scaleBarCm(widthCm), widthPct: (scaleBarCm(widthCm) / widthCm) * 100 },
     reference: {
       kind: reference,
       leftCm: boxW + gap,

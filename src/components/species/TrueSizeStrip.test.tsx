@@ -2,6 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { TrueSizeStrip } from "./TrueSizeStrip";
 import type { ClaimPayload, SourcePayload } from "@/lib/references/payload";
+import { SILHOUETTE_CALIBRATION, layoutStrip } from "@/lib/species-size/strip-layout";
+import { formatLength } from "@/lib/species-size/true-size";
 import type { TrueSizePayload } from "@/lib/species-size/true-size-payload";
 
 const source = (id: string): SourcePayload => ({
@@ -71,8 +73,8 @@ describe("TrueSizeStrip", () => {
     expect(screen.getByText("The usual size is total length, snout to the tip of the tail.")).toBeInTheDocument();
   });
 
-  it("marks the measured part and credits a borrowed outline", () => {
-    render(
+  it("puts a round scale bar under the drawing, draws nothing across the animal, and credits the outline", () => {
+    const { container } = render(
       <TrueSizeStrip
         commonName="Edible crab"
         trueSize={{
@@ -87,7 +89,11 @@ describe("TrueSizeStrip", () => {
         allSources={[source("marlin")]}
       />,
     );
-    expect(screen.getByText(/The dark line marks the part measured\./)).toBeInTheDocument();
+    const expected = layoutStrip(SILHOUETTE_CALIBRATION["/silhouettes/forms/broad-carapace.svg"], 15, "hand").scaleBar;
+    expect(screen.getByRole("img", { name: `Scale bar: ${formatLength(expected.lengthCm)}` })).toBeInTheDocument();
+    // The only line in the drawing is the ground; nothing crosses the shell.
+    expect(container.querySelectorAll("svg line")).toHaveLength(1);
+    expect(screen.queryByText(/dark line/)).not.toBeInTheDocument();
     expect(screen.getByText(/Outline by Jebulon, Public Domain Mark 1\.0/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "PhyloPic" })).toHaveAttribute("href", "https://www.phylopic.org/x");
   });

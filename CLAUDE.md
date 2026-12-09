@@ -451,7 +451,8 @@ claim (`npm run refs:size`); `readSizes` must read the same number back out of
 the fragment, in CI and in the binder. A silhouette is scaled by the part the
 source measures (shell, mantle, bell), calibrated per drawing in
 `strip-layout.ts`, whose test checks each calibration against the SVG's viewBox.
-Nothing is ever drawn onto a photo. Only the European lobster has no figure.
+A round scale bar sits in one fixed spot under the drawing on every species;
+nothing is drawn across the animal, and nothing is ever drawn onto a photo. Only the European lobster has no figure.
 
 **Two trust levels, deliberately separate.** `linkVerified` is machine: the URL
 resolves and the document says *in its own title* that it is about this species.

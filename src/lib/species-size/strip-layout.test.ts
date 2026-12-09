@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { HAND, PERSON, SILHOUETTE_CALIBRATION, layoutStrip } from "./strip-layout";
-import { SPECIES_SIZES } from "./true-size";
+import { HAND, PERSON, SCALE_BAR_MAX_SHARE, SCALE_STEPS_CM, SILHOUETTE_CALIBRATION, layoutStrip, scaleBarCm } from "./strip-layout";
+import { SPECIES_SIZES, drawnSize, referenceFor } from "./true-size";
 import { trueSizeSilhouetteSrc } from "./true-size-payload";
 
 const viewBoxOf = (src: string): [number, number] => {
@@ -80,6 +80,25 @@ describe("strip layout", () => {
     expect(fish.measured).toBeNull();
     const crab = layoutStrip(SILHOUETTE_CALIBRATION["/silhouettes/forms/broad-carapace.svg"], 15, "hand");
     expect(crab.measured).not.toBeNull();
+  });
+
+  it("gives every species a round scale bar that fits under its drawing", () => {
+    for (const [sci, entry] of Object.entries(SPECIES_SIZES)) {
+      const drawn = drawnSize(entry);
+      const cal = SILHOUETTE_CALIBRATION[trueSizeSilhouetteSrc(sci) ?? ""];
+      if (!drawn || !cal) continue;
+      const { scaleBar, widthCm } = layoutStrip(cal, drawn.cm, referenceFor(drawn.cm));
+      expect(SCALE_STEPS_CM, sci).toContain(scaleBar.lengthCm);
+      expect(scaleBar.lengthCm, sci).toBeLessThanOrEqual(widthCm * SCALE_BAR_MAX_SHARE);
+      expect(close(scaleBar.widthPct, (scaleBar.lengthCm / widthCm) * 100), sci).toBe(true);
+    }
+  });
+
+  it("picks the longest round length within the share", () => {
+    expect(scaleBarCm(20.7)).toBe(5);
+    expect(scaleBarCm(54.7)).toBe(20);
+    expect(scaleBarCm(303.8)).toBe(100);
+    expect(scaleBarCm(1)).toBe(1);
   });
 
   it("lays a cuttlefish flat: its mantle, upright in the drawing, runs across the strip", () => {
