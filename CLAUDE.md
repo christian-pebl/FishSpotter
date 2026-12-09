@@ -423,9 +423,9 @@ Jun 2026.
 ## Grounded species guide (provenance)
 
 Every user-facing factual claim on a species guide rests on a passage somebody
-read. The audit counts **1074 rendered claims** across the 75 catalogue species
-(294 fact tiles, 191 diagnostic-mark descriptions, 75 field notes, 397 diet
-bullets, 117 size figures) and **1074 are evidenced** (9 Dec 2026). Run
+read. The audit counts **1070 rendered claims** across the 75 catalogue species
+(294 fact tiles, 187 diagnostic-mark descriptions, 75 field notes, 397 diet
+bullets, 117 size figures) and **1070 are evidenced** (9 Dec 2026). Run
 `npm run refs:audit`.
 
 **The guide does not render the Spot It wizard's trait tokens.** Those tokens
