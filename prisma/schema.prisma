@@ -75,6 +75,10 @@ model User {
   // `prizeSendableAlertedAt`.
   prizeAlertedAt         DateTime?
   prizeSendableAlertedAt DateTime?
+  // When the spotter was shown the in-app "you've won a prize" message
+  // (src/lib/prize-ping-server.ts, 8 Dec 2026). Stamped as it is delivered, so
+  // each spotter gets it once, ever, not once per tab.
+  prizePingSeenAt        DateTime?
   isTrustSeed         Boolean              @default(false)
   trustScore          Float                @default(0)
   trustUpdatedAt      DateTime?
