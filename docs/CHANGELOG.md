@@ -3013,6 +3013,12 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 - **The seal now renders in client components.** Its artwork data moved to `src/lib/certificate-art.ts` and the profile section to `CertificateCard.tsx`, so the message does not pull the award logic or the species catalogue into the browser.
 - **Needs `npm run db:push` for the `seenAt` column.** Until then the endpoint answers "no message" and nothing else changes.
 
+## 9 Dec 2026: hard-to-spot clips wait for experienced spotters
+
+- **Clips that many people watch but few answer now go to the back of the queue for newer spotters.** Christian asked for it on 9 Dec: they are harder to spot and are for experienced spotters, so they should not come up early. `src/lib/hard-to-spot.ts` picks them from data, never from a list of ids: at least 15 distinct viewers (consented `clip_view` events) and answers from 15% of them or fewer. On production that day it picked 4 of 165 live clips, the same ones the 8 Dec analytics review named; a typical clip with 15 or more viewers is answered by 47%.
+- **Below 20 IDs they sit behind every other unanswered clip, ahead of the answered ones.** They are never removed, so the end-of-feed card stays true, and they are not marked or led as new. From 20 IDs (31 of 248 spotters that day) the feed orders them like any other clip. The tour can still pin its tutorial clip first.
+- **The lookup is cached for ten minutes** (`src/lib/hard-to-spot-pool.ts`, like the easy-start pool) and holds nothing back if it fails. A clip leaves the set by itself once enough people answer it.
+
 ## 9 Dec 2026: the expert review of every diagnostic ring is applied
 
 - **Christian reviewed all 191 rings on the reference photos, one by one, on a review page built for it.** 187 are approved: 50 as they were, 122 moved or resized onto the feature they name, and 15 placed on a better photo. 4 are removed, with their source claims: two duplicate Lion's Mane rings ("Yellow-brown to red bell", "Mane of fine tentacles"), the Blue jellyfish "Domed, saucer-shaped bell" and the Velvet crab "Paddle-shaped rear legs". The ring positions and removals are database rows, written by a one-off script with every touched row backed up first; this commit carries the parts that live in code.
