@@ -1,9 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
-import { MarinePattern } from "@/components/MarinePattern";
-import { CATALOGUE } from "@/lib/idguide/catalogue";
-import { artFor, formatCertificateNumber } from "@/lib/certificates";
-import { speciesSlug } from "@/lib/species-slug";
+import { artFor, formatCertificateNumber } from "@/lib/certificate-art";
 
 /**
  * The numbered Certified Fish Spotter certificate (src/lib/certificates.ts).
@@ -16,8 +12,9 @@ import { speciesSlug } from "@/lib/species-slug";
  * CSS mask laid over the SVG (the technique MarinePattern and ShapeGate use),
  * so every silhouette, hand-drawn or catalogue, takes the same teal.
  *
- * `CertificateCard` is the profile section around it. Server components: no
- * client JavaScript.
+ * No hooks and no catalogue import, so it renders on the server (the profile's
+ * CertificateCard) and in client components (CertificateNotice) alike. The
+ * caller passes the species' common name for the accessible label.
  */
 
 const VIEW_W = 240;
@@ -57,15 +54,19 @@ function SealSilhouette({ scientificName }: { scientificName: string }) {
 export function CertificateSeal({
   number,
   scientificName,
+  commonName,
+  idPrefix = "certificate",
   className = "",
 }: {
   number: number;
   scientificName: string;
+  commonName: string;
+  /** Keeps the SVG's internal ids unique when two seals share a page. */
+  idPrefix?: string;
   className?: string;
 }) {
   const no = formatCertificateNumber(number);
-  const id = `certificate-${no}`;
-  const common = CATALOGUE[scientificName]?.commonName ?? scientificName;
+  const id = `${idPrefix}-${no}`;
   const tail = (side: "left" | "right") => {
     const flip = side === "right" ? `matrix(-1 0 0 1 ${VIEW_W} 0)` : undefined;
     return (
@@ -89,7 +90,7 @@ export function CertificateSeal({
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         className="block h-full w-full"
         role="img"
-        aria-label={`Certified fish spotter seal, certificate number ${number}, ${common}`}
+        aria-label={`Certified fish spotter seal, certificate number ${number}, ${commonName}`}
       >
         <defs>
           <path id={`${id}-arc`} d="M61 96 A59 59 0 0 1 179 96" />
@@ -143,60 +144,5 @@ export function CertificateSeal({
       </svg>
       <SealSilhouette scientificName={scientificName} />
     </div>
-  );
-}
-
-export function CertificateCard({
-  number,
-  scientificName,
-  awardedAt,
-}: {
-  number: number;
-  scientificName: string;
-  awardedAt: Date;
-}) {
-  const no = formatCertificateNumber(number);
-  const species = CATALOGUE[scientificName];
-  const common = species?.commonName ?? scientificName;
-  const awarded = awardedAt.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  return (
-    <section
-      className="pebl-surface shrink-0 overflow-hidden rounded-card"
-      aria-labelledby="certificate-heading"
-    >
-      <div className="flex flex-col sm:flex-row">
-        <div className="relative overflow-hidden bg-teal-500 px-6 py-5 sm:w-72 sm:shrink-0">
-          <MarinePattern className="text-teal-600/30" />
-          <CertificateSeal
-            number={number}
-            scientificName={scientificName}
-            className="relative mx-auto w-56 max-w-full"
-          />
-        </div>
-        <div className="flex flex-col justify-center p-6">
-          <h2 id="certificate-heading" className="pebl-eyebrow">
-            Certificate No. {no}
-          </h2>
-          <p className="mt-2 font-brand text-h3 text-navy-900">
-            {species ? (
-              <Link href={`/species/${speciesSlug(scientificName)}`} className="hover:text-teal-700">
-                {common}
-              </Link>
-            ) : (
-              common
-            )}
-          </p>
-          <p className="text-sm italic text-navy-600">{scientificName}</p>
-          <p className="mt-3 text-sm leading-6 text-navy-900/70">
-            Certified fish spotter number {number}. Every certificate carries its own species.
-          </p>
-          <p className="mt-1 text-xs text-navy-900/55">Awarded {awarded}</p>
-        </div>
-      </div>
-    </section>
   );
 }
