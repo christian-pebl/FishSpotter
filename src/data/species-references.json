@@ -5265,6 +5265,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Pleuronectes-platessa"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Pleuronectes-platessa",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 100.0 cm SL male/unsexed; (Ref. 4705 ); common length : 40.0 cm TL male/unsexed; (Ref. 3397 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2172"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2172",
+              "locator": "Description",
+              "quote": "The usual size limit is about 50-60 cm but exceptional specimens can reach 90 cm (although rare due to fishing pressure).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -5590,6 +5620,36 @@
               "quote": "Organisms Preying on Limanda limanda ... Rajidae Amblyraja radiata ... Squalidae Squalus acanthias",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2174"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2174",
+              "locator": "Description",
+              "quote": "Most dab reach only 25 cm long but individuals up to 42 cm have been found.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2174"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2174",
+              "locator": "Description",
+              "quote": "Most dab reach only 25 cm long but individuals up to 42 cm have been found.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -5978,6 +6038,36 @@
               "quote": "They estimated that 18% of pollack, 10% of hake and 59% of monkfish landings ... were depredated by seals.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Pollachius-pollachius"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Pollachius-pollachius",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 130 cm TL male/unsexed; (Ref. 1371 ); common length : 75.0 cm TL male/unsexed; (Ref. 1371 ); max. published weight: 18.1 kg (Ref. 40637 ); max. reported age: 8 years (Ref. 1371 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:9"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:9",
+              "locator": "Identifying features",
+              "quote": "Large fish up to 130 cm in length and 14 kg in weight.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -6438,6 +6528,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Pollachius-virens"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Pollachius-virens",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 130 cm TL male/unsexed; (Ref. 1371 ); common length : 60.0 cm TL male/unsexed; (Ref. 4645 ); max. published weight: 32.0 kg (Ref. 7251 ); max. reported age: 25 years (Ref. 1371 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:84"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:84",
+              "locator": "Identifying features",
+              "quote": "Compressed body up to 1.2 m in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -6892,6 +7012,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1876"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1876",
+              "locator": "Description",
+              "quote": "Adults are between 20-30 cm long, sometimes reaching a maximum of 45 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1876"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1876",
+              "locator": "Description",
+              "quote": "Adults are between 20-30 cm long, sometimes reaching a maximum of 45 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -7216,6 +7366,36 @@
               "quote": "bony fish Merlangius merlangus (not available) juv./adults",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Merlangius-merlangus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Merlangius-merlangus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 91.5 cm TL male/unsexed; (Ref. 106276 ); common length : 23.5 cm TL male/unsexed; (Ref. 1371 ); max. published weight: 3.1 kg (Ref. 40637 ); max. reported age: 20 years (Ref. 35388 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fishbase:Merlangius-merlangus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Merlangius-merlangus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 91.5 cm TL male/unsexed; (Ref. 106276 ); common length : 23.5 cm TL male/unsexed; (Ref. 1371 ); max. published weight: 3.1 kg (Ref. 40637 ); max. reported age: 20 years (Ref. 35388 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -7600,6 +7780,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1739"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1739",
+              "locator": "Identifying features",
+              "quote": "Maximum length 50 cm but usually about 30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1739"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1739",
+              "locator": "Identifying features",
+              "quote": "Maximum length 50 cm but usually about 30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -7894,6 +8104,36 @@
               "quote": "Cuckoo wrasse 0 0 0 2 0 0 5 7",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Labrus-mixtus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Labrus-mixtus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 40.0 cm SL male/unsexed; (Ref. 3397 ); 30.0 cm TL (female); common length : 30.0 cm SL male/unsexed; (Ref. 4742 ); max. reported age: 20 years (Ref. 35388 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1670"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1670",
+              "locator": "Identifying features",
+              "quote": "Male up to 35 cm in length, female up to 30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -8297,6 +8537,36 @@
               "quote": "It feeds on gobies, sandeels, whiting, and wrasses, but can also prey on some flatfish.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1658"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1658",
+              "locator": "Description",
+              "quote": "Body deep and compressed sideways with a single long dorsal fin. Maximum length 25 cm but usually less than 15 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1658"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1658",
+              "locator": "Description",
+              "quote": "Body deep and compressed sideways with a single long dorsal fin. Maximum length 25 cm but usually less than 15 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -8736,6 +9006,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1527"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1527",
+              "locator": "Description",
+              "quote": "Adults are usually 10-12 cm in length, but may reach 18 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1527"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1527",
+              "locator": "Description",
+              "quote": "Adults are usually 10-12 cm in length, but may reach 18 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -9171,6 +9471,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2126"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2126",
+              "locator": "Description",
+              "quote": "Conger eels can grow to 2.75 m in length but are more commonly seen at around 2 m long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2126"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2126",
+              "locator": "Description",
+              "quote": "Conger eels can grow to 2.75 m in length but are more commonly seen at around 2 m long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -9515,6 +9845,21 @@
               "quote": "In winter and spring, in shallow coastal waters, eel, eelpout (Zoarces viviparus), three-spined stickleback, gobies (Gobiidae), sandsmelt, butterfish (Pholis gunnellus), and cottids are taken.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2080"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2080",
+              "locator": "Description",
+              "quote": "Pholis gunnellus has an elongate, laterally compressed body up to 25 cm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -9903,6 +10248,21 @@
               "quote": "Table 12.3. List of identified prey types and species from Loligo forbesii stomach contents ... Gobiusculus flavescens (two-spot- ... ted goby)8",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1871"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1871",
+              "locator": "Identifying features",
+              "quote": "Small and slender, up to 6 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -10304,6 +10664,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1202"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1202",
+              "locator": "Biology review > Biology information",
+              "quote": "The common goby is small, measuring up to 64 mm on British coasts (Jones and Miller, 1966) and 53 mm in the Mediterranean (Bouchereau et al. , 1989).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -10671,6 +11046,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2129"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2129",
+              "locator": "Summary: Description",
+              "quote": "Gobius paganellus is a moderately large species of goby growing up to 12 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -11033,6 +11423,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1204"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1204",
+              "locator": "Biology information",
+              "quote": "The sand goby is a small goby, reaching a maximum of 10 cm in length. Males are generally longer than females (Quignard et al. , 1983).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -11391,6 +11796,36 @@
               "quote": "Organisms Preying on Callionymus lyra ... Phocidae Halichoerus grypus ... Phocidae Phoca vitulina ... Phocoenidae Phocoena phocoena",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Callionymus-lyra"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Callionymus-lyra",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 30.5 cm TL male/unsexed; (Ref. 59122 ); 25.0 cm TL (female); common length : 15.0 cm TL male/unsexed; (Ref. 3397 ); max. reported age: 7 years",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2078"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2078",
+              "locator": "Summary > Description",
+              "quote": "Callionymus lyra is the largest (up to 30 cm) and most common dragonet in UK waters.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -11793,6 +12228,21 @@
               "quote": "Selve kroppen har forskellige nuancer af lysebrun eller sandfarvet og er på rygsiden forsynet med brune pletter og bånd, der kan danne nogle få saddelmærker på ryggen.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fishbase:Callionymus-maculatus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Callionymus-maculatus",
+              "locator": "Size / Weight / Age",
+              "quote": "Max length : 17.0 cm TL male/unsexed; (Ref. 128593 ); max. published weight: 36.57 g (Ref. 128593 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -12233,6 +12683,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Platichthys-flesus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Platichthys-flesus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 60.0 cm TL male/unsexed; (Ref. 35388 ); common length : 50.0 cm TL male/unsexed; (Ref. 30578 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fishbase:Platichthys-flesus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Platichthys-flesus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 60.0 cm TL male/unsexed; (Ref. 35388 ); common length : 50.0 cm TL male/unsexed; (Ref. 30578 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -12605,6 +13085,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Scyliorhinus-canicula"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Scyliorhinus-canicula",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 100.0 cm TL male/unsexed; (Ref. 244 ); common length : 60.0 cm TL male/unsexed; (Ref. 4645 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1493"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1493",
+              "locator": "Identifying features",
+              "quote": "Slender shark shaped body, up to 75 cm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -12963,6 +13473,36 @@
               "quote": "Table 6.3. Prey composition of Sepia officinalis, as known from studies in the Mediterranean Sea and the Northeast Atlantic ... Mullidae Mullus surmuletus (striped red mullet)8",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Mullus-surmuletus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Mullus-surmuletus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 40.0 cm SL male/unsexed; (Ref. 3397 ); common length : 25.0 cm SL male/unsexed; (Ref. 4845 ); max. published weight: 1.0 kg (Ref. 35388 ); max. reported age: 11 years (Ref. 92286 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:81"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:81",
+              "locator": "Description",
+              "quote": "It has a moderately elongate body up to 40 cm in length. It has two well-separated dorsal fins and a forked tail. The first dorsal fin has dark markings.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -13463,6 +14003,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Trisopterus-minutus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Trisopterus-minutus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 40.0 cm TL male/unsexed; (Ref. 1371 ); common length : 20.0 cm TL male/unsexed; (Ref. 4645 ); max. reported age: 5 years (Ref. 72488 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2171"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2171",
+              "locator": "Description",
+              "quote": "Poor cod grow to a maximum length of 26 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -13920,6 +14490,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Gadus-morhua"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Gadus-morhua",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 200 cm TL male/unsexed; (Ref. 1371 ); common length : 100.0 cm TL male/unsexed; (Ref. 1371 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fishbase:Gadus-morhua"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Gadus-morhua",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 200 cm TL male/unsexed; (Ref. 1371 ); common length : 100.0 cm TL male/unsexed; (Ref. 1371 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -14264,6 +14864,36 @@
               "quote": "Organisms Preying on Chelon labrosus ... France birds shore birds Ardeidae Ardea cinerea",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Chelon-labrosus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Chelon-labrosus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 75.0 cm SL male/unsexed; (Ref. 35388 ); common length : 32.0 cm SL male/unsexed; (Ref. 7399 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:155"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:155",
+              "locator": "Summary: Description",
+              "quote": "Chelon labrosus has a cylindrical elongate body up to 70 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -14676,6 +15306,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Dicentrarchus-labrax"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Dicentrarchus-labrax",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 103 cm TL male/unsexed; (Ref. 40637 ); common length : 50.0 cm TL male/unsexed; (Ref. 6916 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2127"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2127",
+              "locator": "Identifying features",
+              "quote": "Silvery fish with large scales that grows up to 100 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -14991,6 +15651,36 @@
               "quote": "mammals seals/sea lions Otariidae Arctocephalus pusillus pusillus ... mammals whales/dolphins Phocoenidae Phocoena phocoena",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Trachurus-trachurus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Trachurus-trachurus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 70.0 cm TL male/unsexed; (Ref. 3197 ); common length : 22.0 cm FL male/unsexed; (Ref. 3397 ); max. published weight: 2.0 kg (Ref. 27584 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:97"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:97",
+              "locator": "Description",
+              "quote": "The horse mackerel Trachurus trachurus is a slender schooling species that may reach up to 60 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -15401,6 +16091,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Scomber-scombrus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Scomber-scombrus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 60.0 cm FL male/unsexed; (Ref. 35388 ); common length : 30.0 cm FL male/unsexed; (Ref. 168 ); max. published weight: 3.4 kg (Ref. 9988 ); max. reported age: 17 years (Ref. 207 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fishbase:Scomber-scombrus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Scomber-scombrus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 60.0 cm FL male/unsexed; (Ref. 35388 ); common length : 30.0 cm FL male/unsexed; (Ref. 168 ); max. published weight: 3.4 kg (Ref. 9988 ); max. reported age: 17 years (Ref. 207 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -15766,6 +16486,36 @@
               "quote": "Organisms Preying on Sprattus sprattus ... birds sea birds Laridae Rissa tridactyla ... mollusks squids/cuttlefish Loliginidae Loligo forbesi",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Sprattus-sprattus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Sprattus-sprattus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 25.1 cm SL male/unsexed; (Ref. 137577 ); common length : 12.0 cm SL male/unsexed; (Ref. 188 ); max. reported age: 6 years (Ref. 3561 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:82"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:82",
+              "locator": "Summary > Description",
+              "quote": "Sprattus sprattus grows up to 16 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -16139,6 +16889,36 @@
               "quote": "Table 2. Prey found in stomach contents of adult sea bass on the continental shelf of the Bay of Biscay, north-eastern Atlantic. ... COASTAL FISH ... Atherinidae Atherina presbyter",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fao:ecatlantic-atherinidae"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:ecatlantic-atherinidae",
+              "locator": "Atherina presbyter species account, Size (p. 2117)",
+              "quote": "Size: Up to 20 cm, usually 12 to 16 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fao:ecatlantic-atherinidae"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:ecatlantic-atherinidae",
+              "locator": "Atherina presbyter species account, Size (p. 2117)",
+              "quote": "Size: Up to 20 cm, usually 12 to 16 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -16553,6 +17333,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Taurulus-bubalis"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Taurulus-bubalis",
+              "locator": "Size / Weight / Age",
+              "quote": "Max length : 17.5 cm SL male/unsexed; (Ref. 3397 ); 25.0 cm SL (female); common length : 12.0 cm TL male/unsexed; (Ref. 3397 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2038"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2038",
+              "locator": "Summary > Description",
+              "quote": "Taurulus bubalis is a distinctive rocky shore fish up to 20 cm in length with a broad bony head that tapers to the tail.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -16929,6 +17739,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1818"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1818",
+              "locator": "Description",
+              "quote": "The shanny has a smooth, elongated body, and measures up to 16 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -17272,6 +18097,21 @@
               "quote": "Organisms Preying on Spinachia spinachia ... mammals whales/dolphins Phocoenidae Phocoena phocoena",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2081"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2081",
+              "locator": "Description",
+              "quote": "The 15 spined stickleback can be up to 25 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -17698,6 +18538,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "habitas:S26900"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:S26900",
+              "locator": "Description",
+              "quote": "A common medium-sized crab, measuring 4 - 8 cm across the carapace.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -18059,6 +18914,36 @@
               "quote": "Pereopods 2-4 of slight build, pereopod 5 with violet tinted strongly paddled dactylus.",
               "readBy": "claude session 2026-12-08 (crab comparison marks), read in full",
               "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1179"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1179",
+              "locator": "Summary > Description",
+              "quote": "It is reddish-brown in colour with very large individuals having a carapace width of up to 25 cm although individuals are typically up to 15 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1179"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1179",
+              "locator": "Summary > Description",
+              "quote": "It is reddish-brown in colour with very large individuals having a carapace width of up to 25 cm although individuals are typically up to 15 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -18574,6 +19459,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "habitas:S26720"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:S26720",
+              "locator": "Description",
+              "quote": "A lively and fast-moving swimming crab of medium size, with a carapace up to 8 cm across.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -19029,6 +19929,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1175"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1175",
+              "locator": "Summary > Description",
+              "quote": "The carapace of Polybius depurator is wider than long, about 51 mm wide and 40 mm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -19481,6 +20396,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1753"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1753",
+              "locator": "Summary > Description",
+              "quote": "The great spider crab is reddish-brown with a pear-shaped carapace, up to 10 cm long and 8 cm wide.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -19913,6 +20843,21 @@
               "quote": "Eupagurus bernhardus (Linnaeus, 1758)",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1169"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1169",
+              "locator": "Summary > Description",
+              "quote": "A large hermit crab with a carapace length that reaches 35mm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -20434,6 +21379,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "ices:crr325"
+          ],
+          "support": [
+            {
+              "sourceId": "ices:crr325",
+              "locator": "Section 6.3.2 Juveniles and adults, p. 54",
+              "quote": "The maximum reliably reported size recorded is probably 45 cm ML (see Remarks), but smaller cuttlefish (25-30 cm ML) are more common.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "ices:crr325"
+          ],
+          "support": [
+            {
+              "sourceId": "ices:crr325",
+              "locator": "Section 6.3.2 Juveniles and adults, p. 54",
+              "quote": "The maximum reliably reported size recorded is probably 45 cm ML (see Remarks), but smaller cuttlefish (25-30 cm ML) are more common.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -20836,6 +21811,36 @@
               "quote": "Monkfish (Lophius piscatorius) Daly et al. (2001)",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fao:i1920e"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:i1920e",
+              "locator": "Vol. 2, Loligo forbesii, Size (printed p. 44)",
+              "quote": "Maximum mantle length 937 mm in males (8.3 kg weight) and 462 mm in females (2.2 kg weight), for animals from the Azores. Common at smaller sizes (200 to 300 mm mantle length) ... on the eastern North Atlantic continental shelf.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fao:i1920e"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:i1920e",
+              "locator": "Vol. 2, Loligo forbesii, Size (printed p. 44)",
+              "quote": "Maximum mantle length 937 mm in males (8.3 kg weight) and 462 mm in females (2.2 kg weight), for animals from the Azores. Common at smaller sizes (200 to 300 mm mantle length) ... on the eastern North Atlantic continental shelf.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -21272,6 +22277,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fao:i1920e"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:i1920e",
+              "locator": "p. 41, Size",
+              "quote": "Size: Maximum mantle length 640 mm in males, 485 mm in females (West African coast); maximum body weight, 2.3 kg for the same males, 1.32 kg for a slightly smaller female from the English Channel.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -21661,6 +22681,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "ices:crr325"
+          ],
+          "support": [
+            {
+              "sourceId": "ices:crr325",
+              "locator": "Section 10.5.3 Maturation and reproduction, p. 110",
+              "quote": "...the mean body size of mature animals was similar in both sexes (ca. 15 mm).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "ices:crr325"
+          ],
+          "support": [
+            {
+              "sourceId": "ices:crr325",
+              "locator": "Section 10.3.2 Juveniles and adults, pp. 107-108",
+              "quote": "...recorded maximum mantle length as 24 mm for females, larger than previously reported for the species (i.e. 21 mm; Yau and Boyle, 1996; Reid and Jereb 2005). Adult males and females are of similar size.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -22038,6 +23088,21 @@
               "quote": "Bottlenose dolphin (Tursiops truncatus) ... Harbour porpoise (Phocoena phocoena)",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "cefas:ceph-uk-2017"
+          ],
+          "support": [
+            {
+              "sourceId": "cefas:ceph-uk-2017",
+              "locator": "p. 28, Eledone cirrhosa, Description",
+              "quote": "A medium-sized (up to 250 mm ML, total length to 550 mm, body weight to 1.2 kg) octopus with one row of suckers on short arms (2.5-3 times ML).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -22482,6 +23547,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fao:i3489e"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:i3489e",
+              "locator": "p. 43, Octopus vulgaris, Size",
+              "quote": "Size: Mantle length to 400 mm; total length to around 1.8 m; body weight to over 20 kg. Common at smaller size (250 mm ML).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "fao:i3489e"
+          ],
+          "support": [
+            {
+              "sourceId": "fao:i3489e",
+              "locator": "p. 43, Octopus vulgaris, Size",
+              "quote": "Size: Mantle length to 400 mm; total length to around 1.8 m; body weight to over 20 kg. Common at smaller size (250 mm ML).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -22846,6 +23941,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "habitas:ZB1130"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:ZB1130",
+              "locator": "Description",
+              "quote": "Up to 5cm. across.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -23151,6 +24261,36 @@
               "quote": "Marthasterias sp. UK Scotland recruits/juv.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1688"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1688",
+              "locator": "Summary > Description",
+              "quote": "Marthasterias glacialis is a large starfish up to 70 cm across, commonly 25-30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1688"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1688",
+              "locator": "Summary > Description",
+              "quote": "Marthasterias glacialis is a large starfish up to 70 cm across, commonly 25-30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -23617,6 +24757,36 @@
               "quote": "sea stars/brittle stars \nAsterias sp. \nUK Scotland \nrecruits/juv.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1194"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1194",
+              "locator": "Summary > Description",
+              "quote": "Asterias rubens may grow up to 52 cm in diameter, but commonly 10-30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1194"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1194",
+              "locator": "Summary > Description",
+              "quote": "Asterias rubens may grow up to 52 cm in diameter, but commonly 10-30 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -24153,6 +25323,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1198"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1198",
+              "locator": "Summary > Description",
+              "quote": "A large brittlestar whose disk may reach up to 2 cm in diameter. The five arms are long (about five times the disk diameter) and spiny.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -24666,6 +25851,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1371"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1371",
+              "locator": "Summary > Description",
+              "quote": "The conical shell of Patella vulgata is up to 6 cm long with radiating ridges and the apex central or slightly anterior.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -25168,6 +26368,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1501"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1501",
+              "locator": "Summary > Description",
+              "quote": "The shell is usually up to 3 cm in height by 2 cm broad but may reach up to 6 cm in height (Crothers, 1985).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1501"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1501",
+              "locator": "Summary > Description",
+              "quote": "The shell is usually up to 3 cm in height by 2 cm broad but may reach up to 6 cm in height (Crothers, 1985).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -25460,6 +26690,21 @@
               "quote": "Table 12.3. List of identified prey types and species from Loligo forbesii stomach contents ... Gastropoda Calliostoma zizyphinum2, indet.2",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1647"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1647",
+              "locator": "Summary > Identifying features",
+              "quote": "Shell is up to 3 cm high and 3 cm broad.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -25923,6 +27168,21 @@
               "quote": "the species with low aspect ratios (short spires: discoid shells) were least vulnerable to predation (flat topshell Gibbula umbilicalis , Fig. 1B ) and showed the lowest responsiveness.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marinvert:steromphala-umbilicalis"
+          ],
+          "support": [
+            {
+              "sourceId": "marinvert:steromphala-umbilicalis",
+              "locator": "Description > Shell",
+              "quote": "Breadth to 22mm, height to 16mm. Conoidal; height frequently about 60% of breadth",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -26428,6 +27688,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2089"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2089",
+              "locator": "Summary > Description",
+              "quote": "Aurelia aurita usually grows to approximately 25 cm in diameter but can reach 40 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2089"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2089",
+              "locator": "Summary > Description",
+              "quote": "Aurelia aurita usually grows to approximately 25 cm in diameter but can reach 40 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -26802,6 +28092,36 @@
               "quote": "Commensal/Parasitic Species Hyperia galba (Order Amphipoda, Subphylum Crustacea) Hyperia medusarum (Order Amphipoda, Subphylum Crustacea)",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "adw:Chrysaora-hysoscella"
+          ],
+          "support": [
+            {
+              "sourceId": "adw:Chrysaora-hysoscella",
+              "locator": "Physical Description",
+              "quote": "The size of the flattened, saucer-shaped bell, which plays an important role in swimming, ranges from 3 cm to 43 cm with a median diameter of 15.31 cm, and can weigh anywhere from 0.2-2.4 kg.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2020"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2020",
+              "locator": "Summary > Description",
+              "quote": "Chrysaora hysoscella has a thickened bell (manubrium) that can grow up to 30 cm in diameter.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -27255,6 +28575,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2090"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2090",
+              "locator": "Summary > Description",
+              "quote": "It generally grows to 30-50 cm in diameter in British waters. However, they have been know to grow up to 200 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2090"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2090",
+              "locator": "Summary > Description",
+              "quote": "It generally grows to 30-50 cm in diameter in British waters. However, they have been know to grow up to 200 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -27619,6 +28969,21 @@
               "quote": "jellyfish in the wild do not simply drift at a fixed depth, but rather they perform extensive vertical movements that equate to moving up and down through the entire water column dozens of times a day",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2330"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2330",
+              "locator": "Description",
+              "quote": "It has a smooth and somewhat flattened shaped umbrella (or bell) that can reach 90 cm in diameter.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -28027,6 +29392,21 @@
               "quote": "A total of 122 medusae were collected from the surface of the water column comprising Aurelia aurita ( n = 43), Cyanea lamarckii ( n = 36) and C. capillata ( n = 43).",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2025"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2025",
+              "locator": "Summary > Description",
+              "quote": "The bell can grow up to 30 cm in diameter.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -28468,6 +29848,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "doi:10.1111-jfb.13926"
+          ],
+          "support": [
+            {
+              "sourceId": "doi:10.1111-jfb.13926",
+              "locator": "Introduction",
+              "quote": "remain small, with a mean ± SD diameter of 4.5 (± 1.2) cm, although large individuals can reach 12 cm (Bastian et al. , 2011 ).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:2106"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2106",
+              "locator": "Summary > Description",
+              "quote": "Pelagia noctiluca may grow to 10 cm in diameter.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -28738,6 +30148,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Eutrigla-gurnardus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Eutrigla-gurnardus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 60.0 cm TL male/unsexed; (Ref. 3397 ); common length : 30.0 cm TL male/unsexed; (Ref. 4697 ); max. published weight: 956.00 g (Ref. 41256 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:162"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:162",
+              "locator": "Description",
+              "quote": "Eutrigla gurnardus is a large member of the sea robin family reaching up to 30 cm (and rarely up to 50 cm) in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -28996,6 +30436,36 @@
               "quote": "Organisms Preying on Chelidonichthys cuculus ... UK Gr. Britain finfish bony fish Lophiidae Lophius piscatorius",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Chelidonichthys-cuculus"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Chelidonichthys-cuculus",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 70.0 cm TL male/unsexed; (Ref. 115876 ); common length : 27.6 cm FL male/unsexed; (Ref. 3294 ); common length :20.4 cm FL (female); max. reported age: 21 years (Ref. 26811 )",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:83"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:83",
+              "locator": "Description",
+              "quote": "It may reach up to 50 cm in length.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -29320,6 +30790,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "habitas:ZG4160"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:ZG4160",
+              "locator": "Description",
+              "quote": "The tub gurnard is the largest of the European gurnards reaching a maximum length of 75cm, although most individuals are between 50-60cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "habitas:ZG4160"
+          ],
+          "support": [
+            {
+              "sourceId": "habitas:ZG4160",
+              "locator": "Description",
+              "quote": "The tub gurnard is the largest of the European gurnards reaching a maximum length of 75cm, although most individuals are between 50-60cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -29544,6 +31044,36 @@
               "quote": "This study focused on the diet and feeding habits of the invasive pufferfish Lagocephalus sceleratus in the coastal waters of Crete (Cretan and Libyan Sea, eastern Mediterranean).",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "fishbase:Chelidonichthys-lastoviza"
+          ],
+          "support": [
+            {
+              "sourceId": "fishbase:Chelidonichthys-lastoviza",
+              "locator": "Length at first maturity / Size / Weight / Age",
+              "quote": "Max length : 40.0 cm TL male/unsexed; (Ref. 3397 ); common length : 15.0 cm TL male/unsexed; (Ref. 3397 ); max. reported age: 18 years",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:163"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:163",
+              "locator": "Description",
+              "quote": "Chelidonichthys lastoviza is a moderately sized gurnard reaching up to 40 cm in length, although usually only half that size.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -29935,6 +31465,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1311"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1311",
+              "locator": "Summary > Description",
+              "quote": "A large globular sea urchin, up to 15 -16 cm in diameter at seven to eight years of age, although the largest diameter recorded was 17.6 cm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -30278,6 +31823,36 @@
               "quote": "Populations at low tide can be subject to predation by birds such as gulls and oyster catchers.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1189"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1189",
+              "locator": "Summary > Description",
+              "quote": "An almost round, slightly flattened urchin that grows up to 57 mm in diameter (although more typically to 35 mm diameter).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1189"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1189",
+              "locator": "Summary > Description",
+              "quote": "An almost round, slightly flattened urchin that grows up to 57 mm in diameter (although more typically to 35 mm diameter).",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -30682,6 +32257,21 @@
               "quote": "The gonads are considered a delicacy in the Mediterranean.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1499"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1499",
+              "locator": "Identifying features",
+              "quote": "Round, greenish, flattened test. Test up to 7 cm in diameter. Spines long and sharp, dark purple to dark green in colouration.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -31198,6 +32788,36 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:1417"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1417",
+              "locator": "Summary > Description",
+              "quote": "Yellow-brown in colour and usually 6 cm in length although can grow up to 9 cm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1417"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1417",
+              "locator": "Summary > Description",
+              "quote": "Yellow-brown in colour and usually 6 cm in length although can grow up to 9 cm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -31613,6 +33233,21 @@
               "quote": "La daurade peut également briser le test et consommer ce spatangue.",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1191"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1191",
+              "locator": "Summary > Description",
+              "quote": "A large, spectacular, violet coloured heart urchin that grows up to 12 cm long.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -32198,6 +33833,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "wildlife-trusts:shag"
+          ],
+          "support": [
+            {
+              "sourceId": "wildlife-trusts:shag",
+              "locator": "Species information > Statistics",
+              "quote": "Length: 72-80cm Wingspan: 90-105cm Weight: 1.75-2.25kg Average lifespan: 12 years",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -32607,6 +34257,21 @@
               "quote": "Fledglings have been taken by bald eagles ... white-tailed eagles ... and red foxes",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "wildlife-trusts:cormorant"
+          ],
+          "support": [
+            {
+              "sourceId": "wildlife-trusts:cormorant",
+              "locator": "Species information > Statistics",
+              "quote": "Length: 80-100cm Wingspan: 130-160cm Weight: 2-2.5kg Average lifespan: 11 years",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -33048,6 +34713,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "wildlife-trusts:eider"
+          ],
+          "support": [
+            {
+              "sourceId": "wildlife-trusts:eider",
+              "locator": "Species information > Statistics",
+              "quote": "Length: 55-60cm Wingspan: 94cm Weight: 2.2kg",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -33449,6 +35129,21 @@
               "quote": "For grey seals ... pup production, with the exception of Shetland which was predicted to be in decline. This may be associated with the levels of Killer whale predation",
               "readBy": "claim-verification-sweep",
               "readOn": "2026-08-29"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "marlin:1995"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:1995",
+              "locator": "Description",
+              "quote": "Adults can grow up to 2.3 m long, with newborn pups being ca 1 m long. Adult males are much bigger and heavier than females, have a bigger broader head and are also darker in colour.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true
@@ -33919,6 +35614,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2088"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2088",
+              "locator": "Description",
+              "quote": "Adult common seals grow up to 1.2 to 2 metres long, and weigh around 65-140 kg. Males are slightly bigger than females.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -34162,6 +35872,21 @@
             }
           ],
           "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "marlin:2050"
+          ],
+          "support": [
+            {
+              "sourceId": "marlin:2050",
+              "locator": "Identifying features",
+              "quote": "Transparent ovoid to spherical body 1-2.5 cm high.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
         }
       }
     },
@@ -34356,6 +36081,36 @@
               "quote": "Carapace appreciably narrowed anteriorly",
               "readBy": "claude session 2026-12-08 (onboard sea gooseberry and long-legged spider crab), read in full",
               "readOn": "2026-12-08"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:typical": {
+          "sourceIds": [
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace length up to 16 (28) mm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
+            }
+          ],
+          "claimSupported": true
+        },
+        "size:max": {
+          "sourceIds": [
+            "naturalis:macropodia-rostrata"
+          ],
+          "support": [
+            {
+              "sourceId": "naturalis:macropodia-rostrata",
+              "locator": "Description",
+              "quote": "Carapace length up to 16 (28) mm.",
+              "readBy": "true-size-extraction",
+              "readOn": "2026-12-09"
             }
           ],
           "claimSupported": true

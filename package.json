@@ -67,6 +67,7 @@
     "refs:audit": "tsx --env-file=.env.local scripts/refs/audit-claims.ts",
     "refs:extract": "tsx --env-file=.env.local scripts/refs/extract-evidence.ts",
     "refs:diet": "tsx scripts/refs/extract-diet.ts",
+    "refs:size": "tsx scripts/refs/bind-size-figures.ts",
     "refs:manual": "tsx scripts/refs/add-manual-sources.ts",
     "build:foodweb-data": "node scripts/build-foodweb-data.mjs",
     "refs:merge": "tsx scripts/refs/merge-proposals.ts",

@@ -3,6 +3,7 @@ import { CATALOGUE } from "@/lib/idguide/catalogue";
 import { REFERENCES, VERIFICATION } from "@/lib/references/catalogue";
 import { SPECIES_FACTS, factClaimKey, type SpeciesFactKey } from "@/lib/biodiversity/species-facts";
 import { STATED_DIETS, dietClaimKey } from "@/lib/foodweb/stated-diet";
+import { SPECIES_SIZES, sizeClaimKey } from "@/lib/species-size/true-size";
 import { getSpeciesProvenance } from "./payload";
 
 const FACT_KEYS: SpeciesFactKey[] = ["depth", "size", "habitat", "behaviour"];
@@ -46,6 +47,22 @@ describe("species provenance payload", () => {
           const claim = provenance?.claims[dietClaimKey(side, i)];
           if (!claim?.evidenced) missing.push(`${sci} ${dietClaimKey(side, i)}`);
         });
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("hands the page every size figure, each with an evidenced claim", () => {
+    // The strip draws only what the payload hands over, so a figure whose
+    // source lost its verification row would vanish from the page silently.
+    const missing: string[] = [];
+    for (const [sci, size] of Object.entries(SPECIES_SIZES)) {
+      const provenance = getSpeciesProvenance(sci);
+      const figures = provenance?.trueSize?.figures;
+      for (const role of ["typical", "max"] as const) {
+        if (!size[role]) continue;
+        const claim = provenance?.claims[sizeClaimKey[role]()];
+        if (!figures?.[role] || !claim?.evidenced) missing.push(`${sci} ${role}`);
       }
     }
     expect(missing).toEqual([]);
