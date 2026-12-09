@@ -411,16 +411,6 @@
         "ordering": 1
       },
       {
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/416296728/large.jpeg",
-        "thumbUrl": null,
-        "attribution": "(c) Jennie Pistevos, some rights reserved (CC BY)",
-        "sourceUrl": "https://www.inaturalist.org/observations/234194781",
-        "license": "cc-by",
-        "lifeStage": "adult",
-        "sex": null,
-        "ordering": 5
-      },
-      {
         "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666979072/large.jpg",
         "thumbUrl": null,
         "attribution": "(c) sam_aeostomeae, some rights reserved (CC BY-NC)",
