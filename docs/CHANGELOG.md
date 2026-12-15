@@ -3111,3 +3111,7 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 - **Cause of the 29 wrong photos found on 9 Dec.** `fetchPhotosForSpecies` searched iNaturalist with `taxon_name`, which is a loose text match on their side, so a search for horse mackerel returned other jack mackerels and one for dab returned winter flounder.
 - **Fix.** The name is first resolved to iNaturalist's taxon id (`resolveTaxonId`, exact name or an exact renamed-from match, so *Liocarcinus depurator* still finds *Polybius depurator*). The search then uses `taxon_id`, and every observation is checked again with `isSameTaxon` before its photos are kept. A name that cannot be resolved returns no photos instead of a guess.
 - **Checked live.** Nine species including dab, horse mackerel, pollack, conger and cuttlefish: 12 photos each, every observation re-read from iNaturalist, none of another species. Tests cover the taxon check and the name picking.
+
+## 15 Dec 2026: the photo refresh no longer tops up from Wikimedia
+
+- The refresh used to fill a thin gallery from Wikimedia Commons, which is searched by text with no species or quality check. On 15 Dec that added a catch chart and a duplicate of the dab lead photo. `WIKIMEDIA_TOPUP_ENABLED` in `refresh-images.ts` is now false (Christian's call), so the unattended refresh leaves a thin gallery thin. Commons photos can still be added by hand through the contact-sheet and gallery scripts. Existing Wikimedia photos stay.
