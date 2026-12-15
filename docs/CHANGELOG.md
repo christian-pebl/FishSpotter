@@ -3105,3 +3105,9 @@ Tests: the thresholds and tally (`web-vitals-rating.test.ts`), the route (six ca
 
 - The lead teaching photos of dab and horse mackerel were a winter flounder from Massachusetts and a blue jack mackerel from Tarifa (the 9 Dec audit). Dab now leads with Bernard Picton's live dab from Forsand, Norway (CC BY), and horse mackerel with a clear side view from Málaga (CC BY-NC). Both pins in `species-images.json` point at the new photos.
 - The three rings on each were moved to the new photo and re-placed by eye (Christian delegated the choice and the placement to Claude). The two wrong photos are deleted and stay blocklisted.
+
+## 15 Dec 2026: the photo search can no longer bring in the wrong species
+
+- **Cause of the 29 wrong photos found on 9 Dec.** `fetchPhotosForSpecies` searched iNaturalist with `taxon_name`, which is a loose text match on their side, so a search for horse mackerel returned other jack mackerels and one for dab returned winter flounder.
+- **Fix.** The name is first resolved to iNaturalist's taxon id (`resolveTaxonId`, exact name or an exact renamed-from match, so *Liocarcinus depurator* still finds *Polybius depurator*). The search then uses `taxon_id`, and every observation is checked again with `isSameTaxon` before its photos are kept. A name that cannot be resolved returns no photos instead of a guess.
+- **Checked live.** Nine species including dab, horse mackerel, pollack, conger and cuttlefish: 12 photos each, every observation re-read from iNaturalist, none of another species. Tests cover the taxon check and the name picking.
