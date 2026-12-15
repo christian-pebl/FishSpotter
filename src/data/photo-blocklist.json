@@ -6713,6 +6713,21 @@
       "reason": "wrong-subject",
       "scientificName": "Pollachius pollachius",
       "note": "iNaturalist now identifies it as Pollachius virens (audit 9 Dec 2026)"
+    },
+    "https://commons.wikimedia.org/wiki/File:Kyrrahafs_skarkoli.png": {
+      "reason": "nonPhotographic",
+      "scientificName": "Limanda limanda",
+      "note": "a catch chart, not a photo (15 Dec 2026)"
+    },
+    "https://commons.wikimedia.org/wiki/File:Limanda_limanda_6977930.jpg": {
+      "reason": "duplicate",
+      "scientificName": "Limanda limanda",
+      "note": "same image as the pinned lead photo, iNat obs 5639694 (15 Dec 2026)"
+    },
+    "https://www.inaturalist.org/observations/201584163": {
+      "reason": "wrong-subject",
+      "scientificName": "Trachurus trachurus",
+      "note": "the fish is a small shape under a jellyfish (15 Dec 2026)"
     }
   }
 }

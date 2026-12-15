@@ -59,12 +59,69 @@ function rewriteSize(url: string, size: "medium" | "large" | "square"): string {
   return url.replace(/\/(square|small|medium|large|original)\.(jpe?g|png|webp)/i, `/${size}.$2`);
 }
 
+/** The identification an observation carries today. */
+export type InatObsTaxon = { id?: number | null; ancestor_ids?: number[] | null; ancestry?: string | null };
+
+/**
+ * True when an observation's current identification is the wanted taxon or
+ * something inside it (a subspecies of our species, a species of our genus).
+ *
+ * Why this exists: an audit on 9 Dec 2026 found 29 gallery photos of the wrong
+ * animal (a winter flounder leading the dab page, jack mackerels from
+ * Australia under horse mackerel). `taxon_name` is a loose text match on
+ * iNaturalist's side, so the search itself returned other species. Every
+ * observation is now checked against the taxon id, and one that carries no
+ * taxon at all is refused.
+ */
+export function isSameTaxon(obsTaxon: InatObsTaxon | null | undefined, wantedId: number): boolean {
+  if (!obsTaxon || typeof obsTaxon.id !== "number") return false;
+  if (obsTaxon.id === wantedId) return true;
+  if (obsTaxon.ancestor_ids?.includes(wantedId)) return true;
+  return (obsTaxon.ancestry ?? "").split("/").includes(String(wantedId));
+}
+
+type InatTaxonHit = { id: number; name: string; matched_term?: string | null; is_active?: boolean };
+
+/**
+ * Pick the taxon a scientific name refers to from a /taxa search. An exact
+ * name wins; otherwise a hit iNaturalist matched on that exact term, which is
+ * how a renamed species is found (Liocarcinus depurator is now Polybius
+ * depurator). Anything looser is refused.
+ */
+export function pickTaxon(hits: InatTaxonHit[], scientificName: string): InatTaxonHit | null {
+  const want = scientificName.trim().toLowerCase();
+  const active = hits.filter((t) => t.is_active !== false);
+  return (
+    active.find((t) => t.name.toLowerCase() === want) ??
+    active.find((t) => (t.matched_term ?? "").toLowerCase() === want) ??
+    null
+  );
+}
+
+const taxonIdCache = new Map<string, number | null>();
+
+/** Resolve a scientific name to iNaturalist's taxon id, or null if it has none. */
+export async function resolveTaxonId(scientificName: string): Promise<number | null> {
+  const key = scientificName.trim().toLowerCase();
+  if (taxonIdCache.has(key)) return taxonIdCache.get(key)!;
+  const url = new URL(`${INAT_BASE}/taxa`);
+  url.searchParams.set("q", scientificName);
+  url.searchParams.set("per_page", "10");
+  const res = await fetchWithRetry(url.toString());
+  if (!res.ok) throw new Error(`iNaturalist ${res.status} ${res.statusText}`);
+  const json = (await res.json()) as { results?: InatTaxonHit[] };
+  const id = pickTaxon(json.results ?? [], scientificName)?.id ?? null;
+  taxonIdCache.set(key, id);
+  return id;
+}
+
 type InatObservation = {
   id: number;
   uri: string;
   observed_on?: string | null;
   observed_on_details?: { date?: string } | null;
   place_guess?: string | null;
+  taxon?: InatObsTaxon | null;
   photos?: Array<{
     url: string;
     license_code: string | null;
@@ -234,8 +291,17 @@ export async function fetchPhotosForSpecies(args: {
   const perPage = args.perPage ?? 12;
   const apiPerPage = wantBoth ? Math.min(perPage * 3, INAT_MAX_PER_PAGE) : Math.min(perPage, INAT_MAX_PER_PAGE);
 
+  // Search by taxon id, never by name: the name search is a loose text match
+  // and returned other species (see isSameTaxon). A name iNaturalist cannot
+  // resolve yields no photos rather than a guess.
+  const taxonId = await resolveTaxonId(args.scientificName);
+  if (taxonId === null) {
+    console.warn(`[inaturalist] no taxon for "${args.scientificName}"; fetching no photos`);
+    return [];
+  }
+
   const params = new URLSearchParams({
-    taxon_name: args.scientificName,
+    taxon_id: String(taxonId),
     photo_license: INAT_LICENSE_FILTER,
     quality_grade: "research",
     per_page: String(apiPerPage),
@@ -264,7 +330,10 @@ export async function fetchPhotosForSpecies(args: {
   for (let page = 1; page <= INAT_MAX_PAGES; page++) {
     params.set("page", String(page));
     const obs = await fetchObservationPage(params);
-    for (const o of obs) photos.push(...obsToPhotos(o));
+    for (const o of obs) {
+      if (!isSameTaxon(o.taxon, taxonId)) continue;
+      photos.push(...obsToPhotos(o));
+    }
     if (obs.length < apiPerPage) break; // last page
     if (!wantBoth && photos.length >= perPage) break;
   }

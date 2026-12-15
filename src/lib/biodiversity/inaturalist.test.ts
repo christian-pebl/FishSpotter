@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isRetryableStatus, nextRetryDelay } from "./inaturalist";
+import { isRetryableStatus, isSameTaxon, nextRetryDelay, pickTaxon } from "./inaturalist";
 
 describe("isRetryableStatus", () => {
   it("retries on 429 (rate limit)", () => {
@@ -67,5 +67,53 @@ describe("nextRetryDelay", () => {
   it("adds 0-25% jitter on top of exponential", () => {
     // RNG returns 1.0 so we see the maximum jitter (25%).
     expect(nextRetryDelay(0, null, () => 1.0)).toBe(500 + 500 * 0.25);
+  });
+});
+
+describe("isSameTaxon", () => {
+  const DAB = 127139;
+
+  it("accepts the wanted taxon itself", () => {
+    expect(isSameTaxon({ id: DAB }, DAB)).toBe(true);
+  });
+
+  it("accepts something inside it, by ancestor_ids or by ancestry", () => {
+    expect(isSameTaxon({ id: 9, ancestor_ids: [1, DAB, 9] }, DAB)).toBe(true);
+    expect(isSameTaxon({ id: 9, ancestry: `1/${DAB}` }, DAB)).toBe(true);
+  });
+
+  it("refuses a different species of the same family (the 9 Dec 2026 bug)", () => {
+    // Winter flounder shown as dab: same family, different taxon.
+    expect(isSameTaxon({ id: 555, ancestor_ids: [1, 2, 555], ancestry: "1/2" }, DAB)).toBe(false);
+  });
+
+  it("refuses an id that only appears as part of a longer ancestor id", () => {
+    expect(isSameTaxon({ id: 9, ancestry: `1/${DAB}9` }, DAB)).toBe(false);
+  });
+
+  it("refuses an observation with no taxon", () => {
+    expect(isSameTaxon(null, DAB)).toBe(false);
+    expect(isSameTaxon(undefined, DAB)).toBe(false);
+    expect(isSameTaxon({}, DAB)).toBe(false);
+  });
+});
+
+describe("pickTaxon", () => {
+  it("takes the exact name over an earlier loose hit", () => {
+    const hits = [
+      { id: 1, name: "Trachurus novaezelandiae" },
+      { id: 2, name: "Trachurus trachurus" },
+    ];
+    expect(pickTaxon(hits, "Trachurus trachurus")?.id).toBe(2);
+  });
+
+  it("follows a rename through the matched term", () => {
+    const hits = [{ id: 7, name: "Polybius depurator", matched_term: "Liocarcinus depurator" }];
+    expect(pickTaxon(hits, "Liocarcinus depurator")?.id).toBe(7);
+  });
+
+  it("refuses a loose match and an inactive taxon", () => {
+    expect(pickTaxon([{ id: 1, name: "Trachurus novaezelandiae", matched_term: "Trachurus" }], "Trachurus trachurus")).toBeNull();
+    expect(pickTaxon([{ id: 3, name: "Limanda limanda", is_active: false }], "Limanda limanda")).toBeNull();
   });
 });
