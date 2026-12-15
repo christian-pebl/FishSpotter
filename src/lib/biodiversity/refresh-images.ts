@@ -12,6 +12,9 @@ import photoBlocklist from "@/data/photo-blocklist.json";
 import { fetchPhotosForSpecies, type InatPhoto } from "@/lib/biodiversity/inaturalist";
 import { fetchPhotosFromWikimedia, type WikimediaPhoto } from "@/lib/biodiversity/wikimedia";
 
+/** The unattended Wikimedia Commons top-up. Off since 15 Dec 2026; see step 3 of refreshOneSpecies. */
+export const WIKIMEDIA_TOPUP_ENABLED: boolean = false;
+
 type Bucket = {
   lifeStage?: "adult" | "juvenile" | "larva" | "egg" | "subadult" | null;
   sex?: "male" | "female" | null;
@@ -298,7 +301,16 @@ async function refreshOneSpecies(
   //    call. Wikimedia rows are tagged `source = "wikimedia"` and
   //    `curated = false` (the curated flag is reserved for editorial
   //    overrides in src/data/species-images.json).
-  const currentCount = await prisma.speciesImage.count({ where: { scientificName } });
+  //
+  //    Switched OFF on 15 Dec 2026 (Christian). Commons is searched by text
+  //    with no species or quality check, and a top-up that day added a catch
+  //    chart and a duplicate of the dab lead photo. The unattended refresh
+  //    therefore leaves a thin gallery thin. Commons photos can still be added
+  //    by hand through the contact-sheet and gallery scripts, where a person
+  //    looks at each one first.
+  const currentCount = WIKIMEDIA_TOPUP_ENABLED
+    ? await prisma.speciesImage.count({ where: { scientificName } })
+    : Number.POSITIVE_INFINITY;
   if (currentCount < MIN_PHOTOS_BEFORE_WIKIMEDIA_TOPUP) {
     const need = MIN_PHOTOS_BEFORE_WIKIMEDIA_TOPUP - currentCount;
     log(`  thin coverage (${currentCount} rows); topping up via Wikimedia (need ${need})…`);
