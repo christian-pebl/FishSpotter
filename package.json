@@ -99,7 +99,7 @@
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1050.0",
     "@axe-core/playwright": "^4.11.3",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.60.0",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/nextjs": "^11.0.3",
